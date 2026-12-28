@@ -15,12 +15,27 @@ describe('UI craft audit', () => {
     expect(findings.map((finding) => finding.code)).toContain('focus-removed');
   });
 
+  it('flags broad transitions, ungated hover, arbitrary radii, and scrollbar compatibility gaps', () => {
+    const source = [
+      '.button:hover { transform: translateY(-1px); }',
+      '.button { transition: all .2s; } style={{ borderRadius: "13px" }}',
+      'html { scrollbar-width: thin; scrollbar-color: #ccc #eee; }',
+    ].join('\n');
+    const codes = auditSource(source).map((finding) => finding.code);
+    expect(codes).toEqual(expect.arrayContaining([
+      'transition-all',
+      'pointer-gating',
+      'arbitrary-radius',
+      'scrollbar-compat',
+    ]));
+  });
+
   it('accepts a restrained accessible interaction style', () => {
     const source = [
       ':focus-visible { outline: 2px solid currentColor; }',
       '@media (prefers-reduced-motion: reduce) { * { transition: none; } }',
       '@supports (backdrop-filter: blur(10px)) { .surface { backdrop-filter: blur(10px); } }',
-      '.button { border-radius: 8px; }',
+      '.button { border-radius: var(--radius-md); }',
     ].join('\n');
     expect(auditSource(source)).toEqual([]);
   });

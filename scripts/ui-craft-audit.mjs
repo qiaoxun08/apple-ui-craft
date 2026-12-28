@@ -18,6 +18,22 @@ export function auditSource(source) {
     add('warn', 'material-fallback', 'Backdrop filtering has no documented @supports fallback.');
   }
 
+  if (/transition\s*:\s*all\b/i.test(source)) {
+    add('warn', 'transition-all', 'Avoid transition: all; animate intentional properties such as transform and opacity.');
+  }
+
+  if (/:hover\b/i.test(source) && !/@media\s*\(\s*hover\s*:\s*hover\s*\)\s*and\s*\(\s*pointer\s*:\s*fine\s*\)/i.test(source)) {
+    add('warn', 'pointer-gating', 'Hover styling is not gated to fine-pointer devices.');
+  }
+
+  if (/rounded-\[\s*\d+(?:\.\d+)?px\s*\]|borderRadius\s*:\s*["']?\d+(?:\.\d+)?px/i.test(source)) {
+    add('warn', 'arbitrary-radius', 'Arbitrary pixel radius found; use the documented radius scale or explain the exception.');
+  }
+
+  if (/scrollbar-(?:width|color)\s*:/i.test(source) && !/@supports\s+not\s+selector\s*\(\s*::-webkit-scrollbar\s*\)/i.test(source)) {
+    add('warn', 'scrollbar-compat', 'Scrollbar styling needs a Firefox-specific @supports fallback for WebKit compatibility.');
+  }
+
   const radii = [...new Set((source.match(/border-radius\s*:\s*[^;]+/gi) ?? []).map((value) => value.toLowerCase()))];
   if (radii.length > 8) {
     add('warn', 'radius-entropy', 'Many distinct border-radius declarations; consolidate the radius scale.');
