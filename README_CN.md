@@ -1,20 +1,18 @@
 [![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)
 
-[**在线拖动分屏对比 ↗**](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) · [安装技能](#安装技能) · [运行检查](#运行检查) · [English](README.md)
+[在线演示](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) · [安装技能](#安装技能) · [运行检查](#运行检查) · [English](README.md)
 
-**把界面规范交给编程助手，再用本地命令检查它写出的代码。** 从 44px 的点击区域到保存失败后的重试，设计变量、交互示例和检查规则都可以单独使用。
+[SKILL.md](SKILL.md) 里是给编程助手用的 Apple 风格界面规范。写前端时也可以单独用这份 [CSS 变量表](tokens/generated/ui-craft.css)和 [Node.js 检查脚本](scripts/ui-craft-audit.mjs)。
 
 <p align="center">
   <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh"><img src="assets/controls-zh.gif" width="590" alt="拖动专注滑块，切换低电量开关和深色模式"></a>
 </p>
 
-## 先试这三个细节
+图里的[控制面板](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)可以用键盘操作。按 Tab 选中滑块，方向键微调，Home 和 End 分别移到两端。
 
-| 打开演示 | 试一试 |
-| --- | --- |
-| [分屏对比](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) | 选择「协作」，切到「分屏」，拖动滑块。观察布局变化时，第一眼还能不能找到主要操作。 |
-| [深色模式](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&theme=dark#contract) | 按 Tab 经过按钮和输入框，检查焦点轮廓，再看日期填错、上传中断时，页面如何提示下一步。 |
-| [慢放动效](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title) | 选择「强调」，点「远」，在滑块到达前点「近」。再用[减少动态效果](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=reduced#motion-title)试一次。 |
+- [分屏](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)里可以拖动分隔线，对比同一页的两种布局。
+- [深色模式](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&theme=dark#contract)里有键盘焦点和表单报错的例子。
+- [动效实验室](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)里点「远」，滑块还没停就点「近」。也可以打开[减少动态效果](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=reduced#motion-title)再试一次。
 
 ## 安装技能
 
@@ -27,9 +25,9 @@ git clone --depth 1 https://github.com/qiaoxun08/apple-ui-craft-skill.git "$HOME
 
 Claude Code 用户可把目标目录换成 `$HOME/.claude/skills/apple-ui-craft-skill`。Cursor 用户可在项目内使用 `.cursor/skills/apple-ui-craft-skill`。记得先创建对应的父目录。
 
-**可以直接交给助手的第一条任务**
+示例指令
 
-> 使用 apple-ui-craft-skill 检查设置页的保存流程。保留文案和接口。标明键盘焦点去向，提交中防止重复点击，保存失败时保留输入并提供重试。使用随附的设计变量，运行检查脚本，列出仍需在浏览器里确认的细节。
+> 用 apple-ui-craft-skill 看一下设置页。保存时别让按钮重复提交，请求失败后保留我填的内容。文案和接口不用改。
 
 ## 运行检查
 
@@ -94,7 +92,7 @@ npm run audit:compare
 
 在仓库根目录依次运行 `npm ci` 和 `npm run dev`，打开 Vite 打印的地址。`npm run check` 会执行测试、审计和生产构建。`npm run assets:verify` 可核对[截图与动图清单](docs/reproducible-evidence.md)。
 
-如果规则漏掉了你遇到的界面问题，欢迎带上脱敏的最小示例[提交 Issue](https://github.com/qiaoxun08/apple-ui-craft-skill/issues)。如果这套检查帮你发现了问题，也欢迎点个 Star。
+如果脚本误报或漏报，可以附上脱敏后的代码片段[提个 Issue](https://github.com/qiaoxun08/apple-ui-craft-skill/issues)。
 
 本项目独立开发，与 Apple 无隶属关系。[设计来源](docs/clean-room.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 

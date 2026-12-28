@@ -1,20 +1,18 @@
 [![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en)
 
-[**Try the split view ↗**](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) · [Install the skill](#install-the-skill) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
+[Live demo](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) · [Install](#install-the-skill) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
 
-**Give your coding agent a UI spec it can test.** Start with a 44px touch target, a visible focus ring and a save flow that keeps edits on failure. Run the local audit against your own code.
+[SKILL.md](SKILL.md) gives coding agents instructions for building Apple-style interfaces. You can also use the [CSS variables](tokens/generated/ui-craft.css) and [Node.js checker](scripts/ui-craft-audit.mjs) on their own.
 
 <p align="center">
   <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en"><img src="assets/controls-en.gif" width="590" alt="Changing focus, toggling low power and switching to dark mode"></a>
 </p>
 
-## Try three design decisions
+The [control panel](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en) works with a keyboard. Tab to a slider and use the arrow keys. Home and End move it to either limit.
 
-| Open the demo | What to try |
-| --- | --- |
-| [Before / After](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) | Choose **Trust**, switch to **Split** and drag the divider. Follow the primary action as the layout changes. |
-| [Dark mode](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&theme=dark#contract) | Tab through buttons and fields. Compare the focus ring, an invalid date and an interrupted upload that keeps the draft. |
-| [Slow motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title) | Choose **Emphasis**. Hit **Far**, then **Near** mid-flight. Repeat with [reduced motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=reduced#motion-title). |
+- [Split view](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) compares two layouts for the same screen.
+- [Dark mode](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&theme=dark#contract) shows focus rings and validation errors.
+- [Motion lab](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title) lets you change the spring’s target mid-flight. Compare it with [reduced motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=reduced#motion-title).
 
 ## Install the skill
 
@@ -27,9 +25,9 @@ git clone --depth 1 https://github.com/qiaoxun08/apple-ui-craft-skill.git "$HOME
 
 For Claude Code, use `$HOME/.claude/skills/apple-ui-craft-skill` as the destination. For Cursor, use `.cursor/skills/apple-ui-craft-skill` inside the target project. Create the parent directory first.
 
-**A first task to paste into your agent**
+Example prompt
 
-> Use apple-ui-craft-skill to review the save flow in my settings page. Keep the copy and API unchanged. Show where keyboard focus goes, prevent duplicate submits, preserve edits on failure and make retry obvious. Use the supplied tokens. Run the audit and list anything that still needs a browser check.
+> Use apple-ui-craft-skill to review my settings form. Prevent a second submit while a save is pending. Keep my edits if the request fails. Leave the API and copy alone.
 
 ## Run the audit
 
@@ -94,7 +92,7 @@ To change the scale, edit the [token source](tokens/ui-craft.tokens.json) and ru
 
 From the repository root, run `npm ci` and `npm run dev`. Open the URL printed by Vite. Run `npm run check` for tests, audits and a production build. Run `npm run assets:verify` to check the [screenshot and GIF manifest](docs/reproducible-evidence.md).
 
-If a rule misses a real UI bug, [open an issue](https://github.com/qiaoxun08/apple-ui-craft-skill/issues) with a small, anonymized example. A star helps other developers find the skill.
+If a rule misses a real UI bug, [open an issue](https://github.com/qiaoxun08/apple-ui-craft-skill/issues) with a small, anonymized example.
 
 Independent project, unaffiliated with Apple. [Design provenance](docs/clean-room.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
