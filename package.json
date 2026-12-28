@@ -1,0 +1,15 @@
+{
+  "name": "premium-ui-craft",
+  "version": "0.1.0",
+  "description": "An open-source Agent Skill for premium interface precision, tactile states, spatial motion, accessibility, and rendering quality.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "audit": "node scripts/ui-craft-audit.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8"
+  },
+  "keywords": ["agent-skill", "ui-design", "design-system", "accessibility", "motion", "product-design", "frontend"]
+}
