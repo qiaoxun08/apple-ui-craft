@@ -1,11 +1,7 @@
 ---
-name: premium-ui-craft
+name: apple-ui-craft
 description: >-
-  Creates Apple-level polish without cloning Apple: optical alignment, refined
-  materials, tactile states, spatial motion, complete UI state design,
-  accessibility, and performance-aware rendering. Use for premium mobile and
-  desktop interfaces, product websites, design systems, interactive demos, and
-  high-trust application UI.
+  Apple 级 UI 设计工程 Skill：光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。Use for premium mobile and desktop interfaces, product websites, design systems, interactive demos, and high-trust application UI. Independent methodology; not affiliated with Apple.
 ---
 
 # Premium UI Craft

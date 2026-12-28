@@ -1,33 +1,34 @@
 {
-  "name": "premium-ui-craft",
-  "version": "0.3.0",
-  "description": "面向高可信产品的高级 UI 设计工程 Skill：光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。",
+  "name": "apple-ui-craft",
+  "version": "0.4.0",
+  "description": "Apple 级 UI 设计工程 Skill：让每一个像素、状态和动效都有理由。",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "audit": "node scripts/ui-craft-audit.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check": "npm test && npm run audit -- ."
   },
   "devDependencies": {
     "vitest": "^2.1.8"
   },
   "keywords": [
-    "agent-skill",
+    "apple-ui",
     "ui-design",
     "design-engineering",
+    "agent-skill",
     "interaction-design",
     "accessibility",
     "motion-design",
-    "visual-quality",
-    "frontend"
+    "premium-ui"
   ],
-  "homepage": "https://github.com/qiaoxun08/premium-ui-craft",
+  "homepage": "https://github.com/qiaoxun08/apple-ui-craft",
   "repository": {
     "type": "git",
-    "url": "https://github.com/qiaoxun08/premium-ui-craft.git"
+    "url": "https://github.com/qiaoxun08/apple-ui-craft.git"
   },
   "bugs": {
-    "url": "https://github.com/qiaoxun08/premium-ui-craft/issues"
+    "url": "https://github.com/qiaoxun08/apple-ui-craft/issues"
   },
   "engines": {
     "node": ">=20"
@@ -37,6 +38,7 @@
     "reference",
     "examples.md",
     "scripts",
+    "assets",
     "README.md",
     "README_CN.md",
     "LICENSE",

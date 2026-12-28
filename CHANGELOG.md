@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Renamed the public skill to `apple-ui-craft`.
+- Added original hero, state-matrix, and motion-lab visuals for repository discovery.
+- Added an explicit independent-methodology disclaimer.
+- Refined Chinese and English public positioning.
+
 ## 0.3.0
 
 - Integrated strict spatial, material, motion, component, input, and rendering constraints.

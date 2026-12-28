@@ -1,23 +1,15 @@
 # Contributing
 
-Contributions should improve transferable interface craft without reproducing a proprietary platform.
+Contributions should make the project more useful, understandable, and safe to adapt.
 
-## Accepted contributions
+## Before opening a PR
 
-- More complete interaction-state guidance.
-- Accessibility, localization, zoom, and performance review improvements.
-- Better audit rules with low false-positive rates.
-- Generalized examples without private assets, metrics, or code.
+- Keep the public scope focused.
+- Add or update tests for behavioral changes.
+- Run the project checks locally.
+- Do not commit credentials, private paths, real user data, or proprietary assets.
+- Explain the user-visible reason for a change, not only the implementation.
 
-## Not accepted
+## Review standard
 
-- Cloned platform icons, sounds, screenshots, exact motion curves, or private tokens.
-- Rules that mandate one brand’s visual identity.
-- Credentials, personal data, private paths, or confidential architecture.
-
-Run:
-
-```bash
-npm test
-npm run audit -- .
-```
+A good contribution improves the product experience, documentation, accessibility, performance, or maintainability without making the project harder to understand.

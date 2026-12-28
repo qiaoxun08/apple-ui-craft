@@ -55,12 +55,26 @@ npm run audit -- .
 
 This is an independent design-engineering methodology inspired by premium platform UI. It is not affiliated with Apple and contains no proprietary Apple assets.
 
+## Requirements
+
+- Node.js 20+
+- npm 10+
+- A modern evergreen browser for the playground or demo
+
+## Project status
+
+Active. The public scope is intentionally focused, documented, tested, and safe to adapt.
+
 ## Documentation
 
 - `README_CN.md` — Chinese introduction
 - `LICENSE` — MIT
 - `CONTRIBUTING.md` — contribution boundaries
 - `SECURITY.md` — security reporting
+- `ARCHITECTURE.md` — project structure and boundaries
+- `CONTRIBUTING.md` — contribution boundaries
+- `SECURITY.md` — security reporting
+- `CODE_OF_CONDUCT.md` — community expectations
 - `CHANGELOG.md` — release history
 
 ## License

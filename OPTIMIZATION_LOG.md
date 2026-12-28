@@ -37,3 +37,9 @@ The skill was refined in three deliberate passes before publication.
 
 - Added request-cache semantics, idempotent retry boundaries, permission fail-closed behavior, privacy, progressive enhancement, spatial continuity, and evidence integrity.
 - Completed bilingual documentation, package metadata, and open-source release review.
+
+## Pass 7 — Public packaging
+
+- Renamed the repository and skill to Apple UI Craft.
+- Added original visual proof assets and a motion preview.
+- Refined repository description, bilingual positioning, and independent-methodology disclosure.
