@@ -1,123 +1,101 @@
 # Apple UI Craft Skill
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml)
-[![Agent Skill](https://img.shields.io/badge/Agent-Skill-7C3AED)](SKILL.md)
-[![在线演示](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**让编程助手做完界面后，自己跑一遍检查。** 从按钮高度、键盘焦点到保存失败后如何保留输入，这套 Skill 把设计要求写进可复用的样式变量、交互示例和本地检查脚本。
 
-> **看得见的精准，跑得起来的规则。**
->
-> 一个设计工程 Skill：包含可执行 Token 合同、完整状态系统、原创动效模型，
-> 以及能够证明最终效果的产品级 Showcase。
+[**在线拖动分屏对比 ↗**](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) · [安装技能](#安装技能) · [运行检查](#运行检查) · [English](README.md)
 
-[![Apple UI Craft Skill Showcase](assets/readme/hero-desktop-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## 1. 成品证明
+[![可调节控件与即时预览组成的工作台](assets/readme/hero-desktop-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)
 
-首屏呈现的是完整产品界面，而不是开发者调试台。Showcase 使用虚构数据，
-集中展示信息层级、材质、输入反馈、异常恢复和空间动效。
+## 先试这三个细节
 
-- **交互对比：** 三类真实任务模式支持 Before / Split / After 切换。
-- **量化结果：** Before 触发 `25` 项违规，After 为 `0` 项。
-- **完整状态：** 覆盖焦点、按压、禁用、加载、校验、错误、过期和恢复。
-- **包容性：** 支持键盘、鼠标、触控、明暗主题、减少动态、对比度和强制颜色降级。
+| 打开演示 | 试一试 |
+| --- | --- |
+| [分屏对比](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) | 选择「协作」，切到「分屏」，拖动滑块。观察布局变化时，第一眼还能不能找到主要操作。 |
+| [深色模式](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&theme=dark#contract) | 按 Tab 经过按钮和输入框，检查焦点轮廓，再看日期填错、上传中断时，页面如何提示下一步。 |
+| [慢放动效](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title) | 选择「强调」，点「远」，在滑块到达前点「近」。再用[减少动态效果](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=reduced#motion-title)试一次。 |
 
-[![交互式前后对比](assets/readme/comparison-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#proof)
+[![动效实验室展示弹簧在不同目标之间移动](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)
 
-## 2. 核心差异
+## 安装技能
 
-多数设计指南止步于形容词。Apple UI Craft Skill 把这些要求绑定到精确数值和自动验证：
+以 [Codex](https://developers.openai.com/codex/skills/) 为例，把完整仓库放进单独的技能目录，保留 [SKILL.md](SKILL.md)、设计变量和检查脚本的相对位置。
 
-- `tokens/ui-craft.tokens.json` 定义间距、圆角、排版、材质、动效和弹簧参数。
-- `scripts/ui-craft-audit.mjs` 检查焦点、悬停门控、减少动态、Token 绕过和不安全过渡。
-- `showcase/src/motion/spring.ts` 基于标准阻尼谐振子独立实现确定性弹簧。
-- `scripts/security-scan.mjs` 防止密钥和私有元数据进入公开仓库。
+```bash
+mkdir -p "$HOME/.agents/skills"
+git clone --depth 1 https://github.com/qiaoxun08/apple-ui-craft-skill.git "$HOME/.agents/skills/apple-ui-craft-skill"
+```
 
-完整数值表与设计理由见 [`docs/token-contract.md`](docs/token-contract.md)。
+Claude Code 用户可把目标目录换成 `$HOME/.claude/skills/apple-ui-craft-skill`。Cursor 用户可在项目内使用 `.cursor/skills/apple-ui-craft-skill`。记得先创建对应的父目录。
 
-## 3. Agent Skill 快速开始
+**可以直接交给助手的第一条任务**
 
-安装到你正在使用的 Agent：
+> 使用 apple-ui-craft-skill 检查设置页的保存流程。保留文案和接口。标明键盘焦点去向，提交中防止重复点击，保存失败时保留输入并提供重试。使用随附的设计变量，运行检查脚本，列出仍需在浏览器里确认的细节。
+
+## 运行检查
+
+按上面的 Codex 路径安装后，在带有 `src` 的项目根目录执行。检查脚本只需要 Node.js 20+。
+
+```bash
+node "$HOME/.agents/skills/apple-ui-craft-skill/scripts/ui-craft-audit.mjs" ./src
+```
+
+[命令行工具](reference/audit-cli.md)会标出移除焦点轮廓、未限制悬停效果、直接写死颜色、动效缺少降级等问题。发现错误时返回非零退出码。加上 `--format json` 可用于 CI，分享报告前请检查本机路径。
+
+**复现仓库里的对比结果**，在另一个工作目录用 npm 10+ 执行以下命令。
 
 ```bash
 git clone https://github.com/qiaoxun08/apple-ui-craft-skill.git
-
-# Claude Code
-mkdir -p ~/.claude/skills
-cp -R apple-ui-craft-skill ~/.claude/skills/apple-ui-craft-skill
-
-# Cursor，放在项目内
-mkdir -p .cursor/skills
-cp -R apple-ui-craft-skill .cursor/skills/apple-ui-craft-skill
-
-# Codex
-mkdir -p ~/.codex/skills
-cp -R apple-ui-craft-skill ~/.codex/skills/apple-ui-craft-skill
+cd apple-ui-craft-skill
+npm run audit:compare
 ```
 
-随后要求 Agent 使用 `apple-ui-craft-skill` 完成 UI 实现或审查。Skill 会要求它
-消费 Token 合同，并以零错误审计作为交付门禁。
+| 检查对象 | 错误 | 警告 |
+| --- | ---: | ---: |
+| [特意保留问题的对照样例](showcase/src/comparator/before-fixtures) | 24 | 1 |
+| [排除对照样例后的展示项目](showcase/src) | 0 | 0 |
 
-## 4. Showcase 快速开始
+[查看结果文件](showcase/src/generated/audit-summary.json) · [查看统计脚本](scripts/audit-showcase.mjs)
 
-需要 Node.js 20+ 和 npm 10+。
+这组数字只描述仓库内的两个检查范围。交付自己的页面前，还需要在浏览器里验证键盘导航、缩放、对比度和失败恢复。
 
-```bash
-npm install
-npm run dev
+<details>
+<summary>展开查看分屏、控件状态与移动端预览</summary>
+
+[![同一工作台的分屏对比](assets/readme/comparison-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)
+
+[![按钮状态、表单校验与错误恢复](assets/readme/state-matrix-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#contract)
+
+[查看手机首屏](assets/readme/mobile-hero-zh.png)
+
+</details>
+
+## 单独使用设计变量
+
+先加载[生成的 CSS](tokens/generated/ui-craft.css)。这个保存按钮的最小高度为 44px，左右内边距各 16px，圆角为 10px，键盘聚焦时显示轮廓。
+
+```css
+.save {
+  min-height: var(--uc-size-touch-target);
+  padding-inline: var(--uc-space-5);
+  border-radius: var(--uc-radius-control);
+}
+
+.save:focus-visible {
+  outline: var(--uc-border-focus) solid var(--uc-color-focus);
+  outline-offset: var(--uc-border-focus-offset);
+}
 ```
 
-打开 Vite 输出的本地地址。执行完整门禁：
+要调整这些尺寸，修改[变量源文件](tokens/ui-craft.tokens.json)，再运行 `npm run tokens:build`。也可以直接阅读[设计规则](docs/token-contract.md)、[交互状态清单](reference/state-matrix.md)和[弹簧实现](showcase/src/motion/spring.ts)。
 
-```bash
-npm run check
-```
+## 在本地运行展示项目
 
-## 5. 状态与动效
+在仓库根目录依次运行 `npm ci` 和 `npm run dev`，打开 Vite 打印的地址。`npm run check` 会执行测试、审计和生产构建。`npm run assets:verify` 可核对[截图与动图清单](docs/reproducible-evidence.md)。
 
-设计质量最容易在默认状态之外暴露。Showcase 在保持布局、焦点和上下文稳定的同时，
-让所有反馈形成统一语言。
+如果规则漏掉了你遇到的界面问题，欢迎带上脱敏的最小示例[提交 Issue](https://github.com/qiaoxun08/apple-ui-craft-skill/issues)。如果这套检查帮你发现了问题，也欢迎点个 Star。
 
-[![完整状态矩阵](assets/readme/state-matrix-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#contract)
+本项目独立开发，与 Apple 无隶属关系。[设计来源](docs/clean-room.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-Motion Lab 使用固定步长、与帧率无关的弹簧模型，支持连续打断重定向，
-并提供明确的减少动态模式。
-
-[![Motion Lab](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/#motion-title)
-
-## 6. 自证闭环
-
-公开规则直接用于构建和审计证明项目：
-
-1. 在 `tokens/` 中定义合同。
-2. `showcase/` 直接使用生成的 CSS 与 TypeScript Token。
-3. 正式门禁只排除 `comparator/before-fixtures/`。
-4. 对这些故意违规的 Before Fixture 单独执行基线审计。
-5. 公开展示实测 Before → After 结果。
-
-Before Fixture 被独立隔离，因此正式 Showcase 路径始终保持零错误、零警告。
-
-## 7. 可复现证据
-
-```bash
-npm run assets:capture
-npm run assets:verify
-```
-
-脚本从生产构建生成截图和 GIF，记录尺寸与哈希，并校验当前 Token 合同哈希。
-完整流程见 [`docs/reproducible-evidence.md`](docs/reproducible-evidence.md)。
-
-## 8. 架构与边界
-
-- `SKILL.md` 与 `reference/` 定义规范化的设计工程体系。
-- `tokens/` 是所有可执行约束的唯一事实来源。
-- `scripts/` 包含生成器、审计、安全扫描和证据工具。
-- `showcase/` 是产品级效果证明工程。
-- `docs/clean-room.md` 定义 MIT Clean-Room 和原创边界。
-
-这是独立方法论，与 Apple 无隶属关系，也不复制任何专有设计系统、素材或源代码。
-
-## 9. 许可证
-
-MIT。详见 [`LICENSE`](LICENSE)、[`SECURITY.md`](SECURITY.md) 和
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+[架构](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [更新记录](CHANGELOG.md) · [MIT](LICENSE)

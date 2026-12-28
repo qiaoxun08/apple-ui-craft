@@ -1,132 +1,101 @@
 # Apple UI Craft Skill
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml)
-[![Agent Skill](https://img.shields.io/badge/Agent-Skill-7C3AED)](SKILL.md)
-[![Live Demo](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**Give your coding agent a UI spec it can test.** Define how a control looks, how it responds to a keyboard, and what happens when a request fails. Check the implementation with a local CLI.
 
-> **Precision you can see. Rules you can run.**
->
-> A design-engineering Skill with an executable Token contract, complete state
-> system, original motion model, and a product-grade Showcase that proves the
-> result.
+[**Try the split view ↗**](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) · [Install the skill](#install-the-skill) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
 
-[![Apple UI Craft Skill Showcase](assets/readme/hero-desktop-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## 1. Product Proof
+[![A workspace with adjustable controls and a live preview](assets/readme/hero-desktop-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en)
 
-The first screen is a finished interface, not a developer console. The
-Showcase demonstrates hierarchy, materials, input feedback, state recovery, and
-motion through a fictional workspace built entirely from synthetic content.
+## Try three design decisions
 
-- **Interactive comparison:** Before / Split / After across three real task patterns.
-- **Measured result:** Before `25` violations → After `0` violations.
-- **Complete states:** focus, pressed, disabled, loading, validation, error, stale, and recovery.
-- **Inclusive behavior:** keyboard, pointer, touch, light/dark, reduced motion, contrast, and forced-color fallbacks.
+| Open the demo | What to try |
+| --- | --- |
+| [Before / After](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) | Choose **Trust**, switch to **Split** and drag the divider. Follow the primary action as the layout changes. |
+| [Dark mode](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&theme=dark#contract) | Tab through buttons and fields. Compare the focus ring, an invalid date and an interrupted upload that keeps the draft. |
+| [Slow motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title) | Choose **Emphasis**. Hit **Far**, then **Near** mid-flight. Repeat with [reduced motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=reduced#motion-title). |
 
-[![Interactive Before and After](assets/readme/comparison-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#proof)
+[![Motion Lab showing the spring moving between targets](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title)
 
-## 2. Why It Is Different
+## Install the skill
 
-Most design guidance stops at adjectives. Apple UI Craft Skill binds those ideas to
-exact values and verifies the implementation:
+For [Codex](https://developers.openai.com/codex/skills/), clone the complete skill into its own directory. Keep the [instructions](SKILL.md), tokens and audit script together.
 
-- `tokens/ui-craft.tokens.json` defines spacing, radii, typography, materials, motion, and spring parameters.
-- `scripts/ui-craft-audit.mjs` checks focus, hover gating, reduced motion, token bypasses, and unsafe transitions.
-- `showcase/src/motion/spring.ts` implements a deterministic damped oscillator from first principles.
-- `scripts/security-scan.mjs` protects the public repository from secrets and private metadata.
+```bash
+mkdir -p "$HOME/.agents/skills"
+git clone --depth 1 https://github.com/qiaoxun08/apple-ui-craft-skill.git "$HOME/.agents/skills/apple-ui-craft-skill"
+```
 
-The full value table and rationale live in
-[`docs/token-contract.md`](docs/token-contract.md).
+For Claude Code, use `$HOME/.claude/skills/apple-ui-craft-skill` as the destination. For Cursor, use `.cursor/skills/apple-ui-craft-skill` inside the target project. Create the parent directory first.
 
-## 3. Agent Skill Quick Start
+**A first task to paste into your agent**
 
-Install the Skill in the agent you already use:
+> Use apple-ui-craft-skill to review the save flow in my settings page. Keep the copy and API unchanged. Show where keyboard focus goes, prevent duplicate submits, preserve edits on failure and make retry obvious. Use the supplied tokens. Run the audit and list anything that still needs a browser check.
+
+## Run the audit
+
+With Node.js 20+ and the Codex install above, run this from a project that has a `src` directory.
+
+```bash
+node "$HOME/.agents/skills/apple-ui-craft-skill/scripts/ui-craft-audit.mjs" ./src
+```
+
+The [CLI](reference/audit-cli.md) flags patterns such as removed focus outlines, unrestricted hover effects, literal colors and motion without a reduced-motion fallback. Errors return a nonzero exit code. Add `--format json` for CI. Inspect reports for local paths before sharing.
+
+**Reproduce the included comparison** in a separate working directory with npm 10+. The audit itself uses only Node.js.
 
 ```bash
 git clone https://github.com/qiaoxun08/apple-ui-craft-skill.git
-
-# Claude Code
-mkdir -p ~/.claude/skills
-cp -R apple-ui-craft-skill ~/.claude/skills/apple-ui-craft-skill
-
-# Cursor, inside your project
-mkdir -p .cursor/skills
-cp -R apple-ui-craft-skill .cursor/skills/apple-ui-craft-skill
-
-# Codex
-mkdir -p ~/.codex/skills
-cp -R apple-ui-craft-skill ~/.codex/skills/apple-ui-craft-skill
+cd apple-ui-craft-skill
+npm run audit:compare
 ```
 
-Then ask the agent to use `apple-ui-craft-skill` for a UI implementation or review.
-The Skill directs the agent to consume the Token contract and finish with a
-zero-error audit.
+| Audited source | Errors | Warnings |
+| --- | ---: | ---: |
+| [Deliberately flawed examples](showcase/src/comparator/before-fixtures) | 24 | 1 |
+| [Showcase](showcase/src) excluding those examples | 0 | 0 |
 
-## 4. Showcase Quick Start
+[View the measured result](showcase/src/generated/audit-summary.json) · [Inspect the comparison script](scripts/audit-showcase.mjs)
 
-Requires Node.js 20+ and npm 10+.
+These counts describe the bundled examples. Check keyboard navigation, zoom, contrast and recovery in a browser before signing off on your own UI.
 
-```bash
-npm install
-npm run dev
+<details>
+<summary>See the split view and the state matrix</summary>
+
+[![Split comparison of the original and refined workspace](assets/readme/comparison-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof)
+
+[![Button, validation and recovery states](assets/readme/state-matrix-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#contract)
+
+[Mobile preview](assets/readme/mobile-hero-en.png)
+
+</details>
+
+## Use the tokens without an agent
+
+Load the [generated CSS](tokens/generated/ui-craft.css) first. This save button gets a 44px minimum height, 16px horizontal padding, a 10px radius and a visible keyboard focus ring.
+
+```css
+.save {
+  min-height: var(--uc-size-touch-target);
+  padding-inline: var(--uc-space-5);
+  border-radius: var(--uc-radius-control);
+}
+
+.save:focus-visible {
+  outline: var(--uc-border-focus) solid var(--uc-color-focus);
+  outline-offset: var(--uc-border-focus-offset);
+}
 ```
 
-Open the local URL printed by Vite. Run the complete gate with:
+To change the scale, edit the [token source](tokens/ui-craft.tokens.json) and run `npm run tokens:build`. See the [contract](docs/token-contract.md), [state checklist](reference/state-matrix.md) and [spring implementation](showcase/src/motion/spring.ts).
 
-```bash
-npm run check
-```
+## Run the showcase locally
 
-## 5. States and Motion
+From the repository root, run `npm ci` and `npm run dev`. Open the URL printed by Vite. Run `npm run check` for tests, audits and a production build. Run `npm run assets:verify` to check the [screenshot and GIF manifest](docs/reproducible-evidence.md).
 
-Premium quality is most visible outside the default state. The Showcase keeps
-feedback coherent while preserving layout, focus, and user context.
+If a rule misses a real UI bug, [open an issue](https://github.com/qiaoxun08/apple-ui-craft-skill/issues) with a small, anonymized example. A star helps other developers find the skill.
 
-[![Complete state matrix](assets/readme/state-matrix-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#contract)
+Independent project, unaffiliated with Apple. [Design provenance](docs/clean-room.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-The Motion Lab uses a fixed-step, frame-rate-independent spring model with
-interruptible retargeting and explicit reduced-motion behavior.
-
-[![Motion Lab](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/#motion-title)
-
-## 6. Dogfooding Loop
-
-The public rules are used to build and audit the proof project:
-
-1. Define the contract in `tokens/`.
-2. Build `showcase/` directly from generated CSS and TypeScript tokens.
-3. Exclude only `comparator/before-fixtures/` from the formal gate.
-4. Audit those intentional Before fixtures separately.
-5. Publish the measured Before → After result.
-
-The Before fixtures are isolated so the formal Showcase path remains at zero
-errors and warnings.
-
-## 7. Reproducible Evidence
-
-```bash
-npm run assets:capture
-npm run assets:verify
-```
-
-The scripts generate screenshots and a GIF from the production build, record
-dimensions and hashes, and verify the current Token contract hash. The capture
-protocol is documented in
-[`docs/reproducible-evidence.md`](docs/reproducible-evidence.md).
-
-## 8. Architecture and Boundaries
-
-- `SKILL.md` and `reference/` define the normative design-engineering system.
-- `tokens/` is the single source of truth for executable constraints.
-- `scripts/` contains the generators, audit, security scan, and evidence tools.
-- `showcase/` is the product-grade proof project.
-- `docs/clean-room.md` defines the MIT clean-room and originality boundary.
-
-This is an independent methodology. It is not affiliated with Apple and does
-not reproduce proprietary design systems, assets, or source code.
-
-## 9. License
-
-MIT. See [`LICENSE`](LICENSE), [`SECURITY.md`](SECURITY.md), and
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+[Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
