@@ -1952,7 +1952,7 @@ input:disabled {
 }
 
 .tactile-toggle[data-checked] .tactile-toggle-track {
-  background: var(--uc-color-success);
+  background: linear-gradient(135deg, var(--uc-color-accent), color-mix(in srgb, var(--uc-color-accent) 72%, var(--ambient-primary)));
 }
 
 .tactile-toggle-lens {
