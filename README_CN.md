@@ -1,10 +1,19 @@
 # Premium UI Craft
+> **把界面从“能用”推进到“值得被信任”。**
+>
+> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态、真实设备验收和产品隐私边界。
 
 [![CI](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 面向高可信产品的高级 UI 设计工程 Skill，强调光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。
 
 它提供可迁移的界面工艺方法，不复制任何专有平台的图标、声音、精确动效曲线、私有设计 Token、截图或系统素材。
+
+## 为什么值得下载
+
+- 首屏直接证明产品价值，而不是堆砌营销文案。
+- 交互会暴露核心机制，方便理解和二次开发。
+- 仓库可运行、可测试、可响应式适配，也方便安全改造。
 
 ## 能力范围
 

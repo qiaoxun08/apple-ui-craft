@@ -1,10 +1,19 @@
 # Premium UI Craft
+> **把界面从“能用”推进到“值得被信任”。**
+>
+> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态、真实设备验收和产品隐私边界。
+>
+> A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
 
 [![CI](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> 中文简介：面向高可信产品的高级 UI 设计工程 Skill，强调光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。
-
 An open-source Codex Agent Skill for achieving premium interface quality without cloning a proprietary platform.
+
+## Why teams download it
+
+- The first viewport proves the idea instead of describing it.
+- The interaction exposes the mechanism instead of hiding it behind marketing copy.
+- The repository is usable, testable, responsive, and safe to adapt.
 
 ## What it improves
 
