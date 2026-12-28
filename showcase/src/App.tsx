@@ -65,7 +65,7 @@ function AppShell({
           <a href="#contract">{t.navSettings}</a>
           <a href="#motion-title">{t.navMotion}</a>
         </nav>
-        <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft">{t.github}</a>
+        <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.github}</a>
       </header>
 
       <main id="top">
@@ -79,7 +79,7 @@ function AppShell({
       <footer className="site-footer">
         <div><strong>{t.footerBrand}</strong><span>{t.footerNote}</span></div>
         <p>{auditSummary.headline}</p>
-        <a href="https://github.com/qiaoxun08/apple-ui-craft">{t.license}</a>
+        <a href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.license}</a>
       </footer>
 
       <FloatingControls

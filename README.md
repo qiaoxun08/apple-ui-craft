@@ -1,7 +1,8 @@
-# Apple UI Craft
+# Apple UI Craft Skill
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml)
-[![Live Demo](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml)
+[![Agent Skill](https://img.shields.io/badge/Agent-Skill-7C3AED)](SKILL.md)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **Precision you can see. Rules you can run.**
@@ -10,7 +11,7 @@
 > system, original motion model, and a product-grade Showcase that proves the
 > result.
 
-[![Apple UI Craft Showcase](assets/readme/hero-desktop-en.png)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![Apple UI Craft Skill Showcase](assets/readme/hero-desktop-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
 
 ## 1. Product Proof
 
@@ -23,11 +24,11 @@ motion through a fictional workspace built entirely from synthetic content.
 - **Complete states:** focus, pressed, disabled, loading, validation, error, stale, and recovery.
 - **Inclusive behavior:** keyboard, pointer, touch, light/dark, reduced motion, contrast, and forced-color fallbacks.
 
-[![Interactive Before and After](assets/readme/comparison-en.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
+[![Interactive Before and After](assets/readme/comparison-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#proof)
 
 ## 2. Why It Is Different
 
-Most design guidance stops at adjectives. Apple UI Craft binds those ideas to
+Most design guidance stops at adjectives. Apple UI Craft Skill binds those ideas to
 exact values and verifies the implementation:
 
 - `tokens/ui-craft.tokens.json` defines spacing, radii, typography, materials, motion, and spring parameters.
@@ -38,27 +39,27 @@ exact values and verifies the implementation:
 The full value table and rationale live in
 [`docs/token-contract.md`](docs/token-contract.md).
 
-## 3. Skill Quick Start
+## 3. Agent Skill Quick Start
 
 Install the Skill in the agent you already use:
 
 ```bash
-git clone https://github.com/qiaoxun08/apple-ui-craft.git
+git clone https://github.com/qiaoxun08/apple-ui-craft-skill.git
 
 # Claude Code
 mkdir -p ~/.claude/skills
-cp -R apple-ui-craft ~/.claude/skills/apple-ui-craft
+cp -R apple-ui-craft-skill ~/.claude/skills/apple-ui-craft-skill
 
 # Cursor, inside your project
 mkdir -p .cursor/skills
-cp -R apple-ui-craft .cursor/skills/apple-ui-craft
+cp -R apple-ui-craft-skill .cursor/skills/apple-ui-craft-skill
 
 # Codex
 mkdir -p ~/.codex/skills
-cp -R apple-ui-craft ~/.codex/skills/apple-ui-craft
+cp -R apple-ui-craft-skill ~/.codex/skills/apple-ui-craft-skill
 ```
 
-Then ask the agent to use `apple-ui-craft` for a UI implementation or review.
+Then ask the agent to use `apple-ui-craft-skill` for a UI implementation or review.
 The Skill directs the agent to consume the Token contract and finish with a
 zero-error audit.
 
@@ -82,12 +83,12 @@ npm run check
 Premium quality is most visible outside the default state. The Showcase keeps
 feedback coherent while preserving layout, focus, and user context.
 
-[![Complete state matrix](assets/readme/state-matrix-en.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
+[![Complete state matrix](assets/readme/state-matrix-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#contract)
 
 The Motion Lab uses a fixed-step, frame-rate-independent spring model with
 interruptible retargeting and explicit reduced-motion behavior.
 
-[![Motion Lab](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
+[![Motion Lab](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/#motion-title)
 
 ## 6. Dogfooding Loop
 

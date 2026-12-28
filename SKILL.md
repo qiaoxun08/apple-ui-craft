@@ -1,13 +1,25 @@
 ---
-name: apple-ui-craft
+name: apple-ui-craft-skill
 description: >-
-  Executable design-engineering skill for precise interfaces, complete states,
-  semantic motion, resilient materials, and verified accessibility. Use for
-  premium mobile and desktop UI, product sites, design systems, and interactive
-  demos. Independent methodology; not affiliated with Apple.
+  Agent Skill for executable UI design engineering with precise tokens, complete
+  states, tactile motion, resilient materials, and verified accessibility. Use
+  when building or reviewing premium mobile and desktop UI, product sites,
+  design systems, interactive demos, or AI-generated interfaces that need a
+  measurable product-quality pass. Independent methodology; not affiliated with
+  Apple.
+disable-model-invocation: true
+license: MIT
 ---
 
-# Apple UI Craft
+# Apple UI Craft Skill
+
+## When to Use This Skill
+
+Use this skill when a user asks for a premium UI, landing page, design system,
+interactive product surface, visual QA, or an interface review that must move
+beyond generic component assembly. It is especially useful when the result needs
+to demonstrate hierarchy, optical materials, complete states, responsive
+composition, motion continuity, and release-ready evidence.
 
 Use this skill when interface quality must be intentional, measurable, and
 reproducible. The goal is not imitation of a named platform. It is disciplined

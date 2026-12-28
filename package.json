@@ -1,7 +1,7 @@
 {
-  "name": "apple-ui-craft",
-  "version": "1.1.2",
-  "description": "Apple 级 UI 设计工程 Skill：让每一个像素、状态和动效都有理由。",
+  "name": "apple-ui-craft-skill",
+  "version": "1.2.0",
+  "description": "Agent Skill for executable UI design engineering: precise tokens, complete states, tactile motion, and verified accessibility.",
   "type": "module",
   "license": "MIT",
   "workspaces": [
@@ -38,15 +38,19 @@
     "interaction-design",
     "accessibility",
     "motion-design",
-    "premium-ui"
+    "premium-ui",
+    "claude-code",
+    "cursor",
+    "codex",
+    "skill-package"
   ],
-  "homepage": "https://github.com/qiaoxun08/apple-ui-craft",
+  "homepage": "https://github.com/qiaoxun08/apple-ui-craft-skill",
   "repository": {
     "type": "git",
-    "url": "https://github.com/qiaoxun08/apple-ui-craft.git"
+    "url": "https://github.com/qiaoxun08/apple-ui-craft-skill.git"
   },
   "bugs": {
-    "url": "https://github.com/qiaoxun08/apple-ui-craft/issues"
+    "url": "https://github.com/qiaoxun08/apple-ui-craft-skill/issues"
   },
   "engines": {
     "node": ">=20"

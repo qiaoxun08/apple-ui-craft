@@ -1,7 +1,8 @@
-# Apple UI Craft
+# Apple UI Craft Skill
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml)
-[![在线演示](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml)
+[![Agent Skill](https://img.shields.io/badge/Agent-Skill-7C3AED)](SKILL.md)
+[![在线演示](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **看得见的精准，跑得起来的规则。**
@@ -9,7 +10,7 @@
 > 一个设计工程 Skill：包含可执行 Token 合同、完整状态系统、原创动效模型，
 > 以及能够证明最终效果的产品级 Showcase。
 
-[![Apple UI Craft Showcase](assets/readme/hero-desktop-zh.png)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![Apple UI Craft Skill Showcase](assets/readme/hero-desktop-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/)
 
 ## 1. 成品证明
 
@@ -21,11 +22,11 @@
 - **完整状态：** 覆盖焦点、按压、禁用、加载、校验、错误、过期和恢复。
 - **包容性：** 支持键盘、鼠标、触控、明暗主题、减少动态、对比度和强制颜色降级。
 
-[![交互式前后对比](assets/readme/comparison-zh.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
+[![交互式前后对比](assets/readme/comparison-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#proof)
 
 ## 2. 核心差异
 
-多数设计指南止步于形容词。Apple UI Craft 把这些要求绑定到精确数值和自动验证：
+多数设计指南止步于形容词。Apple UI Craft Skill 把这些要求绑定到精确数值和自动验证：
 
 - `tokens/ui-craft.tokens.json` 定义间距、圆角、排版、材质、动效和弹簧参数。
 - `scripts/ui-craft-audit.mjs` 检查焦点、悬停门控、减少动态、Token 绕过和不安全过渡。
@@ -34,27 +35,27 @@
 
 完整数值表与设计理由见 [`docs/token-contract.md`](docs/token-contract.md)。
 
-## 3. Skill 快速开始
+## 3. Agent Skill 快速开始
 
 安装到你正在使用的 Agent：
 
 ```bash
-git clone https://github.com/qiaoxun08/apple-ui-craft.git
+git clone https://github.com/qiaoxun08/apple-ui-craft-skill.git
 
 # Claude Code
 mkdir -p ~/.claude/skills
-cp -R apple-ui-craft ~/.claude/skills/apple-ui-craft
+cp -R apple-ui-craft-skill ~/.claude/skills/apple-ui-craft-skill
 
 # Cursor，放在项目内
 mkdir -p .cursor/skills
-cp -R apple-ui-craft .cursor/skills/apple-ui-craft
+cp -R apple-ui-craft-skill .cursor/skills/apple-ui-craft-skill
 
 # Codex
 mkdir -p ~/.codex/skills
-cp -R apple-ui-craft ~/.codex/skills/apple-ui-craft
+cp -R apple-ui-craft-skill ~/.codex/skills/apple-ui-craft-skill
 ```
 
-随后要求 Agent 使用 `apple-ui-craft` 完成 UI 实现或审查。Skill 会要求它
+随后要求 Agent 使用 `apple-ui-craft-skill` 完成 UI 实现或审查。Skill 会要求它
 消费 Token 合同，并以零错误审计作为交付门禁。
 
 ## 4. Showcase 快速开始
@@ -77,12 +78,12 @@ npm run check
 设计质量最容易在默认状态之外暴露。Showcase 在保持布局、焦点和上下文稳定的同时，
 让所有反馈形成统一语言。
 
-[![完整状态矩阵](assets/readme/state-matrix-zh.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
+[![完整状态矩阵](assets/readme/state-matrix-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/#contract)
 
 Motion Lab 使用固定步长、与帧率无关的弹簧模型，支持连续打断重定向，
 并提供明确的减少动态模式。
 
-[![Motion Lab](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
+[![Motion Lab](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/#motion-title)
 
 ## 6. 自证闭环
 

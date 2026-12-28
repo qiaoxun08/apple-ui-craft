@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Renamed the public project to `apple-ui-craft-skill` and made the Agent Skill identity explicit in the package, README, install paths, and GitHub metadata.
+- Added Claude Code, Cursor, Codex, and skill-package discovery keywords.
+- Updated the GitHub Pages base path and bilingual Live Demo links for the renamed repository.
+
 ## 1.1.2
 
 - Completed the deep interaction QA pass across locales, themes, ambient presets, and viewport widths.
