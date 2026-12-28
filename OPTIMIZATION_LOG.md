@@ -21,3 +21,19 @@ The skill was refined in three deliberate passes before publication.
 - Added CI, changelog, contribution, security, and conduct policies.
 - Refined bilingual README and package metadata.
 - Verified tests, audit, packaging, and privacy boundaries before release.
+
+
+## Pass 4 — Constraint integration
+
+- Added strict spatial rhythm, optical alignment, surface depth, material, motion, component, input, and rendering constraints.
+- Connected the public skill to a reusable constraint system without exposing private project identity or exact production assets.
+
+## Pass 5 — Audit strengthening
+
+- Added checks for `transition: all`, ungated hover, arbitrary inline radii, and cross-browser scrollbar styling.
+- Increased test coverage and reduced avoidable false positives.
+
+## Pass 6 — Product integrity
+
+- Added request-cache semantics, idempotent retry boundaries, permission fail-closed behavior, privacy, progressive enhancement, spatial continuity, and evidence integrity.
+- Completed bilingual documentation, package metadata, and open-source release review.

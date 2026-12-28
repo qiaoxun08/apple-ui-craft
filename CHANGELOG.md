@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Integrated strict spatial, material, motion, component, input, and rendering constraints.
+- Added cross-engine verification, system integration, privacy, request, and permission behavior guidance.
+- Strengthened automated audit for broad transitions, hover gating, arbitrary radii, and scrollbar compatibility.
+- Completed three additional optimization passes aligned to a comprehensive private design-system audit.
+
 ## 0.2.0
 
 - Completed three documented optimization passes.

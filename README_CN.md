@@ -42,6 +42,10 @@ git clone <本仓库地址> ~/.agents/skills/premium-ui-craft
 
 这套 Skill 的目标是让 Agent 不只处理 Happy Path：状态、输入方式、视口、可访问模式和渲染边界都属于界面的一部分。
 
+## 系统完整性
+
+Skill 同样覆盖请求语义、权限 fail-closed、隐私边界、渐进增强、空间连续性和验收证据完整性。高级 UI 质量不仅体现在 Happy Path，也体现在失败、恢复和异步完成时是否可信。
+
 ## License
 
 MIT。

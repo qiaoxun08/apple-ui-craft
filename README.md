@@ -54,6 +54,10 @@ This repository contains generalized craft principles. It does not include propr
 
 The skill is designed to help agents move beyond the happy path: every state, input method, viewport, accessibility mode, and rendering edge case is part of the interface.
 
+## System integrity
+
+The skill also covers request semantics, permission fail-closed behavior, privacy boundaries, progressive enhancement, spatial continuity, and evidence integrity. Premium UI quality includes what happens during failure and recovery—not only the polished default state.
+
 ## License
 
 MIT.

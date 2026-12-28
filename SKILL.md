@@ -78,6 +78,15 @@ Define these families explicitly:
 - **Surfaces:** page, card, sheet, menu, dialog, toast, overlay.
 - **Motion:** enter, exit, reorder, confirmation, interruption, recovery.
 
+## System integrity
+
+A premium interface must remain trustworthy when data is cached, requests fail,
+permissions change, content is private, or navigation crosses pages. Preserve
+raw data boundaries, fail closed for privileged actions, keep write retries
+conservative, and verify async completion before presenting success.
+
+See `reference/system-integration.md` for the full integration contract.
+
 ## Design review
 
 Review the interface in this order:
