@@ -8,8 +8,6 @@
 >
 > Pixels with intent. A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
 
-![Apple UI Craft hero](assets/apple-ui-hero.svg)
-
 ## 为什么值得下载
 
 - It focuses on why a pixel is where it is.
@@ -37,18 +35,21 @@ git clone https://github.com/qiaoxun08/apple-ui-craft.git
 
 | Area | What you get |
 |---|---|
+| Contract | Exact spacing, radius, typography, material, motion, and spring tokens |
 | Craft | Optical alignment, spacing rhythm, surface hierarchy, materials |
 | States | Hover, focus, pressed, selected, disabled, loading, error, recovery |
 | Motion | Spring, continuity, interruption, reduced motion, spatial transitions |
 | Systems | Request semantics, permissions fail-closed, privacy boundaries |
-| Verification | Scorecard, cross-engine review, real-device evidence, UI audit |
+| Verification | Scorecard, cross-engine review, reproducible evidence, executable UI audit |
 
 ## 最小使用方式
 
 ```bash
 npm install
+npm run tokens:check
 npm test
 npm run audit -- .
+npm run security -- .
 ```
 
 ## 隐私与边界
@@ -62,6 +63,9 @@ This is an independent design-engineering methodology inspired by premium platfo
 - `CONTRIBUTING.md` — 贡献边界
 - `SECURITY.md` — 安全反馈
 - `ARCHITECTURE.md` — 项目结构与边界
+- `docs/token-contract.md` — 可执行 Token 合同
+- `docs/clean-room.md` — 原创与许可证边界
+- `reference/audit-cli.md` — UI 审计 CLI 合同
 - `CONTRIBUTING.md` — 贡献边界
 - `SECURITY.md` — 安全反馈
 - `CODE_OF_CONDUCT.md` — 社区准则

@@ -1,58 +1,29 @@
 # System Integration
 
-Premium UI is not isolated from product behavior. Interfaces must remain
-trustworthy when data is cached, requests fail, permissions change, content is
-private, or the application moves across devices.
+Premium UI MUST remain trustworthy outside the happy path.
 
-## Data and request behavior
+## Request Semantics
 
-- Cache raw response payloads and validate them at the read boundary.
-- Automatically retry only clearly idempotent reads for transient gateway
-  failures. Never retry writes merely to improve apparent reliability.
-- Update debounce or cooldown timestamps only after successful completion.
-- Preserve backward compatibility when changing message bodies, media metadata,
-  or shared response fields.
-- Never render transformed data into a shared cache slot that expects raw data.
+- Separate local acknowledgement from asynchronous completion.
+- Preserve user input through validation, loading, offline, and error states.
+- Retry only idempotent work automatically.
+- Reject stale responses and prevent late writes from overwriting newer state.
 
-## Permission and privacy behavior
+## Permissions
 
-- Privileged UI and privileged operations must fail closed.
-- Revalidate permission after asynchronous parsing, hashing, upload, or other
-  state-changing work before committing the action.
-- Configuration permission is not evidence of actual usage; report them
-  separately.
-- Do not infer identity from fixed IDs, array order, or cached authority.
-- Private content must not leak through labels, previews, exports, URLs, logs,
-  screenshots, stale responses, or background tasks.
+- Privileged actions MUST fail closed.
+- Permission changes MUST update both action availability and explanation.
+- Never imply success before the underlying operation is verified.
 
-## Progressive enhancement
+## Privacy
 
-- Preserve readable static content when JavaScript is unavailable.
-- Keep direct reduced-motion paths instead of requiring an animation to reveal
-  content.
-- Maintain route, scroll, focus, and selection continuity across page
-  transitions.
-- Loading fallbacks should not flash incorrectly before hydrated content is
-  ready.
+- Examples, screenshots, logs, exports, URLs, and diagnostics MUST NOT expose
+  private data.
+- Demo data MUST be fictional and obviously replaceable.
+- Reports MUST redact detected credential values.
 
-## Spatial and media continuity
+## Verification
 
-When moving between overview, detail, and return states, preserve:
-
-- the selected object;
-- scroll and viewport context;
-- shared-element geometry where used;
-- media crop and focal point;
-- back/recovery behavior.
-
-A polished transition that loses the user’s place is not successful.
-
-## Evidence integrity
-
-- Distinguish local simulated viewports from real-device verification.
-- For 3D, shaders, camera changes, and high-frequency motion, verify real
-  browser GPU behavior and long tasks.
-- Do not treat zero console errors as proof of visual correctness.
-- Keep reproducible regression tests in the project tree and temporary evidence
-  outside production source when appropriate.
-- Production, source, remote, and device state must be reported separately.
+Run `scripts/ui-craft-audit.mjs` for UI constraints and
+`scripts/security-scan.mjs` for public-release hygiene. Both tools support JSON
+reports and CI exit codes.

@@ -8,8 +8,6 @@
 >
 > Pixels with intent. A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
 
-![Apple UI Craft hero](assets/apple-ui-hero.svg)
-
 ## Why teams download it
 
 - It focuses on why a pixel is where it is.
@@ -37,18 +35,21 @@ git clone https://github.com/qiaoxun08/apple-ui-craft.git
 
 | Area | What you get |
 |---|---|
+| Contract | Exact spacing, radius, typography, material, motion, and spring tokens |
 | Craft | Optical alignment, spacing rhythm, surface hierarchy, materials |
 | States | Hover, focus, pressed, selected, disabled, loading, error, recovery |
 | Motion | Spring, continuity, interruption, reduced motion, spatial transitions |
 | Systems | Request semantics, permissions fail-closed, privacy boundaries |
-| Verification | Scorecard, cross-engine review, real-device evidence, UI audit |
+| Verification | Scorecard, cross-engine review, reproducible evidence, executable UI audit |
 
 ## Minimal usage
 
 ```bash
 npm install
+npm run tokens:check
 npm test
 npm run audit -- .
+npm run security -- .
 ```
 
 ## Privacy and boundaries
@@ -59,7 +60,7 @@ This is an independent design-engineering methodology inspired by premium platfo
 
 - Node.js 20+
 - npm 10+
-- A modern evergreen browser for the playground or demo
+- No browser is required for the Skill core
 
 ## Project status
 
@@ -72,6 +73,9 @@ Active. The public scope is intentionally focused, documented, tested, and safe 
 - `CONTRIBUTING.md` — contribution boundaries
 - `SECURITY.md` — security reporting
 - `ARCHITECTURE.md` — project structure and boundaries
+- `docs/token-contract.md` — executable token contract
+- `docs/clean-room.md` — originality and licensing boundary
+- `reference/audit-cli.md` — audit CLI contract
 - `CONTRIBUTING.md` — contribution boundaries
 - `SECURITY.md` — security reporting
 - `CODE_OF_CONDUCT.md` — community expectations

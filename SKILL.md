@@ -1,110 +1,152 @@
 ---
 name: apple-ui-craft
 description: >-
-  Apple 级 UI 设计工程 Skill：光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。Use for premium mobile and desktop interfaces, product websites, design systems, interactive demos, and high-trust application UI. Independent methodology; not affiliated with Apple.
+  Executable design-engineering skill for precise interfaces, complete states,
+  semantic motion, resilient materials, and verified accessibility. Use for
+  premium mobile and desktop UI, product sites, design systems, and interactive
+  demos. Independent methodology; not affiliated with Apple.
 ---
 
-# Premium UI Craft
+# Apple UI Craft
 
-Use this skill when visual quality must feel intentional at every scale. The
-goal is not imitation of a named platform; it is the disciplined execution of
-precision, hierarchy, feedback, continuity, and restraint.
+Use this skill when interface quality must be intentional, measurable, and
+reproducible. The goal is not imitation of a named platform. It is disciplined
+execution of hierarchy, alignment, feedback, continuity, and restraint.
 
-## Product-quality principles
+Normative terms in this skill:
 
-1. **Optical alignment beats mathematical alignment.**
-   Correct perceived centering, icon balance, text baselines, and edge rhythm.
+- **MUST**: required for acceptance.
+- **SHOULD**: required unless a recorded exception improves accessibility,
+  robustness, or comprehension.
+- **MAY**: optional implementation detail.
 
-2. **Surfaces should establish hierarchy.**
-   Distinguish content, containers, elevated controls, and overlays through
-   spacing and contrast before using blur or shadow.
+## Binding Contract
 
-3. **Materials must have a reason.**
-   Translucency, depth, highlights, and texture should communicate layering or
-   physical response. Avoid decorative glass.
+The executable source of truth is:
 
-4. **Every state is part of the interface.**
-   Design default, hover, focus, pressed, selected, disabled, loading, empty,
-   error, success, stale, offline, and recovery states.
+- `tokens/ui-craft.tokens.json` — semantic values and constraints.
+- `tokens/generated/ui-craft.css` — generated CSS custom properties.
+- `tokens/generated/ui-craft.d.ts` — generated token path types.
+- `scripts/ui-craft-audit.mjs` — project audit CLI.
 
-5. **Motion communicates continuity.**
-   Preserve object identity between states. Use interruptible, weighted motion
-   for direct manipulation and restrained transitions for navigation.
+Do not replace these values with subjective estimates. A project MUST either
+consume the generated tokens or record a public exception with its rationale.
 
-6. **Input should feel immediate.**
-   Respond within one frame where possible. Separate visual acknowledgement
-   from asynchronous completion.
+Run the audit from the installed skill directory:
 
-7. **Typography is spatial.**
-   Control line length, rhythm, hierarchy, truncation, localization, and dynamic
-   type. Do not reduce legibility to preserve a composition.
+```bash
+node scripts/ui-craft-audit.mjs <project-root> \
+  --config tokens/ui-craft.tokens.json \
+  --format human
+```
 
-8. **Touch and pointer ergonomics are different.**
-   Size targets for the input method, account for thumb reach, and avoid hover-
-   only functionality.
+For CI, generate a machine-readable report:
 
-9. **Accessibility is visual quality.**
-   Support contrast, focus visibility, reduced motion, keyboard navigation,
-   screen-reader semantics, zoom, and reflow.
+```bash
+node scripts/ui-craft-audit.mjs <project-root> \
+  --config tokens/ui-craft.tokens.json \
+  --format json \
+  --report reports/ui-craft-audit.json
+```
 
-10. **Performance is visible polish.**
-    Avoid layout thrash, oversized layers, excessive blur, expensive shadows,
-    and animation that changes layout every frame.
+The formal project gate MUST report zero errors. Warnings MUST be resolved or
+documented before design sign-off.
 
-## High-polish constraints
+## Execution Workflow
 
-Use a disciplined spacing rhythm, role-based shape scale, deliberate surface
-depth, semantic motion, complete states, and cross-engine verification. Premium
-quality comes from the consistency of these constraints, not from adding more
-effects.
+1. **Frame the task.** Identify the user, job, hierarchy, constraints, and
+   definition of done before styling.
+2. **Bind the contract.** Import `tokens/generated/ui-craft.css` and use
+   semantic `--uc-*` variables.
+3. **Design the state contract.** Specify default, hover, focus, pressed,
+   selected, disabled, loading, empty, error, success, stale, offline, and
+   recovery behavior before implementation.
+4. **Build the spatial system.** Use the exact spacing, radius, typography,
+   sizing, and elevation tokens.
+5. **Add semantic motion.** Use only documented durations and easing, or the
+   independent damped-spring parameters in the token contract.
+6. **Audit and verify.** Run the CLI, type checks, tests, accessibility checks,
+   responsive review, and rendering review.
 
-The detailed constraint and verification system is in:
+## Spatial Rules
 
-- `reference/constraint-system.md`
-- `reference/verification-protocol.md`
+- Use only the documented spacing scale. Do not introduce arbitrary margins or
+  padding to repair weak hierarchy.
+- Use role-based radii: control, surface, panel, or pill.
+- Meet the `44px` minimum target size for pointer and touch controls.
+- Use a visible `2px` focus ring with `3px` offset.
+- Preserve readable line length and localization expansion.
 
-## Interface system
+## Material Rules
 
-Define these families explicitly:
+- Establish depth through spacing, contrast, and surface color before blur.
+- Blur MUST explain layering and MUST have a solid fallback.
+- Use optical edge highlights instead of opaque decorative outlines.
+- Keep translucent surfaces readable over variable content.
+- Support reduced transparency, increased contrast, and forced colors.
 
-- **Content:** headings, body, labels, captions, data.
-- **Controls:** buttons, fields, menus, sliders, toggles, segmented controls.
-- **Feedback:** validation, progress, success, warning, destructive actions.
-- **Navigation:** hierarchy, back behavior, active state, orientation.
-- **Surfaces:** page, card, sheet, menu, dialog, toast, overlay.
-- **Motion:** enter, exit, reorder, confirmation, interruption, recovery.
+## State Rules
 
-## System integrity
+- Design every state listed in `reference/state-matrix.md`.
+- Hover behavior MUST be gated to `hover: hover` and `pointer: fine`.
+- Focus visibility MUST equal or exceed hover feedback.
+- Preserve input and context through validation, failure, and retry.
+- Present success only after the underlying operation has completed.
+- Keep loading, empty, error, and recovery feedback attached to the affected
+  content.
 
-A premium interface must remain trustworthy when data is cached, requests fail,
-permissions change, content is private, or navigation crosses pages. Preserve
-raw data boundaries, fail closed for privileged actions, keep write retries
-conservative, and verify async completion before presenting success.
+## Motion Rules
 
-See `reference/system-integration.md` for the full integration contract.
+- Acknowledge direct input immediately.
+- Use transform and opacity for visual movement; do not animate layout
+  properties when a stable transform is possible.
+- Use one semantic-to-motion mapping across the product.
+- Motion MUST remain interruptible and deterministic under repeated input.
+- `prefers-reduced-motion` MUST remove large movement while preserving state
+  communication.
+- Spring implementations MUST use the public parameters and settle thresholds
+  in `tokens/ui-craft.tokens.json`.
 
-## Design review
+## Trust Rules
 
-Review the interface in this order:
+- Fail closed for privileged actions.
+- Do not claim completion for stale, offline, or unverified writes.
+- Keep raw data boundaries explicit.
+- Never leak private information through examples, screenshots, URLs, logs, or
+  exports.
+- Distinguish simulated viewport evidence from real-device evidence.
+
+## Design Review
+
+Review in this order:
 
 1. comprehension;
 2. hierarchy;
-3. alignment;
-4. interaction states;
+3. optical alignment;
+4. state completeness;
 5. motion continuity;
 6. accessibility;
-7. responsiveness;
+7. responsive behavior;
 8. rendering quality;
 9. content clarity;
 10. performance risk.
 
-Do not declare a design finished because the happy path looks polished.
+Score the review with `reference/review-scorecard.md`. Any dimension below 3
+blocks premium sign-off.
 
-## Originality boundary
+## Definition of Done
 
-This skill transfers craft principles but does not reproduce proprietary design
-systems, icons, sounds, materials, exact metrics, motion curves, copy, or
-component names.
+- Token contract is imported and synchronized.
+- Required states are implemented and tested.
+- Keyboard, focus, zoom, reflow, and reduced motion pass.
+- Light and dark themes pass contrast review.
+- Hover is pointer-gated.
+- The UI Craft audit reports zero errors.
+- Visual evidence is reproducible and privacy-safe.
 
-Derive a new visual language from the product’s audience, content, and
-behavior.
+## Originality Boundary
+
+This skill transfers design-engineering principles. It MUST NOT reproduce
+proprietary design systems, icons, sounds, materials, exact product copy, or
+component names. Derive an original visual language from the product's
+audience, content, and behavior.

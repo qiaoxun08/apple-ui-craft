@@ -1,17 +1,33 @@
 # Architecture
 
-## Skill layer
+## Skill Core
 
-`SKILL.md` defines the Apple-grade UI craft stance: optical precision, material hierarchy, tactile state design, semantic motion, and real-device verification.
+- `SKILL.md` defines the normative workflow.
+- `reference/` translates the workflow into focused implementation contracts.
+- `tokens/ui-craft.tokens.json` is the single source of truth for visual
+  constraints.
+- `scripts/build-tokens.mjs` generates CSS and TypeScript outputs.
+- `scripts/ui-craft-audit.mjs` enforces UI constraints.
+- `scripts/security-scan.mjs` enforces public-release hygiene.
 
-## Reference layer
+## Showcase Boundary
 
-`reference/` contains state, motion, visual-system, system-integration, verification, and review-scorecard guidance.
+`showcase/` is a proof project. It consumes generated tokens and demonstrates
+the Skill contract through a product-first interface. Intentional Before
+fixtures live under `showcase/src/comparator/before-fixtures/` and are audited
+separately from the formal zero-error path.
 
-## Tooling layer
+## Verification Loop
 
-`scripts/ui-craft-audit.mjs` performs lightweight checks for focus visibility, reduced motion, material fallback, transition breadth, pointer gating, radius entropy, scrollbar compatibility, and elevation entropy.
+The intended dogfooding loop is:
 
-## Distribution boundary
+1. Define rules and tokens.
+2. Build the showcase from those rules.
+3. Audit the showcase with the shipped CLI.
+4. Generate reproducible evidence.
+5. Publish clear before-and-after audit counts.
 
-This is an independent design-engineering methodology. It contains original diagrams and abstract examples only, not proprietary platform assets or private product systems.
+## Distribution Boundary
+
+This is an independent design-engineering methodology. It contains original
+rules, original code, synthetic examples, and license-compatible assets only.

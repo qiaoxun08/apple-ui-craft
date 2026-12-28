@@ -1,25 +1,33 @@
 # Motion Language
 
-Motion should explain continuity, weight, hierarchy, or state.
+Use only values from `../tokens/ui-craft.tokens.json`.
 
-## Principles
+## Semantics
 
-- Preserve object identity between states.
-- Use interruptible motion for direct manipulation.
-- Keep movement proportional to the semantic change.
-- Avoid animating layout properties when transform can achieve the result.
-- Respect `prefers-reduced-motion`.
-- Provide pause or reset for continuous motion.
+- Acknowledge: `micro`, immediate transform or opacity feedback.
+- Navigate: `quick` or `standard`, preserve object identity.
+- Reorder: `standard`, use transform-based movement.
+- Emphasize: `deliberate`, reserve for meaningful state changes.
+- Narrative: `600ms`, only when motion is part of the content experience.
 
-## Questions before animating
+## Spring Contract
 
-1. What information does this movement communicate?
-2. What happens when it is interrupted?
-3. Does it remain understandable without motion?
-4. Does it preserve focus and reading order?
-5. Does it create layout shift or rendering cost?
+- Use the documented stiffness, damping, mass, fixed step, and settle
+  thresholds.
+- Simulators MUST use a standard damped harmonic oscillator model.
+- Repeated input MUST retarget from the current position and velocity.
+- The solver MUST settle deterministically and MUST NOT depend on frame rate.
 
-## Reduced-motion behavior
+## Reduced Motion
 
-Replace large movement with a short opacity change or immediate state change.
-Do not remove feedback entirely; preserve a visible state transition.
+- Remove large translation, scaling, parallax, and continuous movement.
+- Preserve state through immediate placement, short opacity feedback, or both.
+- Never remove feedback entirely.
+
+## Performance
+
+- Prefer transform and opacity.
+- Do not animate layout properties when a stable transform or container-query
+  calculation is possible.
+- Avoid continuous work while hidden.
+- Do not create oversized compositing layers for small controls.

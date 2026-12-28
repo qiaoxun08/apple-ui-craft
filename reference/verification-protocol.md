@@ -1,44 +1,35 @@
 # Verification Protocol
 
-## Evidence matrix
+## Required Matrix
 
-| Surface | Required evidence |
-|---|---|
-| Desktop | Light and dark screenshots, keyboard traversal, pointer states |
-| Tablet | Reflow, touch targets, navigation and dock behavior |
-| Mobile | Narrow viewport, dynamic type, safe areas, thumb reach |
-| WebKit | Overlay material and background sampling |
-| Chromium | Transform, compositing, focus, and performance behavior |
-| Reduced motion | Functional equivalent without large movement |
-| Async states | Loading, stale, offline, error, recovery, and retry |
+- Light and dark themes.
+- Desktop, tablet, and `360px` mobile.
+- Keyboard traversal and focus restoration.
+- Pointer hover and touch input.
+- Reduced motion, reduced transparency, increased contrast, and forced colors.
+- Loading, empty, error, stale, offline, destructive, and recovery states.
 
-## Visual review
+## Tooling
 
-Inspect the implementation at representative breakpoints and zoom levels.
-Look for:
+```bash
+npm run tokens:check
+npm test
+npm run audit -- .
+npm run security -- .
+```
 
-- optical alignment drift;
-- accidental divider duplication;
-- clipped text, shadows, or rounded corners;
-- material contrast failures;
-- controls that move when hovered or filled;
-- dock, modal, keyboard, and safe-area collisions;
-- state labels that appear to promise completion too early.
+For a project outside this repository:
 
-## Performance review
+```bash
+node scripts/ui-craft-audit.mjs <project-root> \
+  --config tokens/ui-craft.tokens.json \
+  --format json \
+  --report reports/ui-craft-audit.json
+```
 
-Measure or reason about:
+## Evidence
 
-- layout thrash;
-- oversized layers and blur regions;
-- `transition: all`;
-- per-frame allocation;
-- continuously running work while hidden;
-- animation of layout properties where transforms are sufficient;
-- GPU-heavy effects on lower-powered hardware.
-
-## Security and privacy review
-
-UI work must not leak or imply private information through labels, examples,
-screenshots, logs, exports, URLs, or state. Privileged actions should fail
-closed and communicate completion only after the underlying operation succeeds.
+- Visual evidence MUST record viewport, theme, preference mode, and scenario.
+- Motion evidence MUST use fixed, reproducible timing.
+- A static screenshot MUST NOT be the only proof for motion or performance.
+- Real-device evidence MUST be distinguished from simulated viewport evidence.

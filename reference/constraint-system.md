@@ -1,88 +1,53 @@
 # Constraint System
 
-High-polish interfaces are defined as much by their constraints as by their
-visual effects. Apply the following rules together; isolated rules do not
-produce premium quality.
+This document is normative. Exact values live in
+`../tokens/ui-craft.tokens.json`; generated CSS lives in
+`../tokens/generated/ui-craft.css`.
 
-## Spatial discipline
+## Spatial Discipline
 
-- Use a compact spacing rhythm anchored to a small base unit. The accepted
-  steps should be few, repeatable, and documented.
-- Prefer whitespace to borders and dividers for hierarchy.
-- Every alignment should appear to follow one invisible line. A visible one-pixel
-  drift is a defect.
-- Keep content density subordinate to breathing room. Remove before compressing.
-- Use role-based radius scales. Nested wells may use a concentric relationship
-  to their outer surface; do not scatter arbitrary pixel radii through markup.
+- Spacing MUST use the scale `0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64px`.
+- Radii MUST use `control`, `surface`, `panel`, or `pill`.
+- Controls MUST meet the `44px` target-size token.
+- Reading content SHOULD remain within `720px`; product layouts MUST NOT exceed
+  the `1180px` page-width token without a recorded exception.
+- Dividers are subordinate to whitespace. Do not stack borders and dividers to
+  repair weak grouping.
 
-## Surface and material discipline
+## Surface Discipline
 
-- Establish depth order: page, content surface, elevated surface, overlay.
-- Translucent materials must retain contrast over variable content.
-- A glass-like surface needs an optical edge or highlight, not a hard opaque
-  white outline.
-- Do not make translucent surfaces so opaque that the layer relationship
-  disappears.
-- Hover and press states should change light, color, or small-scale response.
-  They should not reshape the object.
-- Blur, refraction, and dispersion must explain layering or interaction. They
-  are not default decoration.
+- Establish depth in this order: canvas, surface, raised surface, overlay.
+- Use the light and dark semantic color tokens as complete themes. Do not mix
+  unreviewed literals into component code.
+- Blur MUST use `subtle`, `material`, or `overlay`, with a solid fallback.
+- Edge highlights MUST use the theme highlight and edge-shadow tokens.
+- Nested wells MUST use `surface-muted`; do not create arbitrary card variants.
 
-## Motion discipline
+## Input Discipline
 
-- Motion should have a quiet, living rhythm rather than constant linear travel.
-- Use spring-like response for direct manipulation and interruptible movement.
-- Keep one semantic consistently mapped to one behavior across the product:
-  loading, acknowledgement, navigation, selection, and recovery should not
-  invent unrelated animations.
-- Skeleton feedback must remain visible but quiet on the real background.
-- `prefers-reduced-motion` must remove large movement while preserving state
-  communication.
-- Animations should not create layout shift or require full-page offscreen
-  rendering.
+- The complete clickable control area MUST meet `44px`.
+- Hover MUST be gated to `hover: hover` and `pointer: fine`.
+- Focus MUST use a visible `2px` ring and `3px` offset.
+- Pointer input MUST receive immediate acknowledgement.
+- Keyboard behavior MUST preserve focus order and programmatic labels.
 
-## Component discipline
+## Rendering Discipline
 
-- Use a small set of surface archetypes instead of unlimited card variants:
-  focal, metric, content, grouped, and elevated/glass.
-- A static surface must not advertise hover or press behavior.
-- Nested content should use an inset well rather than a hard-bordered child
-  card.
-- Avoid double dividers. If a container owns dividers, descendants must not
-  add another set.
-- Grids should adapt to content count; do not leave holes because a fixed
-  four-column template cannot express an odd or sparse set.
-- Loading, stale, empty, error, and recovery messages should remain attached to
-  the content they describe.
+- Validate light and dark themes, `360px`, `640px`, `768px`, `1024px`,
+  `1280px`, and `1440px`.
+- Validate text baselines, optical centering, clipping, cropping, and shadows.
+- Validate reduced motion, reduced transparency, increased contrast, and forced
+  colors.
+- Use real-browser evidence for motion and compositing; static screenshots are
+  not sufficient for animation claims.
 
-## Input discipline
+## Audit Gate
 
-- Touch targets should meet platform accessibility minimums and include the
-  full clickable padding.
-- Pointer-only hover behavior must be gated to fine-pointer devices.
-- Input feedback should begin immediately, even when completion is async.
-- Preserve user input and context through validation, loading, and failure.
-- Focus states must be visible and equivalent in quality to hover states.
+Run:
 
-## Rendering discipline
+```bash
+node ../scripts/ui-craft-audit.mjs <project-root> --config ../tokens/ui-craft.tokens.json
+```
 
-- Validate light and dark modes, high-density displays, zoom, and small
-  viewports.
-- Check text baselines, icon optical centering, one-pixel borders, shadow
-  clipping, and media cropping.
-- Translucent effects must be checked in engines that may sample backgrounds
-  differently.
-- High-frequency animation, 3D rendering, shaders, and camera changes require
-  real-browser performance evidence; static screenshots are insufficient.
-- Distinguish simulated viewport evidence from real-device evidence in reports.
-
-## Verification discipline
-
-Use a four-step loop:
-
-1. Audit the current implementation against the constraints.
-2. Explain why each proposed change exists.
-3. Review the result before asking for user approval.
-4. Run type, build, visual, accessibility, and performance checks.
-
-A design change is not complete because the happy path screenshot looks good.
+The formal code path MUST report zero errors. Warnings require resolution or a
+written exception.

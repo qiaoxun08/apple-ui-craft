@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
     "audit": "node scripts/ui-craft-audit.mjs",
+    "security": "node scripts/security-scan.mjs",
     "test": "vitest run",
-    "check": "npm test && npm run audit -- ."
+    "check": "npm run tokens:check && npm test && npm run audit -- . && npm run security -- ."
   },
   "devDependencies": {
     "vitest": "^2.1.8"
@@ -38,9 +41,12 @@
     "reference",
     "examples.md",
     "scripts",
+    "tokens",
     "assets",
+    "docs",
     "README.md",
     "README_CN.md",
+    "ARCHITECTURE.md",
     "LICENSE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",

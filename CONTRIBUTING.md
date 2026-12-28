@@ -1,15 +1,40 @@
 # Contributing
 
-Contributions should make the project more useful, understandable, and safe to adapt.
+Contributions should make Apple UI Craft more useful, measurable, original, and
+safe to adapt.
 
-## Before opening a PR
+## Development Boundary
 
-- Keep the public scope focused.
-- Add or update tests for behavioral changes.
-- Run the project checks locally.
-- Do not commit credentials, private paths, real user data, or proprietary assets.
-- Explain the user-visible reason for a change, not only the implementation.
+- Keep Skill rules and executable tooling in the repository root.
+- Keep visual proof code in `showcase/`.
+- Treat `tokens/ui-craft.tokens.json` as the source of truth.
+- Never edit generated token outputs manually.
+- Do not copy Apache-2.0 code, proprietary design systems, real screenshots,
+  private data, credentials, local paths, or private project markers.
 
-## Review standard
+## Required Checks
 
-A good contribution improves the product experience, documentation, accessibility, performance, or maintainability without making the project harder to understand.
+```bash
+npm run tokens:check
+npm test
+npm run audit -- .
+npm run security -- .
+```
+
+Behavior changes require focused tests. UI changes require both a passing
+formal audit and reproducible visual evidence.
+
+## Before Opening a PR
+
+- Explain the user-visible reason for the change.
+- Record accessibility and responsive behavior.
+- Keep dependencies minimal and license-compatible.
+- Confirm generated files are synchronized.
+- Confirm no secret, private identity, private domain, or machine-specific path
+  is present.
+
+## Review Standard
+
+A good contribution improves product experience, documentation,
+accessibility, performance, originality, or maintainability without weakening
+the executable contract.

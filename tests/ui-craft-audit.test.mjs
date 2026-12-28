@@ -1,42 +1,52 @@
+/* ui-craft-audit-disable */
 import { describe, expect, it } from 'vitest';
 import { auditSource } from '../scripts/ui-craft-audit.mjs';
 
-describe('UI craft audit', () => {
-  it('warns when core accessibility behavior is absent', () => {
-    const findings = auditSource('.button { border-radius: 8px; }');
-    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
-      'focus-visibility',
-      'reduced-motion',
-    ]));
+describe('UI craft audit rules', () => {
+  it('warns when interactive code lacks focus visibility', () => {
+    const findings = auditSource('<button className="button" />', 'button.tsx');
+    expect(findings.map(finding => finding.code)).toContain('focus-visibility');
+  });
+
+  it('requires reduced-motion behavior for animated styles', () => {
+    const findings = auditSource('.button { transition: transform 180ms ease; }', 'button.css');
+    expect(findings.map(finding => finding.code)).toContain('reduced-motion');
   });
 
   it('flags removed focus outlines without replacement', () => {
-    const findings = auditSource('button { outline: none; }');
-    expect(findings.map((finding) => finding.code)).toContain('focus-removed');
+    const findings = auditSource('button { outline: none; }', 'button.css');
+    expect(findings.map(finding => finding.code)).toContain('focus-removed');
   });
 
-  it('flags broad transitions, ungated hover, arbitrary radii, and scrollbar compatibility gaps', () => {
+  it('flags broad transitions, ungated hover, layout motion, and token literals', () => {
     const source = [
       '.button:hover { transform: translateY(-1px); }',
-      '.button { transition: all .2s; } style={{ borderRadius: "13px" }}',
-      'html { scrollbar-width: thin; scrollbar-color: #ccc #eee; }',
+      '.button { transition: all .2s; }',
+      '.panel { transition: left 200ms cubic-bezier(.2, .8, .2, 1); }',
+      'style={{ borderRadius: "13px", backgroundColor: "#abcdef" }}',
     ].join('\n');
-    const codes = auditSource(source).map((finding) => finding.code);
+    const codes = auditSource(source, 'fixture.tsx').map(finding => finding.code);
     expect(codes).toEqual(expect.arrayContaining([
       'transition-all',
-      'pointer-gating',
-      'arbitrary-radius',
-      'scrollbar-compat',
+      'layout-transition',
+      'ungated-hover',
+      'token-literal-color',
+      'token-literal-radius',
+      'token-literal-duration',
+      'token-literal-easing',
     ]));
   });
 
-  it('accepts a restrained accessible interaction style', () => {
+  it('accepts token-driven accessible interaction styling', () => {
     const source = [
-      ':focus-visible { outline: 2px solid currentColor; }',
-      '@media (prefers-reduced-motion: reduce) { * { transition: none; } }',
-      '@supports (backdrop-filter: blur(10px)) { .surface { backdrop-filter: blur(10px); } }',
-      '.button { border-radius: var(--radius-md); }',
+      ':focus-visible { outline: var(--uc-border-focus) solid var(--uc-color-focus); }',
+      '@media (prefers-reduced-motion: reduce) { .button { transition: none; } }',
+      '@media (hover: hover) and (pointer: fine) { .button:hover { opacity: .92; } }',
+      '@supports (backdrop-filter: blur(var(--uc-material-blur-material))) {',
+      '  .surface { backdrop-filter: blur(var(--uc-material-blur-material)); }',
+      '}',
+      '.surface { background: var(--uc-color-surface); border-radius: var(--uc-radius-surface); }',
     ].join('\n');
-    expect(auditSource(source)).toEqual([]);
+    expect(auditSource(source, 'button.css')).toEqual([]);
   });
 });

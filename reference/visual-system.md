@@ -1,31 +1,35 @@
 # Visual System
 
-## Optical quality
-
-- Align icons and labels by perceived weight, not only bounding boxes.
-- Correct text baselines, punctuation, and numerals.
-- Keep corner radii, borders, spacing, and elevation on a coherent scale.
-- Check small-size rendering, high-density displays, and zoom.
-
-## Materials
-
-Use translucency, depth, highlight, and blur only when they explain layering.
-Always retain a solid fallback and verify contrast over variable content.
+The token source of truth is `../tokens/ui-craft.tokens.json`.
 
 ## Typography
 
-- Use no more than the minimum number of type families required.
-- Define roles for display, title, body, label, caption, and data.
-- Preserve readable line length and localization expansion.
-- Avoid truncating essential information.
+- Use the single public sans-serif stack.
+- Roles MUST map to caption, label, body, title, or display tokens.
+- Use the exact font sizes, line heights, and tracking values in the contract.
+- Preserve localization expansion and dynamic type. Do not truncate essential
+  information to preserve a composition.
 
-## Rendering review
+## Color
 
-Inspect:
+- Use semantic tokens for canvas, surface, text, border, accent, status, and
+  focus roles.
+- Both light and dark themes MUST be reviewed as complete themes.
+- Do not derive one-off component colors with opacity overlays when a semantic
+  state token already exists.
 
-- text antialiasing and weight;
-- 1px borders and fractional positioning;
-- shadow clipping and layer edges;
-- image scaling and focal preservation;
-- motion at 60Hz and lower-powered devices;
-- light, dark, high-contrast, and zoomed states.
+## Materials
+
+- Spacing and contrast create hierarchy first.
+- Blur communicates layering only.
+- A translucent surface MUST retain a solid fallback for browsers or user
+  preferences that disable the effect.
+- A material edge MUST remain visible in light, dark, increased-contrast, and
+  forced-color modes.
+
+## Rendering Review
+
+Inspect optical centering, baseline drift, focus rings, clipped shadows,
+fractional borders, media cropping, small-size text, and high-density output.
+Record visual exceptions with the viewport and user preference that exposes
+them.
