@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+- Completed the deep interaction QA pass across locales, themes, ambient presets, and viewport widths.
+- Fixed slider Home/End/PageUp/PageDown keyboard behavior.
+- Localized document title and description with the active language.
+- Verified upright text geometry, zero horizontal overflow, zero control overlap, and exact slider/toggle endpoint spacing.
+- Made README asset capture resilient to an existing local Vite preview process.
+
 ## 1.1.1
 
 - Removed the residual perspective tilt that made product text appear rotated.

@@ -52,8 +52,20 @@ export function TactileSlider({
         }}
         onPointerCancel={() => setPressed(false)}
         onKeyDown={event => {
-          if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') onChange(Math.max(0, value - 5));
-          if (event.key === 'ArrowRight' || event.key === 'ArrowUp') onChange(Math.min(100, value + 5));
+          const nextByKey: Record<string, number> = {
+            ArrowLeft: value - 5,
+            ArrowDown: value - 5,
+            ArrowRight: value + 5,
+            ArrowUp: value + 5,
+            PageDown: value - 10,
+            PageUp: value + 10,
+            Home: 0,
+            End: 100,
+          };
+          if (Object.hasOwn(nextByKey, event.key)) {
+            event.preventDefault();
+            onChange(Math.max(0, Math.min(100, nextByKey[event.key])));
+          }
         }}
       >
         <span className="tactile-slider-fill" aria-hidden="true" />

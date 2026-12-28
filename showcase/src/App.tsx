@@ -41,13 +41,15 @@ function AppShell({
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title = t.documentTitle;
+    document.querySelector('meta[name=\"description\"]')?.setAttribute('content', t.heroSummary);
     document.documentElement.dataset.uiCraftTheme = theme;
     document.documentElement.dataset.uiCraftAmbient = ambient;
     document.documentElement.dataset.uiCraftMotion = motion;
     document.documentElement.dataset.uiCraftInspect = inspect;
     document.documentElement.dataset.uiCraftCapture = captureMode ? 'true' : 'false';
     syncQuery({ lang: language, theme, ambient, motion, inspect });
-  }, [ambient, captureMode, inspect, language, motion, theme]);
+  }, [ambient, captureMode, inspect, language, motion, t.documentTitle, t.heroSummary, theme]);
 
   return (
     <div className="showcase-page">

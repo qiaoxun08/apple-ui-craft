@@ -38,6 +38,11 @@ describe('UI craft audit rules', () => {
     ]));
   });
 
+  it('rejects perspective rotations that skew text and product surfaces', () => {
+    const findings = auditSource('.product { transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }', 'product.css');
+    expect(findings.map(finding => finding.code)).toContain('three-d-text-transform');
+  });
+
   it('accepts token-driven accessible interaction styling', () => {
     const source = [
       ':focus-visible { outline: var(--uc-border-focus) solid var(--uc-color-focus); }',

@@ -189,7 +189,7 @@ async function main() {
   const tokenHash = hash(JSON.stringify(tokenContract));
   const previewProcess = process.env.PREVIEW_URL
     ? null
-    : spawn('npm', ['run', 'preview', '--workspace', 'showcase', '--', '--port', String(port)], {
+    : spawn('npm', ['run', 'preview', '--workspace', 'showcase', '--', '--port', String(port), '--bypass-lock'], {
       cwd: projectRoot,
       stdio: 'ignore',
     });

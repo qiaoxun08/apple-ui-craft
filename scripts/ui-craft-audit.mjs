@@ -134,6 +134,14 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
     add('error', 'transition-all', 'Avoid transition: all; animate intentional properties only.', transitionAll.index);
   }
 
+  const perspectiveTransform = firstMatch(
+    source,
+    /transform\s*:[^;{}]*(?:perspective\s*\([^)]*\)[^;{}]*rotate[XY]\s*\(|rotate[XY]\s*\([^)]*\)[^;{}]*perspective\s*\()/i,
+  );
+  if (perspectiveTransform) {
+    add('error', 'three-d-text-transform', 'Do not use perspective rotation on text or product surfaces; keep content orthogonally aligned.', perspectiveTransform.index);
+  }
+
   const layoutTransition = firstMatch(
     source,
     /\btransition(?:-property)?\s*:[^;{}]*\b(?:left|top|right|bottom|width|height|margin|padding)\b/i,
