@@ -91,6 +91,11 @@
   --uc-material-blur-main: 28px;
   --uc-material-saturate-main: 180%;
   --uc-material-brightness-main: 1.03;
+  --uc-control-track-height: 32px;
+  --uc-control-thumb-size: 24px;
+  --uc-control-thumb-inset: 4px;
+  --uc-control-toggle-width: 64px;
+  --uc-control-travel: 32px;
 }
 
 :root,

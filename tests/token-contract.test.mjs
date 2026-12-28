@@ -15,6 +15,11 @@ describe('UI Craft token contract', () => {
     expect(contract.shared.radius['concentric-mid']).toBe('20px');
     expect(contract.shared.radius['nest-padding-inner']).toBe('8px');
     expect(contract.shared.radius['concentric-inner']).toBe('12px');
+    expect(contract.shared.control['track-height']).toBe('32px');
+    expect(contract.shared.control['thumb-size']).toBe('24px');
+    expect(contract.shared.control['thumb-inset']).toBe('4px');
+    expect(contract.shared.control['toggle-width']).toBe('64px');
+    expect(contract.shared.control['travel']).toBe('32px');
     expect(contract.shared.typography['display-hero-size']).toBe('68px');
     expect(contract.shared.typography['display-hero-line-en']).toBe('0.98');
     expect(contract.shared.typography['display-hero-tracking-en']).toBe('-0.035em');

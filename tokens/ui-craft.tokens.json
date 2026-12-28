@@ -117,6 +117,13 @@
       "blur-main": "28px",
       "saturate-main": "180%",
       "brightness-main": "1.03"
+    },
+    "control": {
+      "track-height": "32px",
+      "thumb-size": "24px",
+      "thumb-inset": "4px",
+      "toggle-width": "64px",
+      "travel": "32px"
     }
   },
   "themes": {
