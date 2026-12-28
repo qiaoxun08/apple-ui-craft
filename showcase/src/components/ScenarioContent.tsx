@@ -1,29 +1,32 @@
+import { useI18n } from '../i18n/I18nProvider';
 import type { ScenarioId } from '../types';
 
 export function ScenarioContent({ scenario }: { scenario: ScenarioId }) {
+  const { t } = useI18n();
+
   if (scenario === 'trust') {
     return (
       <div className="scenario-content trust-scenario">
         <div className="scenario-heading">
-          <div><span>Workspace access</span><h3>Invite a collaborator</h3></div>
-          <span className="secure-badge">Private</span>
+          <div><span>{t.workspaceAccess}</span><h3>{t.trustHeading}</h3></div>
+          <span className="secure-badge">{t.privateBadge}</span>
         </div>
         <label className="field">
-          <span>Email address</span>
+          <span>{t.emailLabel}</span>
           <input type="email" defaultValue="alex@example.invalid" />
-          <small>Invitation expires after seven days.</small>
+          <small>{t.emailHint}</small>
         </label>
         <fieldset>
-          <legend>Access level</legend>
+          <legend>{t.accessLevel}</legend>
           <div className="access-options">
-            <button type="button" className="is-selected">Can edit</button>
-            <button type="button">Can comment</button>
-            <button type="button">View only</button>
+            <button type="button" className="is-selected">{t.canEdit}</button>
+            <button type="button">{t.canComment}</button>
+            <button type="button">{t.viewOnly}</button>
           </div>
         </fieldset>
         <div className="scenario-actions">
-          <button type="button" className="button button-secondary">Cancel</button>
-          <button type="button" className="button button-primary">Send invitation</button>
+          <button type="button" className="button button-secondary">{t.cancel}</button>
+          <button type="button" className="button button-primary">{t.sendInvitation}</button>
         </div>
       </div>
     );
@@ -33,23 +36,23 @@ export function ScenarioContent({ scenario }: { scenario: ScenarioId }) {
     return (
       <div className="scenario-content motion-scenario">
         <div className="scenario-heading">
-          <div><span>Continuity lab</span><h3>Move without losing context</h3></div>
-          <span className="status-pill">Stable</span>
+          <div><span>{t.motionEyebrow}</span><h3>{t.motionHeading}</h3></div>
+          <span className="status-pill">{t.stability}</span>
         </div>
         <div className="motion-track" aria-hidden="true">
           <span className="motion-orbit" />
           <i /><i /><i /><i /><i />
         </div>
         <div className="motion-dock">
-          <button type="button">Home</button>
-          <button type="button" className="is-active">Focus</button>
-          <button type="button">Library</button>
-          <button type="button">Settings</button>
+          <button type="button">{t.home}</button>
+          <button type="button" className="is-active">{t.focus}</button>
+          <button type="button">{t.library}</button>
+          <button type="button">{t.settings}</button>
         </div>
         <div className="motion-metrics">
-          <span><small>Input</small><strong>Immediate</strong></span>
-          <span><small>Interruption</small><strong>Safe</strong></span>
-          <span><small>Reduced motion</small><strong>Clear</strong></span>
+          <span><small>{t.input}</small><strong>{t.immediate}</strong></span>
+          <span><small>{t.interruption}</small><strong>{t.safe}</strong></span>
+          <span><small>{t.reducedMotion}</small><strong>{t.clear}</strong></span>
         </div>
       </div>
     );
@@ -58,18 +61,18 @@ export function ScenarioContent({ scenario }: { scenario: ScenarioId }) {
   return (
     <div className="scenario-content command-scenario">
       <div className="scenario-heading">
-        <div><span>Command center</span><h3>Make the next decision obvious</h3></div>
-        <button type="button" className="button button-primary">New task</button>
+        <div><span>{t.commandEyebrow}</span><h3>{t.commandTitle}</h3></div>
+        <button type="button" className="button button-primary">{t.commandNewTask}</button>
       </div>
       <div className="command-metrics">
-        <article><span>Open loops</span><strong>04</strong><small>Two need attention</small></article>
-        <article><span>Focus time</span><strong>3.8h</strong><small>On track today</small></article>
-        <article><span>Confidence</span><strong>92%</strong><small>Evidence current</small></article>
+        <article><span>{t.openLoops}</span><strong>04</strong><small>{t.twoNeedAttention}</small></article>
+        <article><span>{t.focusTime}</span><strong>3.8h</strong><small>{t.onTrackToday}</small></article>
+        <article><span>{t.confidence}</span><strong>92%</strong><small>{t.evidenceCurrent}</small></article>
       </div>
       <div className="command-list">
-        <div><span className="priority-mark" /><strong>Clarify launch story</strong><small>Today</small><button type="button">Open</button></div>
-        <div><span className="priority-mark" /><strong>Review interaction states</strong><small>Today</small><button type="button">Open</button></div>
-        <div><span className="priority-mark" /><strong>Prepare release evidence</strong><small>Tomorrow</small><button type="button">Open</button></div>
+        <div><span className="priority-mark" /><strong>{t.clarifyStory}</strong><small>{t.today}</small><button type="button">{t.open}</button></div>
+        <div><span className="priority-mark" /><strong>{t.reviewStates}</strong><small>{t.today}</small><button type="button">{t.open}</button></div>
+        <div><span className="priority-mark" /><strong>{t.prepareEvidence}</strong><small>{t.tomorrow}</small><button type="button">{t.open}</button></div>
       </div>
     </div>
   );

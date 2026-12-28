@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+- Rebuilt the Showcase around a luminous CSS/SVG ambient canvas and calibrated Dawn, Aurora, and Graphite Light/Dark recipes.
+- Added a playable spatial control center with tactile sliders and micro-stretch toggles in the first viewport.
+- Added a five-part product narrative with interactive Before/After, material lab, precision settings, and floating motion dock.
+- Added complete `zh` / `en` switching, URL language locking, and `:lang(zh)` optical typography.
+- Registered concentric radius, spacing, material, ambient, tactile, and localization constraints in the executable Token contract.
+- Hardened `ui-craft-audit` to reject literal spacing and radius values and validate the concentric-radius formula.
+- Added static noise Data URI performance guards and deterministic capture freezing.
+- Replaced README evidence with ten locale-specific screenshots and GIFs.
+
 ## 1.0.0
 
 - Added the executable Token contract and synchronized CSS/TypeScript outputs.

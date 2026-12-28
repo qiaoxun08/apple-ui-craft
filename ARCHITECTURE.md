@@ -11,6 +11,9 @@
 - `scripts/security-scan.mjs` enforces public-release hygiene.
 - `scripts/capture-readme-assets.mjs` and `scripts/verify-readme-assets.mjs`
   generate and validate reproducible visual evidence.
+- `showcase/src/i18n/` owns the complete English and Chinese message catalog.
+- The Showcase implements a five-part narrative: interactive Hero, comparison,
+  material lab, precision settings, and floating motion dock.
 
 ## Showcase Boundary
 

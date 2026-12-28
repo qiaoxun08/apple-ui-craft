@@ -74,7 +74,27 @@ function firstMatch(source, expression) {
 
 function firstCapture(source, expression) {
   const match = expression.exec(source);
-  return match ? { index: match.index, value: match[1] ?? match[0] } : null;
+  const captured = match?.slice(1).find(value => value !== undefined);
+  return match ? { index: match.index, value: captured ?? match[0] } : null;
+}
+
+function validateContract(contract) {
+  const radius = contract.shared.radius;
+  const outer = Number.parseFloat(radius['concentric-outer']);
+  const mid = Number.parseFloat(radius['concentric-mid']);
+  const inner = Number.parseFloat(radius['concentric-inner']);
+  const outerPadding = Number.parseFloat(radius['nest-padding-outer']);
+  const innerPadding = Number.parseFloat(radius['nest-padding-inner']);
+  if (outer !== mid + outerPadding || mid !== inner + innerPadding) {
+    throw new Error('Invalid concentric radius contract: R_outer = R_inner + padding must hold at every nesting level.');
+  }
+  for (const theme of ['light', 'dark']) {
+    for (const preset of ['dawn', 'aurora', 'graphite']) {
+      if (!contract.themes[theme]?.ambient?.[preset]) {
+        throw new Error(`Token contract is missing ${theme}/${preset} ambient values.`);
+      }
+    }
+  }
 }
 
 function isSuppressed(source) {
@@ -132,6 +152,23 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
     add('warn', 'backdrop-no-fallback', 'Backdrop filtering needs a documented solid-color @supports fallback.');
   }
 
+  if (/:lang\(\s*zh\s*\)/i.test(source)) {
+    if (!/--uc-typography-display-hero-line-zh/i.test(source) || !/--uc-typography-display-hero-tracking-zh/i.test(source)) {
+      add('error', 'chinese-display-typography', 'Chinese display typography must bind the registered :lang(zh) line-height and tracking tokens.');
+    }
+    if (!/--uc-typography-body-line-zh/i.test(source) || !/--uc-typography-word-break-zh/i.test(source)) {
+      add('error', 'chinese-body-typography', 'Chinese body typography must bind the registered line-height and word-break tokens.');
+    }
+  }
+
+  if (/<feTurbulence\b/i.test(source)) {
+    add('error', 'dynamic-svg-noise', 'Use the static tiled noise Data URI instead of runtime feTurbulence.');
+  }
+
+  if (/@keyframes\s+ambient-/i.test(source) && !/data-ui-craft-capture/i.test(source)) {
+    add('error', 'capture-freeze', 'Ambient motion must expose a capture-mode freeze path.');
+  }
+
   if (!tokenSource) {
     const color = firstMatch(source, /#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\([^)]*\)/i);
     if (color) add('error', 'token-literal-color', 'Use a semantic UI Craft color token instead of a color literal.', color.index);
@@ -141,14 +178,22 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
       /border-radius\s*:\s*([^;{}]+)|borderRadius\s*:\s*['"`]([^'"`]+)/i,
     );
     if (radius && !/^\s*(?:var|calc)\(/i.test(radius.value)) {
-      add('warn', 'token-literal-radius', 'Use a role-based radius token instead of a literal radius.', radius.index);
+      add('error', 'token-literal-radius', 'Use a role-based radius token instead of a literal radius.', radius.index);
+    }
+
+    const spacing = firstCapture(
+      source,
+      /\b(?:margin|padding)(?:-[a-z]+)?\s*:\s*([^;{}]+)|\bgap\s*:\s*([^;{}]+)/i,
+    );
+    if (spacing && !/^\s*(?:0(?:px)?|auto|var\(|calc\(|min\(|max\(|clamp\()/i.test(spacing.value)) {
+      add('error', 'token-literal-spacing', 'Use a registered spacing token instead of a literal spacing value.', spacing.index);
     }
 
     const duration = firstMatch(source, /(?:transition|animation)[^;{}]*\b\d+(?:\.\d+)?m?s\b/i);
-    if (duration) add('warn', 'token-literal-duration', 'Use a motion duration token instead of a literal duration.', duration.index);
+    if (duration) add('error', 'token-literal-duration', 'Use a motion duration token instead of a literal duration.', duration.index);
 
     const easing = firstMatch(source, /\bcubic-bezier\s*\([^)]*\)/i);
-    if (easing) add('warn', 'token-literal-easing', 'Use a motion easing token instead of a literal easing curve.', easing.index);
+    if (easing) add('error', 'token-literal-easing', 'Use a motion easing token instead of a literal easing curve.', easing.index);
   }
 
   return findings;
@@ -196,6 +241,7 @@ async function main(argv = process.argv.slice(2)) {
   const root = resolve(options.root);
   const configPath = resolve(options.config);
   const config = JSON.parse(await readFile(configPath, 'utf8'));
+  validateContract(config);
   const rootInfo = await stat(root);
   const excludePrefixes = options.excludePrefixes.map(normalizePath).filter(Boolean);
   const files = rootInfo.isDirectory() ? await collectFiles(root, excludePrefixes) : [root];

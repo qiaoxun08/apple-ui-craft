@@ -10,7 +10,7 @@
 > system, original motion model, and a product-grade Showcase that proves the
 > result.
 
-[![Apple UI Craft Showcase](assets/readme/hero-desktop.png)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![Apple UI Craft Showcase](assets/readme/hero-desktop-en.png)](https://qiaoxun08.github.io/apple-ui-craft/)
 
 ## 1. Product Proof
 
@@ -19,11 +19,11 @@ Showcase demonstrates hierarchy, materials, input feedback, state recovery, and
 motion through a fictional workspace built entirely from synthetic content.
 
 - **Interactive comparison:** Before / Split / After across three real task patterns.
-- **Measured result:** Before `22` violations → After `0` violations.
+- **Measured result:** Before `25` violations → After `0` violations.
 - **Complete states:** focus, pressed, disabled, loading, validation, error, stale, and recovery.
 - **Inclusive behavior:** keyboard, pointer, touch, light/dark, reduced motion, contrast, and forced-color fallbacks.
 
-[![Interactive Before and After](assets/readme/comparison.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
+[![Interactive Before and After](assets/readme/comparison-en.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
 
 ## 2. Why It Is Different
 
@@ -82,12 +82,12 @@ npm run check
 Premium quality is most visible outside the default state. The Showcase keeps
 feedback coherent while preserving layout, focus, and user context.
 
-[![Complete state matrix](assets/readme/state-matrix.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
+[![Complete state matrix](assets/readme/state-matrix-en.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
 
 The Motion Lab uses a fixed-step, frame-rate-independent spring model with
 interruptible retargeting and explicit reduced-motion behavior.
 
-[![Motion Lab](assets/readme/motion-lab.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
+[![Motion Lab](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
 
 ## 6. Dogfooding Loop
 

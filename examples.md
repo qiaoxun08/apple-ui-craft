@@ -11,6 +11,14 @@ Use the skill to refine a complex application:
 5. Test keyboard, zoom, reduced motion, and small screens.
 6. Review rendering artifacts and performance risk.
 
+Use the five-part Showcase narrative:
+
+1. Luminous Hero with a playable control center.
+2. Generic vs engineered full-page comparison.
+3. Vibrancy Material Lab across Theme x Ambient.
+4. Precision Settings and complete state matrix.
+5. Floating Motion Dock with interruptible physics.
+
 ## Mobile-first utility
 
 Use the skill when touch quality matters:

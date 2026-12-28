@@ -9,13 +9,16 @@ const { PNG } = pngjs;
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const assetDirectory = join(projectRoot, 'assets', 'readme');
 const required = [
-  'hero-desktop.png',
-  'hero-dark.png',
-  'comparison.png',
-  'state-matrix.png',
-  'inspect-tokens.png',
-  'mobile-hero.png',
-  'motion-lab.gif',
+  'hero-desktop-en.png',
+  'hero-desktop-zh.png',
+  'comparison-en.png',
+  'comparison-zh.png',
+  'state-matrix-en.png',
+  'state-matrix-zh.png',
+  'mobile-hero-en.png',
+  'mobile-hero-zh.png',
+  'motion-lab-en.gif',
+  'motion-lab-zh.gif',
 ];
 
 function sha256(buffer) {
@@ -36,6 +39,7 @@ async function main() {
   const expectedTokenHash = sha256(Buffer.from(JSON.stringify(tokenContract)));
   const failures = [];
   if (manifest.tokenHash !== expectedTokenHash) failures.push('manifest tokenHash does not match tokens/ui-craft.tokens.json');
+  if (JSON.stringify(manifest.locales) !== JSON.stringify(['en', 'zh'])) failures.push('manifest locales must be en and zh');
 
   const names = new Set(manifest.assets.map(asset => asset.name));
   for (const name of required) {

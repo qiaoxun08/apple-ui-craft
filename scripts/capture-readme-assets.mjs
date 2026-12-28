@@ -47,6 +47,10 @@ function gifDimensions(buffer) {
   return { width: buffer.readUInt16LE(6), height: buffer.readUInt16LE(8) };
 }
 
+function showcaseUrl(language, suffix = '', ambient = 'dawn') {
+  return `${previewUrl}?lang=${language}&theme=light&ambient=${ambient}&motion=full&inspect=off&capture=1${suffix}`;
+}
+
 async function waitForPreview() {
   for (let attempt = 0; attempt < 60; attempt += 1) {
     try {
@@ -68,40 +72,31 @@ async function launchBrowser() {
   }
 }
 
-async function captureElement(page, selector, name, metadata) {
-  const buffer = await page.locator(selector).screenshot();
+async function savePng(buffer, name, locale, source) {
   const analysis = analyzePng(buffer);
-  const path = join(assetDirectory, name);
-  await writeFile(path, buffer);
+  await writeFile(join(assetDirectory, name), buffer);
   return {
     name,
     kind: 'png',
+    locale,
     path: `assets/readme/${name}`,
     bytes: buffer.length,
     sha256: hash(buffer),
     ...analysis,
-    source: metadata,
+    source,
   };
 }
 
-async function captureViewport(page, name, metadata) {
-  const buffer = await page.screenshot({ fullPage: false });
-  const analysis = analyzePng(buffer);
-  const path = join(assetDirectory, name);
-  await writeFile(path, buffer);
-  return {
-    name,
-    kind: 'png',
-    path: `assets/readme/${name}`,
-    bytes: buffer.length,
-    sha256: hash(buffer),
-    ...analysis,
-    source: metadata,
-  };
+async function captureElement(page, selector, name, locale, source) {
+  return savePng(await page.locator(selector).screenshot(), name, locale, source);
 }
 
-async function captureMotionGif(page) {
-  await page.goto(`${previewUrl}?theme=light&motion=full&inspect=off`, { waitUntil: 'networkidle' });
+async function captureViewport(page, name, locale, source) {
+  return savePng(await page.screenshot({ fullPage: false }), name, locale, source);
+}
+
+async function captureMotionGif(page, locale) {
+  await page.goto(showcaseUrl(locale), { waitUntil: 'networkidle' });
   await page.locator('.spring-actions button').nth(2).click();
   const stage = page.locator('.spring-stage');
   const frames = [];
@@ -112,17 +107,13 @@ async function captureMotionGif(page) {
       element.style.transform = `translateX(calc((100cqi - var(--uc-space-10)) * ${value}))`;
     }, progress);
     const buffer = await stage.screenshot();
-    const analysis = analyzePng(buffer);
-    dimensions ??= analysis;
+    dimensions ??= analyzePng(buffer);
     frames.push(PNG.sync.read(buffer));
   }
 
   const first = frames[0];
   const rgba = new Uint8Array(first.width * first.height * 4);
-  for (const frame of frames) {
-    rgba.set(frame.data);
-    break;
-  }
+  rgba.set(first.data);
   const palette = quantize(rgba, 256);
   const encoder = GIFEncoder();
   for (const frame of frames) {
@@ -134,20 +125,62 @@ async function captureMotionGif(page) {
   }
   encoder.finish();
   const buffer = Buffer.from(encoder.bytes());
-  const path = join(assetDirectory, 'motion-lab.gif');
-  await writeFile(path, buffer);
+  const name = `motion-lab-${locale}.gif`;
+  await writeFile(join(assetDirectory, name), buffer);
   return {
-    name: 'motion-lab.gif',
+    name,
     kind: 'gif',
-    path: 'assets/readme/motion-lab.gif',
+    locale,
+    path: `assets/readme/${name}`,
     bytes: buffer.length,
     sha256: hash(buffer),
     width: gifDimensions(buffer).width,
     height: gifDimensions(buffer).height,
     nonBlank: dimensions.nonBlank,
     frames: frames.length,
-    source: 'showcase#motion-lab',
+    source: `showcase#motion-lab-${locale}`,
   };
+}
+
+async function captureLanguage(browser, locale) {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 960 },
+    deviceScaleFactor: 1,
+    colorScheme: 'light',
+    reducedMotion: 'reduce',
+    locale: locale === 'zh' ? 'zh-CN' : 'en-US',
+  });
+  const page = await context.newPage();
+  const assets = [];
+
+  await page.goto(showcaseUrl(locale), { waitUntil: 'networkidle' });
+  await page.evaluate(async () => { await document.fonts.ready; return true; });
+  assets.push(await captureViewport(page, `hero-desktop-${locale}.png`, locale, `showcase#hero-${locale}`));
+
+  await page.goto(showcaseUrl(locale, '', 'aurora'), { waitUntil: 'networkidle' });
+  await page.locator('.comparator-section').scrollIntoViewIfNeeded();
+  assets.push(await captureElement(page, '.comparator-section', `comparison-${locale}.png`, locale, `showcase#comparison-${locale}`));
+
+  await page.goto(showcaseUrl(locale), { waitUntil: 'networkidle' });
+  await page.locator('.state-section').scrollIntoViewIfNeeded();
+  assets.push(await captureElement(page, '.state-section', `state-matrix-${locale}.png`, locale, `showcase#state-matrix-${locale}`));
+
+  const mobileContext = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+    colorScheme: 'light',
+    reducedMotion: 'reduce',
+    locale: locale === 'zh' ? 'zh-CN' : 'en-US',
+  });
+  const mobilePage = await mobileContext.newPage();
+  await mobilePage.goto(showcaseUrl(locale), { waitUntil: 'networkidle' });
+  await mobilePage.evaluate(async () => { await document.fonts.ready; return true; });
+  assets.push(await captureViewport(mobilePage, `mobile-hero-${locale}.png`, locale, `showcase#hero-mobile-${locale}`));
+  await mobileContext.close();
+
+  assets.push(await captureMotionGif(page, locale));
+  await context.close();
+  return assets;
 }
 
 async function main() {
@@ -165,62 +198,25 @@ async function main() {
   try {
     await waitForPreview();
     browser = await launchBrowser();
-    const context = await browser.newContext({
-      viewport: { width: 1440, height: 960 },
-      deviceScaleFactor: 1,
-      colorScheme: 'light',
-      reducedMotion: 'reduce',
-    });
-    const page = await context.newPage();
-    const assets = [];
-
-    await page.goto(`${previewUrl}?theme=light&motion=full&inspect=off`, { waitUntil: 'networkidle' });
-    await page.evaluate(async () => { await document.fonts.ready; return true; });
-    assets.push(await captureViewport(page, 'hero-desktop.png', 'showcase#hero-light'));
-
-    await page.goto(`${previewUrl}?theme=dark&motion=full&inspect=off`, { waitUntil: 'networkidle' });
-    await page.evaluate(async () => { await document.fonts.ready; return true; });
-    assets.push(await captureViewport(page, 'hero-dark.png', 'showcase#hero-dark'));
-
-    await page.goto(`${previewUrl}?theme=light&motion=full&inspect=off`, { waitUntil: 'networkidle' });
-    await page.locator('.comparator-section').scrollIntoViewIfNeeded();
-    assets.push(await captureElement(page, '.comparator-section', 'comparison.png', 'showcase#comparison-split'));
-
-    await page.locator('.state-section').scrollIntoViewIfNeeded();
-    assets.push(await captureElement(page, '.state-section', 'state-matrix.png', 'showcase#state-matrix'));
-
-    await page.goto(`${previewUrl}?theme=light&motion=full&inspect=tokens`, { waitUntil: 'networkidle' });
-    await page.locator('.state-section').scrollIntoViewIfNeeded();
-    assets.push(await captureElement(page, '.state-section', 'inspect-tokens.png', 'showcase#inspect-tokens'));
-
-    const mobileContext = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 1,
-      colorScheme: 'light',
-      reducedMotion: 'reduce',
-    });
-    const mobilePage = await mobileContext.newPage();
-    await mobilePage.goto(`${previewUrl}?theme=light&motion=full&inspect=off`, { waitUntil: 'networkidle' });
-    await mobilePage.evaluate(async () => { await document.fonts.ready; return true; });
-    assets.push(await captureViewport(mobilePage, 'mobile-hero.png', 'showcase#hero-mobile'));
-    await mobileContext.close();
-
-    assets.push(await captureMotionGif(page));
-    await context.close();
-
+    const assets = [
+      ...await captureLanguage(browser, 'en'),
+      ...await captureLanguage(browser, 'zh'),
+    ];
     const manifest = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       tokenHash,
+      locales: ['en', 'zh'],
       viewportPolicy: {
         desktop: '1440x960',
         mobile: '390x844',
         deviceScaleFactor: 1,
-        font: 'Inter Variable Latin wght woff2',
+        captureMode: 'capture=1 freezes ambient drift',
+        font: 'Apple system stack with Inter Variable Latin fallback',
       },
       assets,
     };
     await writeFile(join(assetDirectory, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
-    console.log(`Captured ${assets.length} README assets.`);
+    console.log(`Captured ${assets.length} bilingual README assets.`);
   } finally {
     await browser?.close();
     previewProcess?.kill('SIGTERM');

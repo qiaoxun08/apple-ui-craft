@@ -15,11 +15,15 @@ The capture script:
 - starts the Vite production preview;
 - uses fixed desktop `1440x960` and mobile `390x844` viewports;
 - waits for `document.fonts.ready`;
-- captures the hero, comparison, state matrix, inspector, and mobile hero;
+- captures the hero, comparison, state matrix, and mobile hero for both `en`
+  and `zh`;
 - steps the spring puck through 24 fixed positions and encodes a GIF with
-  `gifenc`, so ffmpeg is not required;
+  `gifenc`, so ffmpeg is not required, once for each language;
 - records dimensions, byte size, SHA-256, non-blank status, and the Token
   contract hash in `assets/readme/manifest.json`.
+
+Capture URLs include `capture=1`, which freezes ambient drift to a deterministic
+frame before screenshots and GIF frames are recorded.
 
 ## Verification Boundary
 

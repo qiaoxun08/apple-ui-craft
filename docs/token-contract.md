@@ -24,7 +24,11 @@ Skill and Showcase.
   thresholds.
 - **Layout:** supported viewport breakpoints.
 - **State:** disabled and interaction overlay opacity.
-- **Themes:** semantic color, material, and elevation values.
+- **Themes:** semantic color, material, elevation, and three Light/Dark ambient recipes.
+- **Geometry:** concentric radii and the padding values that preserve
+  `R_outer = R_inner + padding`.
+- **Localization:** English and `:lang(zh)` display/body typography.
+- **Performance:** static noise Data URI and frozen capture behavior.
 
 ## Generation
 

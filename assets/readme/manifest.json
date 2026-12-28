@@ -1,90 +1,139 @@
 {
-  "schemaVersion": 1,
-  "tokenHash": "d98f2a9a03ef7bf9f306f0c4d606b259ea67c319a8bc49932390ecf47f7cbcb9",
+  "schemaVersion": 2,
+  "tokenHash": "681edfbc56163beda28bcc97fa0ef9cb6a894905ab1a5ce53f9bd6568a6ced7c",
+  "locales": [
+    "en",
+    "zh"
+  ],
   "viewportPolicy": {
     "desktop": "1440x960",
     "mobile": "390x844",
     "deviceScaleFactor": 1,
-    "font": "Inter Variable Latin wght woff2"
+    "captureMode": "capture=1 freezes ambient drift",
+    "font": "Apple system stack with Inter Variable Latin fallback"
   },
   "assets": [
     {
-      "name": "hero-desktop.png",
+      "name": "hero-desktop-en.png",
       "kind": "png",
-      "path": "assets/readme/hero-desktop.png",
-      "bytes": 441682,
-      "sha256": "8b8d7cea0e1ab0bb3fec234e7ba9acbeff83d42348ddb46096530bb11b6e8afa",
+      "locale": "en",
+      "path": "assets/readme/hero-desktop-en.png",
+      "bytes": 953642,
+      "sha256": "8da4f8f568f7795745dbd72b30df302a0d4e1004135ae20bcd4bed12536b8837",
       "width": 1440,
       "height": 960,
       "nonBlank": true,
-      "source": "showcase#hero-light"
+      "source": "showcase#hero-en"
     },
     {
-      "name": "hero-dark.png",
+      "name": "comparison-en.png",
       "kind": "png",
-      "path": "assets/readme/hero-dark.png",
-      "bytes": 466429,
-      "sha256": "325a6f1264ac60eab83b19f9e0dfe9ecc55d828bd19da5730beee639e05178dc",
-      "width": 1440,
-      "height": 960,
-      "nonBlank": true,
-      "source": "showcase#hero-dark"
-    },
-    {
-      "name": "comparison.png",
-      "kind": "png",
-      "path": "assets/readme/comparison.png",
-      "bytes": 290805,
-      "sha256": "b40eb42ce8ec9e706fbb2fbf7a6f2d1642429699a3344af152ed9e4a4b2febb6",
+      "locale": "en",
+      "path": "assets/readme/comparison-en.png",
+      "bytes": 430747,
+      "sha256": "588a9ba3aec1e6f8d7b5fb38e1bbb3cb38c2a508ec68113c3321c8bc78a8d0d7",
       "width": 1180,
       "height": 1142,
       "nonBlank": true,
-      "source": "showcase#comparison-split"
+      "source": "showcase#comparison-en"
     },
     {
-      "name": "state-matrix.png",
+      "name": "state-matrix-en.png",
       "kind": "png",
-      "path": "assets/readme/state-matrix.png",
-      "bytes": 99005,
-      "sha256": "2a9c689178341a792b2b7aad7be9c2cfa8e29a539ac92285cfb6383feab1fac2",
+      "locale": "en",
+      "path": "assets/readme/state-matrix-en.png",
+      "bytes": 238628,
+      "sha256": "ca235a8fa0a5750b5535ea63282b9df2108613659affa80de5485e87dfff7e1d",
       "width": 1180,
-      "height": 877,
+      "height": 881,
       "nonBlank": true,
-      "source": "showcase#state-matrix"
+      "source": "showcase#state-matrix-en"
     },
     {
-      "name": "inspect-tokens.png",
+      "name": "mobile-hero-en.png",
       "kind": "png",
-      "path": "assets/readme/inspect-tokens.png",
-      "bytes": 106385,
-      "sha256": "60f189e12d3aa38fc474ffe3a896d2060c952a13fc62df561f3c738d94cbf9a5",
-      "width": 1180,
-      "height": 877,
-      "nonBlank": true,
-      "source": "showcase#inspect-tokens"
-    },
-    {
-      "name": "mobile-hero.png",
-      "kind": "png",
-      "path": "assets/readme/mobile-hero.png",
-      "bytes": 123610,
-      "sha256": "034c2f1a02fda1e8f628c12ec3bb7ee8b8d1ed49cb25c337c1a2558e861c2b45",
+      "locale": "en",
+      "path": "assets/readme/mobile-hero-en.png",
+      "bytes": 244242,
+      "sha256": "cb56e9d458354f1b9db54d719bc539464532488ab8c18a826a66fa10bcd25de0",
       "width": 390,
       "height": 844,
       "nonBlank": true,
-      "source": "showcase#hero-mobile"
+      "source": "showcase#hero-mobile-en"
     },
     {
-      "name": "motion-lab.gif",
+      "name": "motion-lab-en.gif",
       "kind": "gif",
-      "path": "assets/readme/motion-lab.gif",
-      "bytes": 298240,
-      "sha256": "4fc401e9351ec998b2324da009ac5532fd3d404f2ac89d812f60e10009599a4a",
+      "locale": "en",
+      "path": "assets/readme/motion-lab-en.gif",
+      "bytes": 319269,
+      "sha256": "f87231470c1cc0e5a4752fd8f1f96bf134c28bf6053215c69e769938f266fb74",
       "width": 684,
-      "height": 433,
+      "height": 417,
       "nonBlank": true,
       "frames": 24,
-      "source": "showcase#motion-lab"
+      "source": "showcase#motion-lab-en"
+    },
+    {
+      "name": "hero-desktop-zh.png",
+      "kind": "png",
+      "locale": "zh",
+      "path": "assets/readme/hero-desktop-zh.png",
+      "bytes": 948387,
+      "sha256": "f822e7247b7ff613a0b06bd0a37e22b9fe95b80cef67413b2d115830d1c41c35",
+      "width": 1440,
+      "height": 960,
+      "nonBlank": true,
+      "source": "showcase#hero-zh"
+    },
+    {
+      "name": "comparison-zh.png",
+      "kind": "png",
+      "locale": "zh",
+      "path": "assets/readme/comparison-zh.png",
+      "bytes": 390440,
+      "sha256": "cb41f8818de9e6a380c0043c9ba7115a46674e0f87c939dcb8a49f4c928589e5",
+      "width": 1180,
+      "height": 1073,
+      "nonBlank": true,
+      "source": "showcase#comparison-zh"
+    },
+    {
+      "name": "state-matrix-zh.png",
+      "kind": "png",
+      "locale": "zh",
+      "path": "assets/readme/state-matrix-zh.png",
+      "bytes": 203180,
+      "sha256": "49bb23c17ee761221f4cd7b6cc3213a2d34a9f59ecdde1585792f226140204aa",
+      "width": 1180,
+      "height": 824,
+      "nonBlank": true,
+      "source": "showcase#state-matrix-zh"
+    },
+    {
+      "name": "mobile-hero-zh.png",
+      "kind": "png",
+      "locale": "zh",
+      "path": "assets/readme/mobile-hero-zh.png",
+      "bytes": 251976,
+      "sha256": "af4ef1ea99fc47c0c49fa93918142290946a77e9fefa8e988111552c859ff0ff",
+      "width": 390,
+      "height": 844,
+      "nonBlank": true,
+      "source": "showcase#hero-mobile-zh"
+    },
+    {
+      "name": "motion-lab-zh.gif",
+      "kind": "gif",
+      "locale": "zh",
+      "path": "assets/readme/motion-lab-zh.gif",
+      "bytes": 310478,
+      "sha256": "dc8fea5dc2f6c6eb581bc1d3be535a51f35829870c079cb50fd0a430a81fd3db",
+      "width": 684,
+      "height": 421,
+      "nonBlank": true,
+      "frames": 24,
+      "source": "showcase#motion-lab-zh"
     }
   ]
 }

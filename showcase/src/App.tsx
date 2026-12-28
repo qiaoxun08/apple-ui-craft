@@ -1,15 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import auditSummary from './generated/audit-summary.json';
 import { Comparator } from './comparator/Comparator';
 import { FloatingControls } from './components/FloatingControls';
+import { MaterialLab } from './components/MaterialLab';
 import { MotionLab } from './components/MotionLab';
 import { ProductHero } from './components/ProductHero';
 import { StateMatrix } from './components/StateMatrix';
-import type { InspectMode, MotionMode, ThemeMode } from './types';
+import { I18nProvider, useI18n, type Language } from './i18n/I18nProvider';
+import type { AmbientMode, InspectMode, MotionMode, ThemeMode } from './types';
 
 function initialMode<T extends string>(key: string, allowed: T[], fallback: T): T {
   const value = new URLSearchParams(window.location.search).get(key) as T | null;
   return value && allowed.includes(value) ? value : fallback;
+}
+
+function initialLanguage(): Language {
+  return initialMode('lang', ['en', 'zh'], navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
 }
 
 function syncQuery(values: Record<string, string>) {
@@ -18,68 +24,86 @@ function syncQuery(values: Record<string, string>) {
   window.history.replaceState({}, '', url);
 }
 
-export default function App() {
+function AppShell({
+  language,
+  onLanguageChange,
+}: {
+  language: Language;
+  onLanguageChange: (language: Language) => void;
+}) {
+  const { t } = useI18n();
   const [theme, setTheme] = useState<ThemeMode>(() => initialMode('theme', ['light', 'dark'], 'light'));
+  const [ambient, setAmbient] = useState<AmbientMode>(() => initialMode('ambient', ['dawn', 'aurora', 'graphite'], 'dawn'));
   const [motion, setMotion] = useState<MotionMode>(() => initialMode('motion', ['full', 'slow', 'reduced'], 'full'));
   const [inspect, setInspect] = useState<InspectMode>(() => initialMode('inspect', ['off', 'grid', 'tokens'], 'off'));
   const [controlsOpen, setControlsOpen] = useState(false);
+  const captureMode = new URLSearchParams(window.location.search).get('capture') === '1';
 
   useEffect(() => {
+    document.documentElement.lang = language;
     document.documentElement.dataset.uiCraftTheme = theme;
+    document.documentElement.dataset.uiCraftAmbient = ambient;
     document.documentElement.dataset.uiCraftMotion = motion;
     document.documentElement.dataset.uiCraftInspect = inspect;
-    syncQuery({ theme, motion, inspect });
-  }, [inspect, motion, theme]);
+    document.documentElement.dataset.uiCraftCapture = captureMode ? 'true' : 'false';
+    syncQuery({ lang: language, theme, ambient, motion, inspect });
+  }, [ambient, captureMode, inspect, language, motion, theme]);
 
   return (
     <div className="showcase-page">
-      <a className="skip-link" href="#proof">Skip to the proof</a>
+      <a className="skip-link" href="#proof">{t.navProof}</a>
       <header className="site-header">
-        <a className="site-brand" href="#top" aria-label="Apple UI Craft home">
+        <a className="site-brand" href="#top" aria-label={t.footerBrand}>
           <span className="site-brand-mark" aria-hidden="true" />
-          <strong>Apple UI Craft</strong>
+          <strong>{t.footerBrand}</strong>
         </a>
-        <nav aria-label="Primary navigation">
-          <a href="#proof">Proof</a>
-          <a href="#contract">States</a>
-          <a href="#motion-title">Motion</a>
+        <nav aria-label={t.footerBrand}>
+          <a href="#proof">{t.navProof}</a>
+          <a href="#materials">{t.navMaterials}</a>
+          <a href="#contract">{t.navSettings}</a>
+          <a href="#motion-title">{t.navMotion}</a>
         </nav>
-        <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft">GitHub</a>
+        <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft">{t.github}</a>
       </header>
 
       <main id="top">
         <ProductHero />
         <Comparator />
+        <MaterialLab />
         <StateMatrix />
         <MotionLab motion={motion} />
-
-        <section className="closing-section section-shell">
-          <p className="eyebrow">Rules, proof, automation</p>
-          <h2>Design quality becomes a system<br />when every decision leaves evidence.</h2>
-          <div className="closing-proof">
-            <article><span>01</span><strong>Token contract</strong><p>Exact spatial, material, state, and motion values.</p></article>
-            <article><span>02</span><strong>Product proof</strong><p>Real interaction quality under complete states.</p></article>
-            <article><span>03</span><strong>Executable audit</strong><p>Before-and-after violations measured by the shipped CLI.</p></article>
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer">
-        <div><strong>Apple UI Craft</strong><span>Independent design engineering.</span></div>
+        <div><strong>{t.footerBrand}</strong><span>{t.footerNote}</span></div>
         <p>{auditSummary.headline}</p>
-        <a href="https://github.com/qiaoxun08/apple-ui-craft">MIT License</a>
+        <a href="https://github.com/qiaoxun08/apple-ui-craft">{t.license}</a>
       </footer>
 
       <FloatingControls
         theme={theme}
+        ambient={ambient}
         motion={motion}
         inspect={inspect}
+        language={language}
         open={controlsOpen}
         onOpenChange={setControlsOpen}
         onThemeChange={setTheme}
+        onAmbientChange={setAmbient}
         onMotionChange={setMotion}
         onInspectChange={setInspect}
+        onLanguageChange={onLanguageChange}
       />
     </div>
+  );
+}
+
+export default function App() {
+  const [language, setLanguage] = useState<Language>(initialLanguage);
+  const provider = useMemo(() => ({ language }), [language]);
+  return (
+    <I18nProvider language={provider.language}>
+      <AppShell language={language} onLanguageChange={setLanguage} />
+    </I18nProvider>
   );
 }

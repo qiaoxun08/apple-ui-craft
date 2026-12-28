@@ -9,7 +9,7 @@
 > 一个设计工程 Skill：包含可执行 Token 合同、完整状态系统、原创动效模型，
 > 以及能够证明最终效果的产品级 Showcase。
 
-[![Apple UI Craft Showcase](assets/readme/hero-desktop.png)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![Apple UI Craft Showcase](assets/readme/hero-desktop-zh.png)](https://qiaoxun08.github.io/apple-ui-craft/)
 
 ## 1. 成品证明
 
@@ -17,11 +17,11 @@
 集中展示信息层级、材质、输入反馈、异常恢复和空间动效。
 
 - **交互对比：** 三类真实任务模式支持 Before / Split / After 切换。
-- **量化结果：** Before 触发 `22` 项违规，After 为 `0` 项。
+- **量化结果：** Before 触发 `25` 项违规，After 为 `0` 项。
 - **完整状态：** 覆盖焦点、按压、禁用、加载、校验、错误、过期和恢复。
 - **包容性：** 支持键盘、鼠标、触控、明暗主题、减少动态、对比度和强制颜色降级。
 
-[![交互式前后对比](assets/readme/comparison.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
+[![交互式前后对比](assets/readme/comparison-zh.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
 
 ## 2. 核心差异
 
@@ -77,12 +77,12 @@ npm run check
 设计质量最容易在默认状态之外暴露。Showcase 在保持布局、焦点和上下文稳定的同时，
 让所有反馈形成统一语言。
 
-[![完整状态矩阵](assets/readme/state-matrix.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
+[![完整状态矩阵](assets/readme/state-matrix-zh.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
 
 Motion Lab 使用固定步长、与帧率无关的弹簧模型，支持连续打断重定向，
 并提供明确的减少动态模式。
 
-[![Motion Lab](assets/readme/motion-lab.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
+[![Motion Lab](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
 
 ## 6. 自证闭环
 

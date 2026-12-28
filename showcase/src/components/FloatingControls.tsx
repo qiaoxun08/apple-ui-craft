@@ -1,14 +1,19 @@
-import type { InspectMode, MotionMode, ThemeMode } from '../types';
+import { useI18n, type Language } from '../i18n/I18nProvider';
+import type { AmbientMode, InspectMode, MotionMode, ThemeMode } from '../types';
 
 type FloatingControlsProps = {
   theme: ThemeMode;
+  ambient: AmbientMode;
   motion: MotionMode;
   inspect: InspectMode;
+  language: Language;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onThemeChange: (theme: ThemeMode) => void;
+  onAmbientChange: (ambient: AmbientMode) => void;
   onMotionChange: (motion: MotionMode) => void;
   onInspectChange: (inspect: InspectMode) => void;
+  onLanguageChange: (language: Language) => void;
 };
 
 function Choice<T extends string>({
@@ -27,12 +32,7 @@ function Choice<T extends string>({
       <span className="inspector-label">{label}</span>
       <div className="segmented-control">
         {options.map(option => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={value === option.value}
-            onClick={() => onChange(option.value)}
-          >
+          <button key={option.value} type="button" aria-pressed={value === option.value} onClick={() => onChange(option.value)}>
             {option.label}
           </button>
         ))}
@@ -41,55 +41,55 @@ function Choice<T extends string>({
   );
 }
 
-export function FloatingControls({
-  theme,
-  motion,
-  inspect,
-  open,
-  onOpenChange,
-  onThemeChange,
-  onMotionChange,
-  onInspectChange,
-}: FloatingControlsProps) {
+export function FloatingControls(props: FloatingControlsProps) {
+  const { t } = useI18n();
   return (
-    <aside className="floating-inspector" data-open={open || undefined}>
-      <button
-        type="button"
-        className="inspector-toggle"
-        aria-expanded={open}
-        onClick={() => onOpenChange(!open)}
-      >
-        Controls
+    <aside className="floating-inspector" data-open={props.open || undefined}>
+      <button type="button" className="inspector-toggle" aria-expanded={props.open} onClick={() => props.onOpenChange(!props.open)}>
+        {t.controlsButton}
       </button>
       <div className="inspector-pill">
         <Choice
-          label="Theme"
-          value={theme}
-          options={[
-            { value: 'light', label: 'Light' },
-            { value: 'dark', label: 'Dark' },
-          ]}
-          onChange={onThemeChange}
+          label={t.languageControl}
+          value={props.language}
+          options={[{ value: 'zh', label: '中文' }, { value: 'en', label: 'EN' }]}
+          onChange={props.onLanguageChange}
         />
         <Choice
-          label="Motion"
-          value={motion}
+          label={t.theme}
+          value={props.theme}
+          options={[{ value: 'light', label: t.light }, { value: 'dark', label: t.dark }]}
+          onChange={props.onThemeChange}
+        />
+        <Choice
+          label={t.ambientLabel}
+          value={props.ambient}
+          options={[
+            { value: 'dawn', label: t.dawn },
+            { value: 'aurora', label: t.aurora },
+            { value: 'graphite', label: t.graphite },
+          ]}
+          onChange={props.onAmbientChange}
+        />
+        <Choice
+          label={t.motionControl}
+          value={props.motion}
           options={[
             { value: 'full', label: '1x' },
             { value: 'slow', label: '0.25x' },
-            { value: 'reduced', label: 'Reduced' },
+            { value: 'reduced', label: t.reducedMotion },
           ]}
-          onChange={onMotionChange}
+          onChange={props.onMotionChange}
         />
         <Choice
-          label="Inspect"
-          value={inspect}
+          label={t.inspect}
+          value={props.inspect}
           options={[
-            { value: 'off', label: 'Off' },
-            { value: 'grid', label: 'Grid' },
-            { value: 'tokens', label: 'Tokens' },
+            { value: 'off', label: t.off },
+            { value: 'grid', label: t.grid },
+            { value: 'tokens', label: t.tokens },
           ]}
-          onChange={onInspectChange}
+          onChange={props.onInspectChange}
         />
       </div>
     </aside>

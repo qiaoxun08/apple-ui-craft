@@ -31,3 +31,7 @@ Use only values from `../tokens/ui-craft.tokens.json`.
   calculation is possible.
 - Avoid continuous work while hidden.
 - Do not create oversized compositing layers for small controls.
+- Capture mode (`?capture=1`) and reduced motion MUST freeze ambient drift to
+  deterministic static frames.
+- Slider thumbs use transform-based travel; toggles use a stretched lens and a
+  single commit on release; dock scale remains continuous and interruptible.

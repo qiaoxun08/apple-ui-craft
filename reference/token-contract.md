@@ -12,3 +12,7 @@ manually. Components MUST consume semantic `--uc-*` variables.
 
 The complete value table and rationale are documented in
 `../docs/token-contract.md`.
+
+The contract now also owns the Theme x Ambient matrix, optical glass recipe,
+static noise Data URI, concentric radius formula, tactile motion values, and
+Chinese optical typography overrides.

@@ -10,6 +10,18 @@ describe('UI Craft token contract', () => {
     expect(Object.keys(contract.themes).sort()).toEqual(['dark', 'light']);
     expect(contract.shared.space).toHaveProperty('11', '64px');
     expect(contract.shared.radius).toHaveProperty('pill', '999px');
+    expect(contract.shared.radius['concentric-outer']).toBe('32px');
+    expect(contract.shared.radius['nest-padding-outer']).toBe('12px');
+    expect(contract.shared.radius['concentric-mid']).toBe('20px');
+    expect(contract.shared.radius['nest-padding-inner']).toBe('8px');
+    expect(contract.shared.radius['concentric-inner']).toBe('12px');
+    expect(contract.shared.typography['display-hero-size']).toBe('68px');
+    expect(contract.shared.typography['display-hero-line-en']).toBe('0.98');
+    expect(contract.shared.typography['display-hero-tracking-en']).toBe('-0.035em');
+    expect(contract.shared.typography['display-hero-line-zh']).toBe('1.15');
+    expect(contract.shared.typography['display-hero-tracking-zh']).toBe('-0.015em');
+    expect(contract.shared.typography['body-line-zh']).toBe('1.68');
+    expect(contract.shared.typography['word-break-zh']).toBe('normal');
     expect(contract.shared.spring).toHaveProperty('fixed-step', '0.0083333333');
   });
 

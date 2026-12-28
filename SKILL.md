@@ -84,6 +84,16 @@ documented before design sign-off.
 - Use optical edge highlights instead of opaque decorative outlines.
 - Keep translucent surfaces readable over variable content.
 - Support reduced transparency, increased contrast, and forced colors.
+- Use `Theme x Ambient` as a complete matrix. Every Dawn, Aurora, and Graphite
+  preset MUST have calibrated Light and Dark recipes.
+- Prefer a static tiled noise Data URI. Dynamic SVG filters and WebGL are not
+  default material primitives.
+
+## Concentric Geometry
+
+Nested surfaces MUST satisfy `R_outer = R_inner + padding` at every level. Use
+the registered `concentric-*` and `nest-padding-*` tokens. Arbitrary spacing or
+radius literals are not permitted in Showcase implementation code.
 
 ## State Rules
 
@@ -116,6 +126,23 @@ documented before design sign-off.
   exports.
 - Distinguish simulated viewport evidence from real-device evidence.
 
+## Localization
+
+- `:lang(zh)` display typography MUST use `1.15` line height and `-0.015em`
+  tracking; English display remains `0.98` and `-0.035em`.
+- Chinese body copy MUST use `1.68` line height and `word-break: normal`.
+- Visible interface strings MUST come from a bilingual message catalog.
+- `?lang=zh` and `?lang=en` MUST produce complete, independently capturable
+  experiences.
+
+## Tactile Performance
+
+- Direct controls MUST acknowledge pointer input immediately.
+- Slider and toggle movement MUST use transform and stable tracks.
+- Ambient drift MUST live on an isolated compositing layer.
+- Capture mode and reduced motion MUST freeze ambient movement to a stable
+  frame before screenshots or GIF frames are recorded.
+
 ## Design Review
 
 Review in this order:
@@ -143,6 +170,8 @@ blocks premium sign-off.
 - Hover is pointer-gated.
 - The UI Craft audit reports zero errors.
 - Visual evidence is reproducible and privacy-safe.
+- Chinese optical typography and bilingual message coverage pass.
+- Every `Theme x Ambient` combination retains readable text and material depth.
 
 ## Originality Boundary
 

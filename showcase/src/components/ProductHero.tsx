@@ -1,81 +1,91 @@
-function Mark() {
+import { useState } from 'react';
+import { useI18n } from '../i18n/I18nProvider';
+import { TactileSlider, TactileToggle } from './TactileControls';
+
+function ControlGlyph({ kind }: { kind: 'focus' | 'audio' | 'power' }) {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <span />
-      <span />
+    <span className="control-glyph" data-kind={kind} aria-hidden="true">
+      <i />
+      <i />
     </span>
   );
 }
 
 export function ProductHero() {
+  const { t } = useI18n();
+  const [volume, setVolume] = useState(68);
+  const [brightness, setBrightness] = useState(74);
+  const [focus, setFocus] = useState(52);
+  const [focusEnabled, setFocusEnabled] = useState(true);
+  const [spatialAudio, setSpatialAudio] = useState(true);
+  const [lowPower, setLowPower] = useState(false);
+
   return (
     <section className="hero section-shell" aria-labelledby="hero-title">
+      <div className="ambient-field" aria-hidden="true">
+        <span className="ambient-orb ambient-orb-primary" />
+        <span className="ambient-orb ambient-orb-secondary" />
+        <span className="ambient-orb ambient-orb-tertiary" />
+        <span className="ambient-noise" />
+      </div>
+
       <div className="hero-copy">
-        <p className="eyebrow">Design engineering, made executable</p>
-        <h1 id="hero-title">Precision you can see.<br />Rules you can run.</h1>
-        <p className="hero-summary">
-          Apple UI Craft turns visual judgment into a token contract, complete
-          state system, original motion model, and an audit that proves the work.
-        </p>
+        <p className="eyebrow">{t.heroEyebrow}</p>
+        <h1 id="hero-title">
+          <span>{t.heroTitleLine1}</span>
+          <span>{t.heroTitleLine2}</span>
+        </h1>
+        <p className="hero-summary">{t.heroSummary}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#proof">Explore the proof</a>
-          <a className="button button-secondary" href="#contract">View the contract</a>
+          <a className="button button-primary" href="#proof">{t.heroPrimaryAction}</a>
+          <a className="button button-secondary" href="#materials">{t.heroSecondaryAction}</a>
         </div>
-        <div className="hero-proof" data-token-demo="semantic hierarchy">
-          <span>Product-first Showcase</span>
-          <strong>Zero-error formal audit</strong>
-          <span>Light + Dark</span>
+        <div className="hero-proof">
+          <span>{t.heroProofOne}</span>
+          <strong>{t.heroProofTwo}</strong>
+          <span>{t.heroProofThree}</span>
         </div>
       </div>
 
-      <div className="product-window" data-token-demo="surface hierarchy">
-        <div className="product-sidebar">
-          <div className="product-brand"><Mark /><strong>Aster</strong></div>
-          <nav aria-label="Product preview navigation">
-            <button type="button" className="product-nav is-active">Overview</button>
-            <button type="button" className="product-nav">Projects</button>
-            <button type="button" className="product-nav">Signals</button>
-            <button type="button" className="product-nav">Library</button>
-          </nav>
-          <div className="sidebar-note">
-            <span className="status-dot" />
-            <div><strong>Systems calm</strong><small>All checks current</small></div>
+      <div className="control-center material material-main" data-token-demo="spatial material">
+        <div className="control-center-header">
+          <div>
+            <span className="control-kicker">{t.controlCenterStatus}</span>
+            <h2>{t.controlCenterTitle}</h2>
           </div>
+          <span className="control-status"><i />{t.online}</span>
         </div>
 
-        <div className="product-main">
-          <header className="product-topbar">
-            <div><span className="product-kicker">Monday, 09:42</span><h2>Daily brief</h2></div>
-            <button type="button" className="icon-button" aria-label="Search">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
-            </button>
-          </header>
+        <div className="control-grid">
+          <article className="control-tile control-tile-focus">
+            <div className="control-tile-heading">
+              <ControlGlyph kind="focus" />
+              <div><span>{t.focusMode}</span><strong>{focus}{t.minutes}</strong></div>
+            </div>
+            <TactileSlider label={t.focusIntensity} value={focus} onChange={setFocus} />
+            <TactileToggle label={t.focusMode} checked={focusEnabled} onChange={setFocusEnabled} />
+            <div className="focus-meter" aria-hidden="true">
+              <i style={{ transform: `scale(${focus / 100})` }} />
+              <strong>{focus}%</strong>
+            </div>
+          </article>
 
-          <div className="product-grid">
-            <article className="focus-card" data-token-demo="focal surface">
-              <div className="card-heading"><span>Focus block</span><strong>92 min</strong></div>
-              <h3>Shape the launch narrative</h3>
-              <p>One clear story, three proof points, no decorative noise.</p>
-              <div className="focus-progress"><span /></div>
-              <div className="focus-footer"><span>Deep work</span><strong>68%</strong></div>
-            </article>
+          <article className="control-tile">
+            <ControlGlyph kind="audio" />
+            <TactileSlider label={t.volume} value={volume} onChange={setVolume} />
+            <TactileToggle label={t.spatialAudio} checked={spatialAudio} onChange={setSpatialAudio} />
+          </article>
 
-            <article className="metric-card" data-token-demo="metric surface">
-              <span>Momentum</span>
-              <strong>8.4</strong>
-              <small>+12% this week</small>
-              <div className="spark-bars" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
-            </article>
+          <article className="control-tile">
+            <ControlGlyph kind="power" />
+            <TactileSlider label={t.brightness} value={brightness} onChange={setBrightness} />
+            <TactileToggle label={t.lowPower} checked={lowPower} onChange={setLowPower} />
+          </article>
+        </div>
 
-            <article className="agenda-card">
-              <div className="card-heading"><span>Next up</span><button type="button">View day</button></div>
-              <ol className="agenda-list">
-                <li><time>10:30</time><span><strong>Design review</strong><small>Product language</small></span></li>
-                <li><time>13:00</time><span><strong>Prototype pass</strong><small>Motion continuity</small></span></li>
-                <li><time>15:30</time><span><strong>Release check</strong><small>Evidence and risk</small></span></li>
-              </ol>
-            </article>
-          </div>
+        <div className="control-center-footer">
+          <span>{t.theme} · {t.light} / {t.dark}</span>
+          <strong>{t.heroProofThree}</strong>
         </div>
       </div>
     </section>

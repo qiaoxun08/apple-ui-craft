@@ -37,6 +37,32 @@ function tokenPaths(value, prefix = []) {
   });
 }
 
+function pixels(value) {
+  return Number.parseFloat(value);
+}
+
+function validateContract(contract) {
+  const radius = contract.shared.radius;
+  const outer = pixels(radius['concentric-outer']);
+  const mid = pixels(radius['concentric-mid']);
+  const inner = pixels(radius['concentric-inner']);
+  const outerPadding = pixels(radius['nest-padding-outer']);
+  const innerPadding = pixels(radius['nest-padding-inner']);
+  if (outer !== mid + outerPadding) {
+    throw new Error('Concentric radius contract must satisfy outer = mid + outer padding.');
+  }
+  if (mid !== inner + innerPadding) {
+    throw new Error('Concentric radius contract must satisfy mid = inner + inner padding.');
+  }
+  for (const theme of ['light', 'dark']) {
+    for (const preset of ['dawn', 'aurora', 'graphite']) {
+      if (!contract.themes[theme]?.ambient?.[preset]) {
+        throw new Error(`Missing ${theme} recipe for ambient preset ${preset}.`);
+      }
+    }
+  }
+}
+
 function buildCss(contract) {
   const shared = flatten(contract.shared);
   const light = flatten(contract.themes.light);
@@ -87,6 +113,7 @@ async function readGenerated(path) {
 async function main() {
   const check = process.argv.includes('--check');
   const contract = JSON.parse(await readFile(contractPath, 'utf8'));
+  validateContract(contract);
   const outputs = [
     [join(projectRoot, contract.meta.cssOutput), buildCss(contract)],
     [join(projectRoot, contract.meta.typesOutput), buildTypes(contract)],

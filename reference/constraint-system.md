@@ -14,6 +14,18 @@ This document is normative. Exact values live in
 - Dividers are subordinate to whitespace. Do not stack borders and dividers to
   repair weak grouping.
 
+## Concentric Radius Contract
+
+The registered nesting sequence is:
+
+```text
+32px outer radius - 12px padding = 20px middle radius
+20px middle radius - 8px padding = 12px inner radius
+```
+
+Every nested surface MUST satisfy `R_outer = R_inner + padding`. Spacing and
+radius values outside `tokens/ui-craft.tokens.json` are invalid.
+
 ## Surface Discipline
 
 - Establish depth in this order: canvas, surface, raised surface, overlay.
