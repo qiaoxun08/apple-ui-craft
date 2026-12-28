@@ -1,12 +1,12 @@
-# Apple UI Craft Skill
-
-**让编程助手做完界面后，自己跑一遍检查。** 从按钮高度、键盘焦点到保存失败后如何保留输入，这套 Skill 把设计要求写进可复用的样式变量、交互示例和本地检查脚本。
+[![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)
 
 [**在线拖动分屏对比 ↗**](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) · [安装技能](#安装技能) · [运行检查](#运行检查) · [English](README.md)
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**把界面规范交给编程助手，再用本地命令检查它写出的代码。** 从 44px 的点击区域到保存失败后的重试，设计变量、交互示例和检查规则都可以单独使用。
 
-[![可调节控件与即时预览组成的工作台](assets/readme/hero-desktop-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)
+<p align="center">
+  <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh"><img src="assets/controls-zh.gif" width="590" alt="拖动专注滑块，切换低电量开关和深色模式"></a>
+</p>
 
 ## 先试这三个细节
 
@@ -15,8 +15,6 @@
 | [分屏对比](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) | 选择「协作」，切到「分屏」，拖动滑块。观察布局变化时，第一眼还能不能找到主要操作。 |
 | [深色模式](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&theme=dark#contract) | 按 Tab 经过按钮和输入框，检查焦点轮廓，再看日期填错、上传中断时，页面如何提示下一步。 |
 | [慢放动效](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title) | 选择「强调」，点「远」，在滑块到达前点「近」。再用[减少动态效果](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=reduced#motion-title)试一次。 |
-
-[![动效实验室展示弹簧在不同目标之间移动](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)
 
 ## 安装技能
 
@@ -63,11 +61,13 @@ npm run audit:compare
 <details>
 <summary>展开查看分屏、控件状态与移动端预览</summary>
 
+[![动效实验室展示弹簧在不同目标之间移动](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)
+
 [![同一工作台的分屏对比](assets/readme/comparison-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)
 
 [![按钮状态、表单校验与错误恢复](assets/readme/state-matrix-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#contract)
 
-[查看手机首屏](assets/readme/mobile-hero-zh.png)
+[桌面首屏](assets/readme/hero-desktop-zh.png) · [查看手机首屏](assets/readme/mobile-hero-zh.png)
 
 </details>
 
@@ -99,3 +99,5 @@ npm run audit:compare
 本项目独立开发，与 Apple 无隶属关系。[设计来源](docs/clean-room.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 [架构](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [更新记录](CHANGELOG.md) · [MIT](LICENSE)
+
+[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

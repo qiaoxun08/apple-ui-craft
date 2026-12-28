@@ -1,12 +1,12 @@
-# Apple UI Craft Skill
-
-**Give your coding agent a UI spec it can test.** Define how a control looks, how it responds to a keyboard, and what happens when a request fails. Check the implementation with a local CLI.
+[![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en)
 
 [**Try the split view ↗**](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) · [Install the skill](#install-the-skill) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**Give your coding agent a UI spec it can test.** Start with a 44px touch target, a visible focus ring and a save flow that keeps edits on failure. Run the local audit against your own code.
 
-[![A workspace with adjustable controls and a live preview](assets/readme/hero-desktop-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en)
+<p align="center">
+  <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en"><img src="assets/controls-en.gif" width="590" alt="Changing focus, toggling low power and switching to dark mode"></a>
+</p>
 
 ## Try three design decisions
 
@@ -15,8 +15,6 @@
 | [Before / After](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) | Choose **Trust**, switch to **Split** and drag the divider. Follow the primary action as the layout changes. |
 | [Dark mode](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&theme=dark#contract) | Tab through buttons and fields. Compare the focus ring, an invalid date and an interrupted upload that keeps the draft. |
 | [Slow motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title) | Choose **Emphasis**. Hit **Far**, then **Near** mid-flight. Repeat with [reduced motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=reduced#motion-title). |
-
-[![Motion Lab showing the spring moving between targets](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title)
 
 ## Install the skill
 
@@ -63,11 +61,13 @@ These counts describe the bundled examples. Check keyboard navigation, zoom, con
 <details>
 <summary>See the split view and the state matrix</summary>
 
+[![Motion Lab showing the spring moving between targets](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title)
+
 [![Split comparison of the original and refined workspace](assets/readme/comparison-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof)
 
 [![Button, validation and recovery states](assets/readme/state-matrix-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#contract)
 
-[Mobile preview](assets/readme/mobile-hero-en.png)
+[Desktop preview](assets/readme/hero-desktop-en.png) · [Mobile preview](assets/readme/mobile-hero-en.png)
 
 </details>
 
@@ -99,3 +99,5 @@ If a rule misses a real UI bug, [open an issue](https://github.com/qiaoxun08/app
 Independent project, unaffiliated with Apple. [Design provenance](docs/clean-room.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+
+[![CI](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft-skill/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

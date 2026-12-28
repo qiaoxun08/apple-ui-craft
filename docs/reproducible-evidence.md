@@ -1,7 +1,14 @@
 # Reproducible Evidence
 
-README visuals are generated from the production Showcase build. They are not
-hand-edited screenshots.
+The ten files in the [manifest](../assets/readme/manifest.json) come from
+the production Showcase build. The commands below verify those files.
+
+The illustrated [cover](../assets/cover.png) and the two control demos
+([English](../assets/controls-en.gif), [中文](../assets/controls-zh.gif)) are
+separate editorial assets outside this manifest. To try the recorded sequence,
+drag Focus from 52 to 89, enable Low power, switch to Dark, drag Focus to 23,
+then switch Low power off and return Focus to 52. The ring in the recording
+marks the pointer.
 
 ## Commands
 
