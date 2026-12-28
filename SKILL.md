@@ -55,6 +55,18 @@ precision, hierarchy, feedback, continuity, and restraint.
     Avoid layout thrash, oversized layers, excessive blur, expensive shadows,
     and animation that changes layout every frame.
 
+## High-polish constraints
+
+Use a disciplined spacing rhythm, role-based shape scale, deliberate surface
+depth, semantic motion, complete states, and cross-engine verification. Premium
+quality comes from the consistency of these constraints, not from adding more
+effects.
+
+The detailed constraint and verification system is in:
+
+- `reference/constraint-system.md`
+- `reference/verification-protocol.md`
+
 ## Interface system
 
 Define these families explicitly:
