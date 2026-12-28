@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0
+## 1.0.0
 
 - Added the executable Token contract and synchronized CSS/TypeScript outputs.
 - Rebuilt `ui-craft-audit` with JSON reports, exclusions, baseline fixtures, and CI exit codes.
