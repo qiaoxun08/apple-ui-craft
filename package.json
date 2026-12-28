@@ -1,6 +1,6 @@
 {
   "name": "apple-ui-craft",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Apple 级 UI 设计工程 Skill：让每一个像素、状态和动效都有理由。",
   "type": "module",
   "license": "MIT",
@@ -13,6 +13,8 @@
     "dev": "npm run dev --workspace showcase",
     "build": "npm run tokens:check && npm run build:showcase",
     "build:showcase": "node scripts/audit-showcase.mjs --write-summary && npm run build --workspace showcase",
+    "assets:capture": "npm run build:showcase && node scripts/capture-readme-assets.mjs",
+    "assets:verify": "node scripts/verify-readme-assets.mjs",
     "audit": "node scripts/ui-craft-audit.mjs",
     "audit:core": "node scripts/ui-craft-audit.mjs . --exclude-prefix showcase/src/comparator/before-fixtures",
     "audit:showcase": "node scripts/ui-craft-audit.mjs showcase/src --exclude-prefix comparator/before-fixtures --format json --report reports/showcase-after.json",
@@ -23,6 +25,9 @@
     "check": "npm run tokens:check && npm test && npm run audit:core && npm run audit:compare && npm run build --workspace showcase && npm run security -- ."
   },
   "devDependencies": {
+    "gifenc": "^1.0.3",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
     "vitest": "^5.1.2"
   },
   "keywords": [
@@ -57,6 +62,7 @@
     "README.md",
     "README_CN.md",
     "ARCHITECTURE.md",
+    "THIRD_PARTY_NOTICES.md",
     "LICENSE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",

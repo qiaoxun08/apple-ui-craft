@@ -1,88 +1,131 @@
 # Apple UI Craft
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
+> **Precision you can see. Rules you can run.**
 >
-> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态与真实设备验收。
->
-> Pixels with intent. A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
+> A design-engineering Skill with an executable Token contract, complete state
+> system, original motion model, and a product-grade Showcase that proves the
+> result.
 
-## Why teams download it
+[![Apple UI Craft Showcase](assets/readme/hero-desktop.png)](https://qiaoxun08.github.io/apple-ui-craft/)
 
-- It focuses on why a pixel is where it is.
-- It covers the complete interaction state matrix.
-- It treats motion as a semantic system.
-- It includes cross-engine and real-device verification.
-- It protects privacy and product trust while making the UI feel premium.
+## 1. Product Proof
 
-## Quick start
+The first screen is a finished interface, not a developer console. The
+Showcase demonstrates hierarchy, materials, input feedback, state recovery, and
+motion through a fictional workspace built entirely from synthetic content.
+
+- **Interactive comparison:** Before / Split / After across three real task patterns.
+- **Measured result:** Before `22` violations → After `0` violations.
+- **Complete states:** focus, pressed, disabled, loading, validation, error, stale, and recovery.
+- **Inclusive behavior:** keyboard, pointer, touch, light/dark, reduced motion, contrast, and forced-color fallbacks.
+
+[![Interactive Before and After](assets/readme/comparison.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
+
+## 2. Why It Is Different
+
+Most design guidance stops at adjectives. Apple UI Craft binds those ideas to
+exact values and verifies the implementation:
+
+- `tokens/ui-craft.tokens.json` defines spacing, radii, typography, materials, motion, and spring parameters.
+- `scripts/ui-craft-audit.mjs` checks focus, hover gating, reduced motion, token bypasses, and unsafe transitions.
+- `showcase/src/motion/spring.ts` implements a deterministic damped oscillator from first principles.
+- `scripts/security-scan.mjs` protects the public repository from secrets and private metadata.
+
+The full value table and rationale live in
+[`docs/token-contract.md`](docs/token-contract.md).
+
+## 3. Skill Quick Start
+
+Install the Skill in the agent you already use:
 
 ```bash
 git clone https://github.com/qiaoxun08/apple-ui-craft.git
-# place it in your skills directory
+
+# Claude Code
+mkdir -p ~/.claude/skills
+cp -R apple-ui-craft ~/.claude/skills/apple-ui-craft
+
+# Cursor, inside your project
+mkdir -p .cursor/skills
+cp -R apple-ui-craft .cursor/skills/apple-ui-craft
+
+# Codex
+mkdir -p ~/.codex/skills
+cp -R apple-ui-craft ~/.codex/skills/apple-ui-craft
 ```
 
-## How it works
+Then ask the agent to use `apple-ui-craft` for a UI implementation or review.
+The Skill directs the agent to consume the Token contract and finish with a
+zero-error audit.
 
-1. Audit the current interface against spatial and material constraints.
-2. Define the state and motion contract.
-3. Refine optical alignment, typography, surfaces, and input feedback.
-4. Verify light/dark, zoom, reduced motion, keyboard, WebKit, Chromium, and device behavior.
-5. Document the evidence and ship with confidence.
+## 4. Showcase Quick Start
 
-## What is inside
-
-| Area | What you get |
-|---|---|
-| Contract | Exact spacing, radius, typography, material, motion, and spring tokens |
-| Craft | Optical alignment, spacing rhythm, surface hierarchy, materials |
-| States | Hover, focus, pressed, selected, disabled, loading, error, recovery |
-| Motion | Spring, continuity, interruption, reduced motion, spatial transitions |
-| Systems | Request semantics, permissions fail-closed, privacy boundaries |
-| Verification | Scorecard, cross-engine review, reproducible evidence, executable UI audit |
-
-## Minimal usage
+Requires Node.js 20+ and npm 10+.
 
 ```bash
 npm install
-npm run tokens:check
-npm test
-npm run audit:core
-npm run audit:showcase
-npm run audit:before
-npm run security -- .
+npm run dev
 ```
 
-## Privacy and boundaries
+Open the local URL printed by Vite. Run the complete gate with:
 
-This is an independent design-engineering methodology inspired by premium platform UI. It is not affiliated with Apple and contains no proprietary Apple assets.
+```bash
+npm run check
+```
 
-## Requirements
+## 5. States and Motion
 
-- Node.js 20+
-- npm 10+
-- No browser is required for the Skill core
+Premium quality is most visible outside the default state. The Showcase keeps
+feedback coherent while preserving layout, focus, and user context.
 
-## Project status
+[![Complete state matrix](assets/readme/state-matrix.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
 
-Active. The public scope is intentionally focused, documented, tested, and safe to adapt.
+The Motion Lab uses a fixed-step, frame-rate-independent spring model with
+interruptible retargeting and explicit reduced-motion behavior.
 
-## Documentation
+[![Motion Lab](assets/readme/motion-lab.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
 
-- `README_CN.md` — Chinese introduction
-- `LICENSE` — MIT
-- `CONTRIBUTING.md` — contribution boundaries
-- `SECURITY.md` — security reporting
-- `ARCHITECTURE.md` — project structure and boundaries
-- `docs/token-contract.md` — executable token contract
-- `docs/clean-room.md` — originality and licensing boundary
-- `reference/audit-cli.md` — audit CLI contract
-- `CONTRIBUTING.md` — contribution boundaries
-- `SECURITY.md` — security reporting
-- `CODE_OF_CONDUCT.md` — community expectations
-- `CHANGELOG.md` — release history
+## 6. Dogfooding Loop
 
-## License
+The public rules are used to build and audit the proof project:
 
-MIT.
+1. Define the contract in `tokens/`.
+2. Build `showcase/` directly from generated CSS and TypeScript tokens.
+3. Exclude only `comparator/before-fixtures/` from the formal gate.
+4. Audit those intentional Before fixtures separately.
+5. Publish the measured Before → After result.
+
+The Before fixtures are isolated so the formal Showcase path remains at zero
+errors and warnings.
+
+## 7. Reproducible Evidence
+
+```bash
+npm run assets:capture
+npm run assets:verify
+```
+
+The scripts generate screenshots and a GIF from the production build, record
+dimensions and hashes, and verify the current Token contract hash. The capture
+protocol is documented in
+[`docs/reproducible-evidence.md`](docs/reproducible-evidence.md).
+
+## 8. Architecture and Boundaries
+
+- `SKILL.md` and `reference/` define the normative design-engineering system.
+- `tokens/` is the single source of truth for executable constraints.
+- `scripts/` contains the generators, audit, security scan, and evidence tools.
+- `showcase/` is the product-grade proof project.
+- `docs/clean-room.md` defines the MIT clean-room and originality boundary.
+
+This is an independent methodology. It is not affiliated with Apple and does
+not reproduce proprietary design systems, assets, or source code.
+
+## 9. License
+
+MIT. See [`LICENSE`](LICENSE), [`SECURITY.md`](SECURITY.md), and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

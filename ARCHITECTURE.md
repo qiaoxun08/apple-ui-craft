@@ -9,6 +9,8 @@
 - `scripts/build-tokens.mjs` generates CSS and TypeScript outputs.
 - `scripts/ui-craft-audit.mjs` enforces UI constraints.
 - `scripts/security-scan.mjs` enforces public-release hygiene.
+- `scripts/capture-readme-assets.mjs` and `scripts/verify-readme-assets.mjs`
+  generate and validate reproducible visual evidence.
 
 ## Showcase Boundary
 

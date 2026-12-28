@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
 :root {
   --demo-content-width: 1180px;
   --demo-motion-scale: 1;
@@ -1398,6 +1406,10 @@ input:disabled {
     display: none;
   }
 
+  .header-link {
+    display: none;
+  }
+
   .hero {
     padding-top: var(--uc-space-8);
   }
@@ -1480,10 +1492,19 @@ input:disabled {
   }
 
   .floating-inspector {
-    right: var(--uc-space-3);
-    bottom: var(--uc-space-3);
+    top: var(--uc-space-6);
+    right: var(--uc-space-6);
+    bottom: auto;
     align-items: end;
+    flex-direction: column;
     gap: var(--uc-space-2);
+  }
+
+  .inspector-toggle {
+    min-height: var(--uc-space-9);
+    border-color: var(--uc-color-border);
+    background: var(--uc-color-surface-muted);
+    color: var(--uc-color-text-primary);
   }
 
   .inspector-pill {

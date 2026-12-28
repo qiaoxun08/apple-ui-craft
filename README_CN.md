@@ -1,78 +1,122 @@
 # Apple UI Craft
 
-[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml)
+[![在线演示](https://img.shields.io/badge/Live-Demo-2F6BFF)](https://qiaoxun08.github.io/apple-ui-craft/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
+> **看得见的精准，跑得起来的规则。**
 >
-> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态与真实设备验收。
->
-> Pixels with intent. A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
+> 一个设计工程 Skill：包含可执行 Token 合同、完整状态系统、原创动效模型，
+> 以及能够证明最终效果的产品级 Showcase。
 
-## 为什么值得下载
+[![Apple UI Craft Showcase](assets/readme/hero-desktop.png)](https://qiaoxun08.github.io/apple-ui-craft/)
 
-- It focuses on why a pixel is where it is.
-- It covers the complete interaction state matrix.
-- It treats motion as a semantic system.
-- It includes cross-engine and real-device verification.
-- It protects privacy and product trust while making the UI feel premium.
+## 1. 成品证明
 
-## 快速开始
+首屏呈现的是完整产品界面，而不是开发者调试台。Showcase 使用虚构数据，
+集中展示信息层级、材质、输入反馈、异常恢复和空间动效。
+
+- **交互对比：** 三类真实任务模式支持 Before / Split / After 切换。
+- **量化结果：** Before 触发 `22` 项违规，After 为 `0` 项。
+- **完整状态：** 覆盖焦点、按压、禁用、加载、校验、错误、过期和恢复。
+- **包容性：** 支持键盘、鼠标、触控、明暗主题、减少动态、对比度和强制颜色降级。
+
+[![交互式前后对比](assets/readme/comparison.png)](https://qiaoxun08.github.io/apple-ui-craft/#proof)
+
+## 2. 核心差异
+
+多数设计指南止步于形容词。Apple UI Craft 把这些要求绑定到精确数值和自动验证：
+
+- `tokens/ui-craft.tokens.json` 定义间距、圆角、排版、材质、动效和弹簧参数。
+- `scripts/ui-craft-audit.mjs` 检查焦点、悬停门控、减少动态、Token 绕过和不安全过渡。
+- `showcase/src/motion/spring.ts` 基于标准阻尼谐振子独立实现确定性弹簧。
+- `scripts/security-scan.mjs` 防止密钥和私有元数据进入公开仓库。
+
+完整数值表与设计理由见 [`docs/token-contract.md`](docs/token-contract.md)。
+
+## 3. Skill 快速开始
+
+安装到你正在使用的 Agent：
 
 ```bash
 git clone https://github.com/qiaoxun08/apple-ui-craft.git
-# place it in your skills directory
+
+# Claude Code
+mkdir -p ~/.claude/skills
+cp -R apple-ui-craft ~/.claude/skills/apple-ui-craft
+
+# Cursor，放在项目内
+mkdir -p .cursor/skills
+cp -R apple-ui-craft .cursor/skills/apple-ui-craft
+
+# Codex
+mkdir -p ~/.codex/skills
+cp -R apple-ui-craft ~/.codex/skills/apple-ui-craft
 ```
 
-## 工作方式
+随后要求 Agent 使用 `apple-ui-craft` 完成 UI 实现或审查。Skill 会要求它
+消费 Token 合同，并以零错误审计作为交付门禁。
 
-1. Audit the current interface against spatial and material constraints.
-2. Define the state and motion contract.
-3. Refine optical alignment, typography, surfaces, and input feedback.
-4. Verify light/dark, zoom, reduced motion, keyboard, WebKit, Chromium, and device behavior.
-5. Document the evidence and ship with confidence.
+## 4. Showcase 快速开始
 
-## 项目内容
-
-| Area | What you get |
-|---|---|
-| Contract | Exact spacing, radius, typography, material, motion, and spring tokens |
-| Craft | Optical alignment, spacing rhythm, surface hierarchy, materials |
-| States | Hover, focus, pressed, selected, disabled, loading, error, recovery |
-| Motion | Spring, continuity, interruption, reduced motion, spatial transitions |
-| Systems | Request semantics, permissions fail-closed, privacy boundaries |
-| Verification | Scorecard, cross-engine review, reproducible evidence, executable UI audit |
-
-## 最小使用方式
+需要 Node.js 20+ 和 npm 10+。
 
 ```bash
 npm install
-npm run tokens:check
-npm test
-npm run audit:core
-npm run audit:showcase
-npm run audit:before
-npm run security -- .
+npm run dev
 ```
 
-## 隐私与边界
+打开 Vite 输出的本地地址。执行完整门禁：
 
-This is an independent design-engineering methodology inspired by premium platform UI. It is not affiliated with Apple and contains no proprietary Apple assets.
+```bash
+npm run check
+```
 
-## 文档
+## 5. 状态与动效
 
-- `README.md` — English introduction
-- `LICENSE` — MIT
-- `CONTRIBUTING.md` — 贡献边界
-- `SECURITY.md` — 安全反馈
-- `ARCHITECTURE.md` — 项目结构与边界
-- `docs/token-contract.md` — 可执行 Token 合同
-- `docs/clean-room.md` — 原创与许可证边界
-- `reference/audit-cli.md` — UI 审计 CLI 合同
-- `CONTRIBUTING.md` — 贡献边界
-- `SECURITY.md` — 安全反馈
-- `CODE_OF_CONDUCT.md` — 社区准则
-- `CHANGELOG.md` — 版本记录
+设计质量最容易在默认状态之外暴露。Showcase 在保持布局、焦点和上下文稳定的同时，
+让所有反馈形成统一语言。
 
-## License
+[![完整状态矩阵](assets/readme/state-matrix.png)](https://qiaoxun08.github.io/apple-ui-craft/#contract)
 
-MIT。
+Motion Lab 使用固定步长、与帧率无关的弹簧模型，支持连续打断重定向，
+并提供明确的减少动态模式。
+
+[![Motion Lab](assets/readme/motion-lab.gif)](https://qiaoxun08.github.io/apple-ui-craft/#motion-title)
+
+## 6. 自证闭环
+
+公开规则直接用于构建和审计证明项目：
+
+1. 在 `tokens/` 中定义合同。
+2. `showcase/` 直接使用生成的 CSS 与 TypeScript Token。
+3. 正式门禁只排除 `comparator/before-fixtures/`。
+4. 对这些故意违规的 Before Fixture 单独执行基线审计。
+5. 公开展示实测 Before → After 结果。
+
+Before Fixture 被独立隔离，因此正式 Showcase 路径始终保持零错误、零警告。
+
+## 7. 可复现证据
+
+```bash
+npm run assets:capture
+npm run assets:verify
+```
+
+脚本从生产构建生成截图和 GIF，记录尺寸与哈希，并校验当前 Token 合同哈希。
+完整流程见 [`docs/reproducible-evidence.md`](docs/reproducible-evidence.md)。
+
+## 8. 架构与边界
+
+- `SKILL.md` 与 `reference/` 定义规范化的设计工程体系。
+- `tokens/` 是所有可执行约束的唯一事实来源。
+- `scripts/` 包含生成器、审计、安全扫描和证据工具。
+- `showcase/` 是产品级效果证明工程。
+- `docs/clean-room.md` 定义 MIT Clean-Room 和原创边界。
+
+这是独立方法论，与 Apple 无隶属关系，也不复制任何专有设计系统、素材或源代码。
+
+## 9. 许可证
+
+MIT。详见 [`LICENSE`](LICENSE)、[`SECURITY.md`](SECURITY.md) 和
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

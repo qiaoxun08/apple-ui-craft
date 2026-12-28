@@ -1,7 +1,13 @@
 name: CI
+
 on:
   push:
+    branches: ['main']
   pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -12,4 +18,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run check
+      - run: npm run assets:capture
+      - run: npm run assets:verify
+      - run: npm audit --audit-level=high

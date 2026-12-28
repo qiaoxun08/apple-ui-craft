@@ -43,3 +43,10 @@ The skill was refined in three deliberate passes before publication.
 - Renamed the repository and skill to Apple UI Craft.
 - Added original visual proof assets and a motion preview.
 - Refined repository description, bilingual positioning, and independent-methodology disclosure.
+
+## Pass 8 — Stage 3 product proof
+
+- Bound the Skill to an executable Token contract and repaired the audit CLI entry point.
+- Built the Product-First Showcase, three isolated Before fixtures, complete state matrix, and original spring model.
+- Added reproducible Playwright and gifenc evidence generation with hash verification.
+- Rewrote symmetric English and Chinese product READMEs and added CI plus GitHub Pages deployment.

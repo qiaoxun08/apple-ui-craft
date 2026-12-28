@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+import { createHash } from 'node:crypto';
+import { readFile, stat } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import pngjs from 'pngjs';
+
+const { PNG } = pngjs;
+const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const assetDirectory = join(projectRoot, 'assets', 'readme');
+const required = [
+  'hero-desktop.png',
+  'hero-dark.png',
+  'comparison.png',
+  'state-matrix.png',
+  'inspect-tokens.png',
+  'mobile-hero.png',
+  'motion-lab.gif',
+];
+
+function sha256(buffer) {
+  return createHash('sha256').update(buffer).digest('hex');
+}
+
+function dimensions(buffer, kind) {
+  if (kind === 'png') {
+    const png = PNG.sync.read(buffer);
+    return { width: png.width, height: png.height };
+  }
+  return { width: buffer.readUInt16LE(6), height: buffer.readUInt16LE(8) };
+}
+
+async function main() {
+  const manifest = JSON.parse(await readFile(join(assetDirectory, 'manifest.json'), 'utf8'));
+  const tokenContract = JSON.parse(await readFile(join(projectRoot, 'tokens', 'ui-craft.tokens.json'), 'utf8'));
+  const expectedTokenHash = sha256(Buffer.from(JSON.stringify(tokenContract)));
+  const failures = [];
+  if (manifest.tokenHash !== expectedTokenHash) failures.push('manifest tokenHash does not match tokens/ui-craft.tokens.json');
+
+  const names = new Set(manifest.assets.map(asset => asset.name));
+  for (const name of required) {
+    if (!names.has(name)) failures.push(`missing manifest entry: ${name}`);
+  }
+
+  for (const asset of manifest.assets) {
+    const path = join(projectRoot, asset.path);
+    try {
+      const info = await stat(path);
+      const buffer = await readFile(path);
+      const actual = dimensions(buffer, asset.kind);
+      if (info.size !== asset.bytes) failures.push(`${asset.name}: byte size mismatch`);
+      if (sha256(buffer) !== asset.sha256) failures.push(`${asset.name}: sha256 mismatch`);
+      if (actual.width !== asset.width || actual.height !== asset.height) failures.push(`${asset.name}: dimensions mismatch`);
+      if (info.size < 5000) failures.push(`${asset.name}: unexpectedly small`);
+      if (!asset.nonBlank) failures.push(`${asset.name}: not marked non-blank`);
+    } catch (error) {
+      failures.push(`${asset.name}: ${error.message}`);
+    }
+  }
+
+  if (failures.length) {
+    console.error(`README asset verification failed:\n- ${failures.join('\n- ')}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`README asset verification passed: ${manifest.assets.length} assets, token hash current.`);
+}
+
+await main();

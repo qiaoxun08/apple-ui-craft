@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Added the executable Token contract and synchronized CSS/TypeScript outputs.
+- Rebuilt `ui-craft-audit` with JSON reports, exclusions, baseline fixtures, and CI exit codes.
+- Added a security scanner, clean-room policy, and license-safe evidence tooling.
+- Built the Product-First Showcase with three interactive Before/After scenes, complete states, and an original spring model.
+- Added Playwright screenshots, deterministic GIF encoding, asset verification, bilingual product READMEs, CI, and GitHub Pages deployment.
+
 ## 0.4.0
 
 - Renamed the public skill to `apple-ui-craft`.

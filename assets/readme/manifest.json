@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "tokenHash": "d98f2a9a03ef7bf9f306f0c4d606b259ea67c319a8bc49932390ecf47f7cbcb9",
+  "viewportPolicy": {
+    "desktop": "1440x960",
+    "mobile": "390x844",
+    "deviceScaleFactor": 1,
+    "font": "Inter Variable Latin wght woff2"
+  },
+  "assets": [
+    {
+      "name": "hero-desktop.png",
+      "kind": "png",
+      "path": "assets/readme/hero-desktop.png",
+      "bytes": 441682,
+      "sha256": "8b8d7cea0e1ab0bb3fec234e7ba9acbeff83d42348ddb46096530bb11b6e8afa",
+      "width": 1440,
+      "height": 960,
+      "nonBlank": true,
+      "source": "showcase#hero-light"
+    },
+    {
+      "name": "hero-dark.png",
+      "kind": "png",
+      "path": "assets/readme/hero-dark.png",
+      "bytes": 466429,
+      "sha256": "325a6f1264ac60eab83b19f9e0dfe9ecc55d828bd19da5730beee639e05178dc",
+      "width": 1440,
+      "height": 960,
+      "nonBlank": true,
+      "source": "showcase#hero-dark"
+    },
+    {
+      "name": "comparison.png",
+      "kind": "png",
+      "path": "assets/readme/comparison.png",
+      "bytes": 290805,
+      "sha256": "b40eb42ce8ec9e706fbb2fbf7a6f2d1642429699a3344af152ed9e4a4b2febb6",
+      "width": 1180,
+      "height": 1142,
+      "nonBlank": true,
+      "source": "showcase#comparison-split"
+    },
+    {
+      "name": "state-matrix.png",
+      "kind": "png",
+      "path": "assets/readme/state-matrix.png",
+      "bytes": 99005,
+      "sha256": "2a9c689178341a792b2b7aad7be9c2cfa8e29a539ac92285cfb6383feab1fac2",
+      "width": 1180,
+      "height": 877,
+      "nonBlank": true,
+      "source": "showcase#state-matrix"
+    },
+    {
+      "name": "inspect-tokens.png",
+      "kind": "png",
+      "path": "assets/readme/inspect-tokens.png",
+      "bytes": 106385,
+      "sha256": "60f189e12d3aa38fc474ffe3a896d2060c952a13fc62df561f3c738d94cbf9a5",
+      "width": 1180,
+      "height": 877,
+      "nonBlank": true,
+      "source": "showcase#inspect-tokens"
+    },
+    {
+      "name": "mobile-hero.png",
+      "kind": "png",
+      "path": "assets/readme/mobile-hero.png",
+      "bytes": 123610,
+      "sha256": "034c2f1a02fda1e8f628c12ec3bb7ee8b8d1ed49cb25c337c1a2558e861c2b45",
+      "width": 390,
+      "height": 844,
+      "nonBlank": true,
+      "source": "showcase#hero-mobile"
+    },
+    {
+      "name": "motion-lab.gif",
+      "kind": "gif",
+      "path": "assets/readme/motion-lab.gif",
+      "bytes": 298240,
+      "sha256": "4fc401e9351ec998b2324da009ac5532fd3d404f2ac89d812f60e10009599a4a",
+      "width": 684,
+      "height": 433,
+      "nonBlank": true,
+      "frames": 24,
+      "source": "showcase#motion-lab"
+    }
+  ]
+}

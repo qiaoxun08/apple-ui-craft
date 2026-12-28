@@ -21,6 +21,7 @@ npm run audit:core
 npm run audit:showcase
 npm run audit:before
 npm run security -- .
+npm run assets:verify
 ```
 
 Behavior changes require focused tests. UI changes require both a passing
