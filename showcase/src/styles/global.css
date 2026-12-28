@@ -271,7 +271,7 @@ input:disabled {
   border-radius: var(--uc-radius-panel);
   background: var(--uc-color-surface);
   box-shadow: var(--uc-elevation-level-3), var(--uc-elevation-inset-highlight);
-  transform: perspective(1200px) rotateY(-3deg) rotateX(1deg);
+  transform: none;
 }
 
 .product-sidebar {

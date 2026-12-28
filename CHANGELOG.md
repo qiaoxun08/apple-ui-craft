@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Removed the residual perspective tilt that made product text appear rotated.
+- Regenerated all bilingual README evidence after the typography geometry fix.
+
 ## 1.1.0
 
 - Rebuilt the Showcase around a luminous CSS/SVG ambient canvas and calibrated Dawn, Aurora, and Graphite Light/Dark recipes.
