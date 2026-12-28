@@ -1,0 +1,19 @@
+{
+  "contractVersion": "1.0.0",
+  "before": {
+    "errors": 14,
+    "warnings": 8,
+    "total": 22
+  },
+  "after": {
+    "errors": 0,
+    "warnings": 0,
+    "total": 0
+  },
+  "improvement": 22,
+  "headline": "Before 22 violations -> After 0 violations",
+  "generatedFrom": {
+    "before": "showcase/src/comparator/before-fixtures",
+    "after": "showcase/src excluding comparator/before-fixtures"
+  }
+}

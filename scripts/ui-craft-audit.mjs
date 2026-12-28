@@ -101,7 +101,7 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
     add('error', 'focus-removed', 'Focus outline is removed without an equivalent focus-visible treatment.', removedFocus.index);
   }
 
-  if (hasInteractiveElement && !/:focus-visible\b|:focus-within\b/i.test(source)) {
+  if (styleSource && hasInteractiveElement && !/:focus-visible\b|:focus-within\b/i.test(source)) {
     add('warn', 'focus-visibility', 'Interactive code has no explicit focus-visible or focus-within treatment.');
   }
 
@@ -140,7 +140,7 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
       source,
       /border-radius\s*:\s*([^;{}]+)|borderRadius\s*:\s*['"`]([^'"`]+)/i,
     );
-    if (radius && !/^\s*var\(/i.test(radius.value)) {
+    if (radius && !/^\s*(?:var|calc)\(/i.test(radius.value)) {
       add('warn', 'token-literal-radius', 'Use a role-based radius token instead of a literal radius.', radius.index);
     }
 

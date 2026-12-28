@@ -1,0 +1,38 @@
+.before-motion {
+  background: #111827;
+  color: #f9fafb;
+  border-radius: 18px;
+  padding: 12px;
+  border: 2px solid #374151;
+}
+
+.before-motion .motion-orbit {
+  background: #8b5cf6;
+  border-radius: 50%;
+  animation: before-bounce 420ms linear infinite;
+}
+
+.before-motion:hover .motion-orbit {
+  transform: translateX(90px);
+}
+
+.before-motion .motion-dock {
+  display: flex;
+  justify-content: space-around;
+  background: #1f2937;
+  border-radius: 24px;
+}
+
+.before-motion button {
+  outline: none;
+  color: #f9fafb;
+}
+
+.before-motion .motion-dock .is-active {
+  background: #8b5cf6;
+  border-radius: 999px;
+}
+
+@keyframes before-bounce {
+  50% { transform: translateY(-8px); }
+}

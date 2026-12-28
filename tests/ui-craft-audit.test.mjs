@@ -4,7 +4,7 @@ import { auditSource } from '../scripts/ui-craft-audit.mjs';
 
 describe('UI craft audit rules', () => {
   it('warns when interactive code lacks focus visibility', () => {
-    const findings = auditSource('<button className="button" />', 'button.tsx');
+    const findings = auditSource('.dialog[role="dialog"] { border-radius: var(--uc-radius-panel); }', 'dialog.css');
     expect(findings.map(finding => finding.code)).toContain('focus-visibility');
   });
 

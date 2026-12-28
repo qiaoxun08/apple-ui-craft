@@ -1,0 +1,35 @@
+.before-trust {
+  background: rgba(255, 255, 255, .92);
+  color: #111827;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  padding: 12px;
+  backdrop-filter: blur(8px);
+  transition: width 250ms ease-in-out;
+}
+
+.before-trust:hover {
+  width: 102%;
+}
+
+.before-trust input {
+  border: 2px solid #6b7280;
+  border-radius: 6px;
+  outline: none;
+}
+
+.before-trust .access-options {
+  display: flex;
+  gap: 5px;
+}
+
+.before-trust .access-options button {
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+
+.before-trust .scenario-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}

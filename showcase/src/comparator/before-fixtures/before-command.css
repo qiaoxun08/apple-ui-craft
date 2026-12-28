@@ -1,0 +1,37 @@
+.before-command {
+  background: #f3f4f6;
+  color: #202124;
+  border: 2px solid #d8dce2;
+  border-radius: 13px;
+  padding: 14px 17px;
+  transition: all 200ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.before-command:hover {
+  transform: translateY(-3px);
+}
+
+.before-command button {
+  outline: none;
+  background: #3478f6;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.before-command .command-metrics {
+  display: flex;
+  gap: 7px;
+}
+
+.before-command .command-metrics article {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #d8dce2;
+}
+
+.before-command .command-list div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px solid #d8dce2;
+}

@@ -14,7 +14,9 @@
 ```bash
 npm run tokens:check
 npm test
-npm run audit -- .
+npm run audit:core
+npm run audit:showcase
+npm run audit:before
 npm run security -- .
 ```
 

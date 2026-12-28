@@ -4,16 +4,26 @@
   "description": "Apple 级 UI 设计工程 Skill：让每一个像素、状态和动效都有理由。",
   "type": "module",
   "license": "MIT",
+  "workspaces": [
+    "showcase"
+  ],
   "scripts": {
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
+    "dev": "npm run dev --workspace showcase",
+    "build": "npm run tokens:check && npm run build:showcase",
+    "build:showcase": "node scripts/audit-showcase.mjs --write-summary && npm run build --workspace showcase",
     "audit": "node scripts/ui-craft-audit.mjs",
+    "audit:core": "node scripts/ui-craft-audit.mjs . --exclude-prefix showcase/src/comparator/before-fixtures",
+    "audit:showcase": "node scripts/ui-craft-audit.mjs showcase/src --exclude-prefix comparator/before-fixtures --format json --report reports/showcase-after.json",
+    "audit:before": "node scripts/ui-craft-audit.mjs showcase/src/comparator/before-fixtures --format json --report reports/showcase-before.json",
+    "audit:compare": "node scripts/audit-showcase.mjs",
     "security": "node scripts/security-scan.mjs",
     "test": "vitest run",
-    "check": "npm run tokens:check && npm test && npm run audit -- . && npm run security -- ."
+    "check": "npm run tokens:check && npm test && npm run audit:core && npm run audit:compare && npm run build --workspace showcase && npm run security -- ."
   },
   "devDependencies": {
-    "vitest": "^2.1.8"
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "apple-ui",
