@@ -1,5 +1,7 @@
 # Premium UI Craft
 
+[![CI](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > 中文简介：面向高可信产品的高级 UI 设计工程 Skill，强调光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。
 
 An open-source Codex Agent Skill for achieving premium interface quality without cloning a proprietary platform.
@@ -34,6 +36,23 @@ npm run audit -- .
 ## Boundary
 
 This repository contains generalized craft principles. It does not include proprietary icons, sounds, exact motion curves, private design tokens, screenshots, or platform assets.
+
+## Documentation map
+
+| File | Purpose |
+|---|---|
+| `SKILL.md` | Core craft principles and review method |
+| `reference/state-matrix.md` | Required interaction states |
+| `reference/motion-language.md` | Motion semantics and reduced-motion behavior |
+| `reference/visual-system.md` | Optical alignment, materials, typography, and rendering |
+| `reference/review-scorecard.md` | Evidence-based premium sign-off |
+| `examples.md` | Application patterns and anti-patterns |
+| `scripts/ui-craft-audit.mjs` | Lightweight automated craft audit |
+| `OPTIMIZATION_LOG.md` | Three-pass optimization record |
+
+## Quality bar
+
+The skill is designed to help agents move beyond the happy path: every state, input method, viewport, accessibility mode, and rendering edge case is part of the interface.
 
 ## License
 

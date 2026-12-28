@@ -1,5 +1,7 @@
 # Premium UI Craft
 
+[![CI](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 面向高可信产品的高级 UI 设计工程 Skill，强调光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。
 
 它提供可迁移的界面工艺方法，不复制任何专有平台的图标、声音、精确动效曲线、私有设计 Token、截图或系统素材。
@@ -22,6 +24,23 @@ git clone <本仓库地址> ~/.agents/skills/premium-ui-craft
 ```
 
 如需随项目分发，可放到 `.agents/skills/premium-ui-craft/`。
+
+## 文档结构
+
+| 文件 | 作用 |
+|---|---|
+| `SKILL.md` | 核心 UI 工艺原则与审查方法 |
+| `reference/state-matrix.md` | 完整交互状态矩阵 |
+| `reference/motion-language.md` | 动效语义和 Reduced Motion |
+| `reference/visual-system.md` | 光学对齐、材质、字体和渲染 |
+| `reference/review-scorecard.md` | 高级质量验收表 |
+| `examples.md` | 应用模式和反模式 |
+| `scripts/ui-craft-audit.mjs` | 轻量 UI 工艺审计 |
+| `OPTIMIZATION_LOG.md` | 三次深度优化记录 |
+
+## 质量标准
+
+这套 Skill 的目标是让 Agent 不只处理 Happy Path：状态、输入方式、视口、可访问模式和渲染边界都属于界面的一部分。
 
 ## License
 
