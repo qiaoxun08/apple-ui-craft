@@ -1,11 +1,13 @@
-# Premium UI Craft
-> **把界面从“能用”推进到“值得被信任”。**
+# Apple UI Craft
+> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
 >
 > 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态、真实设备验收和产品隐私边界。
 >
 > A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
 
-[![CI](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+![Apple UI Craft hero](assets/apple-ui-hero.svg)
 
 An open-source Codex Agent Skill for achieving premium interface quality without cloning a proprietary platform.
 
@@ -14,6 +16,8 @@ An open-source Codex Agent Skill for achieving premium interface quality without
 - The first viewport proves the idea instead of describing it.
 - The interaction exposes the mechanism instead of hiding it behind marketing copy.
 - The repository is usable, testable, responsive, and safe to adapt.
+
+![UI state matrix](assets/ui-state-matrix.svg)
 
 ## What it improves
 
@@ -42,6 +46,10 @@ npm test
 npm run audit -- .
 ```
 
+## Independent methodology
+
+This is an independent design-engineering skill inspired by the standard of premium platform UI. It is not affiliated with, endorsed by, or a reproduction of Apple.
+
 ## Boundary
 
 This repository contains generalized craft principles. It does not include proprietary icons, sounds, exact motion curves, private design tokens, screenshots, or platform assets.
@@ -58,6 +66,8 @@ This repository contains generalized craft principles. It does not include propr
 | `examples.md` | Application patterns and anti-patterns |
 | `scripts/ui-craft-audit.mjs` | Lightweight automated craft audit |
 | `OPTIMIZATION_LOG.md` | Three-pass optimization record |
+
+![Motion language](assets/motion-lab.gif)
 
 ## Quality bar
 

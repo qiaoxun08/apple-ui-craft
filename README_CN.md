@@ -1,9 +1,9 @@
-# Premium UI Craft
-> **把界面从“能用”推进到“值得被信任”。**
+# Apple UI Craft
+> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
 >
 > 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态、真实设备验收和产品隐私边界。
 
-[![CI](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/premium-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 面向高可信产品的高级 UI 设计工程 Skill，强调光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。
 
@@ -14,6 +14,8 @@
 - 首屏直接证明产品价值，而不是堆砌营销文案。
 - 交互会暴露核心机制，方便理解和二次开发。
 - 仓库可运行、可测试、可响应式适配，也方便安全改造。
+
+![Apple UI Craft hero](assets/apple-ui-hero.svg)
 
 ## 能力范围
 
@@ -46,6 +48,10 @@ git clone <本仓库地址> ~/.agents/skills/premium-ui-craft
 | `examples.md` | 应用模式和反模式 |
 | `scripts/ui-craft-audit.mjs` | 轻量 UI 工艺审计 |
 | `OPTIMIZATION_LOG.md` | 三次深度优化记录 |
+
+![UI state matrix](assets/ui-state-matrix.svg)
+
+![Motion language](assets/motion-lab.gif)
 
 ## 质量标准
 
