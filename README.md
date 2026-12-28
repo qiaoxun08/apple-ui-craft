@@ -1,44 +1,49 @@
 # Apple UI Craft
-> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
->
-> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态、真实设备验收和产品隐私边界。
->
-> A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
 
 [![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-![Apple UI Craft hero](assets/apple-ui-hero.svg)
+> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
+>
+> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态与真实设备验收。
+>
+> Pixels with intent. A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
 
-An open-source Codex Agent Skill for achieving premium interface quality without cloning a proprietary platform.
+![Apple UI Craft hero](assets/apple-ui-hero.svg)
 
 ## Why teams download it
 
-- The first viewport proves the idea instead of describing it.
-- The interaction exposes the mechanism instead of hiding it behind marketing copy.
-- The repository is usable, testable, responsive, and safe to adapt.
+- It focuses on why a pixel is where it is.
+- It covers the complete interaction state matrix.
+- It treats motion as a semantic system.
+- It includes cross-engine and real-device verification.
+- It protects privacy and product trust while making the UI feel premium.
 
-![UI state matrix](assets/ui-state-matrix.svg)
-
-## What it improves
-
-- Optical alignment and spatial rhythm
-- Surface hierarchy and functional materials
-- Hover, focus, pressed, selected, disabled, loading, error, and recovery states
-- Interruptible motion and spatial continuity
-- Typography, localization, and dynamic type
-- Touch, pointer, keyboard, and assistive interaction
-- Reduced motion, focus visibility, zoom, and reflow
-- Rendering performance and visual stability
-
-## Install
+## Quick start
 
 ```bash
-git clone <this-repository> ~/.agents/skills/premium-ui-craft
+git clone https://github.com/qiaoxun08/apple-ui-craft.git
+# place it in your skills directory
 ```
 
-For project-scoped use, clone it into `.agents/skills/premium-ui-craft/`.
+## How it works
 
-## Audit
+1. Audit the current interface against spatial and material constraints.
+2. Define the state and motion contract.
+3. Refine optical alignment, typography, surfaces, and input feedback.
+4. Verify light/dark, zoom, reduced motion, keyboard, WebKit, Chromium, and device behavior.
+5. Document the evidence and ship with confidence.
+
+## What is inside
+
+| Area | What you get |
+|---|---|
+| Craft | Optical alignment, spacing rhythm, surface hierarchy, materials |
+| States | Hover, focus, pressed, selected, disabled, loading, error, recovery |
+| Motion | Spring, continuity, interruption, reduced motion, spatial transitions |
+| Systems | Request semantics, permissions fail-closed, privacy boundaries |
+| Verification | Scorecard, cross-engine review, real-device evidence, UI audit |
+
+## Minimal usage
 
 ```bash
 npm install
@@ -46,36 +51,17 @@ npm test
 npm run audit -- .
 ```
 
-## Independent methodology
+## Privacy and boundaries
 
-This is an independent design-engineering skill inspired by the standard of premium platform UI. It is not affiliated with, endorsed by, or a reproduction of Apple.
+This is an independent design-engineering methodology inspired by premium platform UI. It is not affiliated with Apple and contains no proprietary Apple assets.
 
-## Boundary
+## Documentation
 
-This repository contains generalized craft principles. It does not include proprietary icons, sounds, exact motion curves, private design tokens, screenshots, or platform assets.
-
-## Documentation map
-
-| File | Purpose |
-|---|---|
-| `SKILL.md` | Core craft principles and review method |
-| `reference/state-matrix.md` | Required interaction states |
-| `reference/motion-language.md` | Motion semantics and reduced-motion behavior |
-| `reference/visual-system.md` | Optical alignment, materials, typography, and rendering |
-| `reference/review-scorecard.md` | Evidence-based premium sign-off |
-| `examples.md` | Application patterns and anti-patterns |
-| `scripts/ui-craft-audit.mjs` | Lightweight automated craft audit |
-| `OPTIMIZATION_LOG.md` | Three-pass optimization record |
-
-![Motion language](assets/motion-lab.gif)
-
-## Quality bar
-
-The skill is designed to help agents move beyond the happy path: every state, input method, viewport, accessibility mode, and rendering edge case is part of the interface.
-
-## System integrity
-
-The skill also covers request semantics, permission fail-closed behavior, privacy boundaries, progressive enhancement, spatial continuity, and evidence integrity. Premium UI quality includes what happens during failure and recovery—not only the polished default state.
+- `README_CN.md` — Chinese introduction
+- `LICENSE` — MIT
+- `CONTRIBUTING.md` — contribution boundaries
+- `SECURITY.md` — security reporting
+- `CHANGELOG.md` — release history
 
 ## License
 

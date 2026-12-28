@@ -1,65 +1,67 @@
 # Apple UI Craft
-> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
->
-> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态、真实设备验收和产品隐私边界。
 
 [![CI](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/qiaoxun08/apple-ui-craft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-面向高可信产品的高级 UI 设计工程 Skill，强调光学对齐、精致材质、触觉状态、空间动效、完整状态设计、可访问性与性能渲染质量。
-
-它提供可迁移的界面工艺方法，不复制任何专有平台的图标、声音、精确动效曲线、私有设计 Token、截图或系统素材。
-
-## 为什么值得下载
-
-- 首屏直接证明产品价值，而不是堆砌营销文案。
-- 交互会暴露核心机制，方便理解和二次开发。
-- 仓库可运行、可测试、可响应式适配，也方便安全改造。
+> **Apple 级 UI：让每一个像素、状态和动效都有理由。**
+>
+> 专业级 UI 设计工程 Skill：光学对齐、材质层级、触觉状态、空间动效、完整状态与真实设备验收。
+>
+> Pixels with intent. A professional UI engineering skill for optical precision, material hierarchy, tactile states, spatial motion, complete states, and real-device verification.
 
 ![Apple UI Craft hero](assets/apple-ui-hero.svg)
 
-## 能力范围
+## 为什么值得下载
 
-- 光学对齐、空间节奏和视觉重心
-- 表面层级与有功能意义的材质
-- Hover、Focus、Pressed、Selected、Disabled、Loading、Error、Recovery 等完整状态
-- 可中断动效和空间连续性
-- 字体层级、本地化和动态字号
-- 触控、指针、键盘和辅助技术交互
-- Reduced Motion、焦点可见、缩放与重排
-- 渲染性能和视觉稳定性
+- It focuses on why a pixel is where it is.
+- It covers the complete interaction state matrix.
+- It treats motion as a semantic system.
+- It includes cross-engine and real-device verification.
+- It protects privacy and product trust while making the UI feel premium.
 
-## 安装
+## 快速开始
 
 ```bash
-git clone <本仓库地址> ~/.agents/skills/premium-ui-craft
+git clone https://github.com/qiaoxun08/apple-ui-craft.git
+# place it in your skills directory
 ```
 
-如需随项目分发，可放到 `.agents/skills/premium-ui-craft/`。
+## 工作方式
 
-## 文档结构
+1. Audit the current interface against spatial and material constraints.
+2. Define the state and motion contract.
+3. Refine optical alignment, typography, surfaces, and input feedback.
+4. Verify light/dark, zoom, reduced motion, keyboard, WebKit, Chromium, and device behavior.
+5. Document the evidence and ship with confidence.
 
-| 文件 | 作用 |
+## 项目内容
+
+| Area | What you get |
 |---|---|
-| `SKILL.md` | 核心 UI 工艺原则与审查方法 |
-| `reference/state-matrix.md` | 完整交互状态矩阵 |
-| `reference/motion-language.md` | 动效语义和 Reduced Motion |
-| `reference/visual-system.md` | 光学对齐、材质、字体和渲染 |
-| `reference/review-scorecard.md` | 高级质量验收表 |
-| `examples.md` | 应用模式和反模式 |
-| `scripts/ui-craft-audit.mjs` | 轻量 UI 工艺审计 |
-| `OPTIMIZATION_LOG.md` | 三次深度优化记录 |
+| Craft | Optical alignment, spacing rhythm, surface hierarchy, materials |
+| States | Hover, focus, pressed, selected, disabled, loading, error, recovery |
+| Motion | Spring, continuity, interruption, reduced motion, spatial transitions |
+| Systems | Request semantics, permissions fail-closed, privacy boundaries |
+| Verification | Scorecard, cross-engine review, real-device evidence, UI audit |
 
-![UI state matrix](assets/ui-state-matrix.svg)
+## 最小使用方式
 
-![Motion language](assets/motion-lab.gif)
+```bash
+npm install
+npm test
+npm run audit -- .
+```
 
-## 质量标准
+## 隐私与边界
 
-这套 Skill 的目标是让 Agent 不只处理 Happy Path：状态、输入方式、视口、可访问模式和渲染边界都属于界面的一部分。
+This is an independent design-engineering methodology inspired by premium platform UI. It is not affiliated with Apple and contains no proprietary Apple assets.
 
-## 系统完整性
+## 文档
 
-Skill 同样覆盖请求语义、权限 fail-closed、隐私边界、渐进增强、空间连续性和验收证据完整性。高级 UI 质量不仅体现在 Happy Path，也体现在失败、恢复和异步完成时是否可信。
+- `README.md` — English introduction
+- `LICENSE` — MIT
+- `CONTRIBUTING.md` — 贡献边界
+- `SECURITY.md` — 安全反馈
+- `CHANGELOG.md` — 版本记录
 
 ## License
 

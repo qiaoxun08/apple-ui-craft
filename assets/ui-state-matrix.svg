@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560">
+  <rect width="1400" height="560" rx="32" fill="#f7f5ef"/>
+  <text x="64" y="82" fill="#17202a" font-family="Arial, sans-serif" font-size="34" font-weight="700">A complete interface is more than its default state.</text>
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(64 150)"><rect width="240" height="180" rx="24" fill="#17202a"/><text x="28" y="52" fill="#8ed7b3" font-size="18" font-weight="700">INPUT</text><text x="28" y="96" fill="#f7f5ef" font-size="30" font-weight="700">Focus</text><text x="28" y="138" fill="#b9c8c0" font-size="16">touch • pointer • keyboard</text></g>
+    <path d="M330 240h80" stroke="#e96b5b" stroke-width="5" stroke-linecap="round"/><path d="M400 228l20 12-20 12" fill="none" stroke="#e96b5b" stroke-width="5"/>
+    <g transform="translate(430 150)"><rect width="240" height="180" rx="24" fill="#e96b5b"/><text x="28" y="52" fill="#17202a" font-size="18" font-weight="700">RESPONSE</text><text x="28" y="96" fill="#fffdf8" font-size="30" font-weight="700">Motion</text><text x="28" y="138" fill="#fffdf8" font-size="16">weight • continuity • state</text></g>
+    <path d="M696 240h80" stroke="#e96b5b" stroke-width="5" stroke-linecap="round"/><path d="M766 228l20 12-20 12" fill="none" stroke="#e96b5b" stroke-width="5"/>
+    <g transform="translate(796 150)"><rect width="240" height="180" rx="24" fill="#8ed7b3"/><text x="28" y="52" fill="#17202a" font-size="18" font-weight="700">TRUST</text><text x="28" y="96" fill="#17202a" font-size="30" font-weight="700">Recovery</text><text x="28" y="138" fill="#17202a" font-size="16">error • stale • privacy</text></g>
+    <g transform="translate(1080 150)"><rect width="250" height="180" rx="24" fill="#c9b8f2"/><text x="28" y="52" fill="#17202a" font-size="18" font-weight="700">OUTPUT</text><text x="28" y="96" fill="#17202a" font-size="30" font-weight="700">Proof</text><text x="28" y="138" fill="#17202a" font-size="16">preview • metric • export</text></g>
+  </g>
+  <text x="64" y="476" fill="#6c726f" font-family="Arial, sans-serif" font-size="22">Design the whole loop. Make every state feel intentional.</text>
+</svg>
