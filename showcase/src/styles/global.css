@@ -1930,6 +1930,7 @@ input:disabled {
 
 .tactile-toggle {
   display: flex;
+  color: var(--uc-color-text-primary);
   align-items: center;
   justify-content: space-between;
   min-height: var(--uc-size-touch-target);
