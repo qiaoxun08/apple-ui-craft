@@ -1,16 +1,15 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import auditSummary from '../generated/audit-summary.json';
 import { scenarioIds } from '../data';
 import { useI18n } from '../i18n/I18nProvider';
-import type { CompareMode, ScenarioId } from '../types';
+import { Reveal } from './Reveal';
+import type { MotionMode, ScenarioId } from '../types';
 import { AfterFixture } from './AfterFixture';
 import { BeforeFixture } from './before-fixtures/BeforeFixture';
 
-export function Comparator() {
+export function Comparator({ motion, capture }: { motion: MotionMode; capture: boolean }) {
   const { t } = useI18n();
   const [scenario, setScenario] = useState<ScenarioId>('command');
-  const [mode, setMode] = useState<CompareMode>('split');
-  const [split, setSplit] = useState(52);
 
   const scenarioLabels: Record<ScenarioId, string> = {
     command: t.commandScenario,
@@ -27,22 +26,17 @@ export function Comparator() {
     trust: {
       eyebrow: t.trustEyebrow,
       title: t.trustTitle,
-      summary: t.settingsSummary,
+      summary: t.trustSummary,
       annotations: [t.annotationFour, t.annotationFive, t.annotationSix],
     },
     motion: {
       eyebrow: t.motionEyebrow,
       title: t.motionTitle,
-      summary: t.motionLabSummary,
+      summary: t.motionSummary,
       annotations: [t.annotationSeven, t.annotationEight, t.annotationNine],
     },
   };
   const activeScenario = scenarioContent[scenario];
-  const modes: Array<{ value: CompareMode; label: string }> = [
-    { value: 'before', label: t.before },
-    { value: 'split', label: t.split },
-    { value: 'after', label: t.after },
-  ];
 
   return (
     <section className="section-shell comparator-section" id="proof" aria-labelledby="proof-title">
@@ -50,46 +44,29 @@ export function Comparator() {
         <div>
           <p className="eyebrow">{t.comparatorEyebrow}</p>
           <h2 id="proof-title">{t.comparatorTitle}</h2>
-          <p>{t.comparatorSummary}</p>
         </div>
-        <div className="audit-badge" aria-label={`${t.before} ${auditSummary.before.total}, ${t.after} ${auditSummary.after.total}`}>
-          <span>{t.before}</span><strong>{auditSummary.before.total}</strong>
-          <i aria-hidden="true" />
-          <span>{t.after}</span><strong>{auditSummary.after.total}</strong>
+        <div className="audit-badge">
+          <span>{t.auditLabel}</span>
+          <strong>{auditSummary.before.total}</strong>
+          <span aria-hidden="true">→</span>
+          <strong>{auditSummary.after.total}</strong>
         </div>
       </div>
 
-      <div className="comparator-toolbar">
-        <div className="scenario-tabs" role="tablist" aria-label={t.comparatorEyebrow}>
+      <Reveal
+        motion={motion}
+        capture={capture}
+        before={<BeforeFixture scenario={scenario} />}
+        after={<AfterFixture scenario={scenario} />}
+      >
+        <div className="scenario-tabs" role="group" aria-label={t.comparatorEyebrow}>
           {scenarioIds.map(id => (
-            <button key={id} type="button" role="tab" aria-selected={scenario === id} onClick={() => setScenario(id)}>
+            <button key={id} type="button" aria-pressed={scenario === id} onClick={() => setScenario(id)}>
               {scenarioLabels[id]}
             </button>
           ))}
         </div>
-        <div className="compare-modes segmented-control" aria-label={t.comparatorTitle}>
-          {modes.map(item => (
-            <button key={item.value} type="button" aria-pressed={mode === item.value} onClick={() => setMode(item.value)}>
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="comparison-stage" data-mode={mode}>
-        {(mode === 'before' || mode === 'split') && <BeforeFixture scenario={scenario} />}
-        {(mode === 'after' || mode === 'split') && (
-          <div className="after-layer" style={{ '--compare-split': `${split}%` } as CSSProperties}>
-            <AfterFixture scenario={scenario} />
-          </div>
-        )}
-        {mode === 'split' && (
-          <label className="split-control">
-            <span>{t.compareSplit}</span>
-            <input type="range" min="20" max="80" value={split} onChange={event => setSplit(Number(event.target.value))} />
-          </label>
-        )}
-      </div>
+      </Reveal>
 
       <div className="comparison-notes">
         <div>

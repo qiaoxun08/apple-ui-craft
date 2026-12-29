@@ -10,7 +10,7 @@
 
 图里的[控制面板](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)可以用键盘操作。按 Tab 选中滑块，方向键微调，Home 和 End 分别移到两端。
 
-- [分屏](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)里可以拖动分隔线，对比同一页的两种布局。
+- 在[交互式对比](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)里上下滚动，观察优化版逐步覆盖原版。也可以点按画面、拖动分界线，或用方向键微调。开启“减少动态效果”后保留手动操作。
 - [深色模式](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&theme=dark#contract)里有键盘焦点和表单报错的例子。
 - [动效实验室](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)里点「远」，滑块还没停就点「近」。也可以打开[减少动态效果](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=reduced#motion-title)再试一次。
 

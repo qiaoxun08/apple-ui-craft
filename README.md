@@ -10,7 +10,7 @@ Catch disappearing focus rings, hover effects on touchscreens and missing motion
 
 The [control panel](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en) works with a keyboard. Tab to a slider and use the arrow keys. Home and End move it to either limit.
 
-- [Split view](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) compares two layouts for the same screen.
+- Scroll through the [interactive comparison](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) to reveal the updated design. Tap, drag the divider or use the arrow keys for finer control. Reduced motion keeps the manual controls available.
 - [Dark mode](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&theme=dark#contract) shows focus rings and validation errors.
 - [Motion lab](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title) lets you change the spring’s target mid-flight. Compare it with [reduced motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=reduced#motion-title).
 

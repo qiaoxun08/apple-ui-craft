@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useI18n, type Language } from '../i18n/I18nProvider';
 import type { AmbientMode, InspectMode, MotionMode, ThemeMode } from '../types';
 
@@ -28,7 +29,7 @@ function Choice<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="inspector-choice" aria-label={label}>
+    <div className="inspector-choice" role="group" aria-label={label}>
       <span className="inspector-label">{label}</span>
       <div className="segmented-control">
         {options.map(option => (
@@ -43,12 +44,37 @@ function Choice<T extends string>({
 
 export function FloatingControls(props: FloatingControlsProps) {
   const { t } = useI18n();
+  const panel = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const { open, onOpenChange } = props;
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: Event) {
+      if (!panel.current?.contains(event.target as Node)) onOpenChange(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      onOpenChange(false);
+      toggle.current?.focus();
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open, onOpenChange]);
+
   return (
-    <aside className="floating-inspector" data-open={props.open || undefined}>
-      <button type="button" className="inspector-toggle" aria-expanded={props.open} onClick={() => props.onOpenChange(!props.open)}>
+    <aside className="floating-inspector" ref={panel} data-open={open || undefined}>
+      <button type="button" className="inspector-toggle" ref={toggle} aria-expanded={open}
+        aria-controls="showcase-controls" onClick={() => onOpenChange(!open)}>
         {t.controlsButton}
       </button>
-      <div className="inspector-pill">
+      <div className="inspector-pill" id="showcase-controls">
         <Choice
           label={t.languageControl}
           value={props.language}

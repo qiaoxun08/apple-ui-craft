@@ -73,12 +73,28 @@ function AppShell({
           <a href="#contract">{t.navSettings}</a>
           <a href="#motion-title">{t.navMotion}</a>
         </nav>
-        <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.github}</a>
+        <div className="header-actions">
+          <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.github}</a>
+          <FloatingControls
+            theme={theme}
+            ambient={ambient}
+            motion={motion}
+            inspect={inspect}
+            language={language}
+            open={controlsOpen}
+            onOpenChange={setControlsOpen}
+            onThemeChange={setTheme}
+            onAmbientChange={setAmbient}
+            onMotionChange={setMotion}
+            onInspectChange={setInspect}
+            onLanguageChange={onLanguageChange}
+          />
+        </div>
       </header>
 
       <main id="top">
         <ProductHero />
-        <Comparator />
+        <Comparator motion={motion} capture={captureMode} />
         <MaterialLab />
         <StateMatrix />
         <MotionLab motion={motion} />
@@ -89,21 +105,6 @@ function AppShell({
         <p>{auditSummary.headline}</p>
         <a href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.license}</a>
       </footer>
-
-      <FloatingControls
-        theme={theme}
-        ambient={ambient}
-        motion={motion}
-        inspect={inspect}
-        language={language}
-        open={controlsOpen}
-        onOpenChange={setControlsOpen}
-        onThemeChange={setTheme}
-        onAmbientChange={setAmbient}
-        onMotionChange={setMotion}
-        onInspectChange={setInspect}
-        onLanguageChange={onLanguageChange}
-      />
     </div>
   );
 }

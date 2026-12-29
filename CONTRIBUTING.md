@@ -27,6 +27,10 @@ npm run assets:verify
 Behavior changes require focused tests. UI changes require both a passing
 formal audit and reproducible visual evidence.
 
+For the comparison, run `npm run build` and `npm run test:comparison`.
+The browser test starts a local preview and uses Chrome or Playwright Chromium.
+Set `BROWSER=webkit` to run it with Playwright WebKit instead.
+
 ## Before Opening a PR
 
 - Explain the user-visible reason for the change.

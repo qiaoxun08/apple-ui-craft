@@ -1,6 +1,20 @@
 import { useI18n } from '../i18n/I18nProvider';
 import type { ScenarioId } from '../types';
 
+function MetricMark({ index }: { index: number }) {
+  return (
+    <svg className="metric-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+      {index === 0 && <path d="m7 13 3 3 6-7m6 4h18M7 24l3 3 6-7m6 4h18M7 35l3 3 6-7m6 4h18" />}
+      {index === 1 && <><circle cx="24" cy="24" r="17" /><path d="M24 13v12l8 4" /></>}
+      {index === 2 && <>
+        <circle cx="24" cy="24" r="17" opacity=".18" />
+        <circle cx="24" cy="24" r="17" strokeDasharray="98.27 106.81" transform="rotate(-90 24 24)" />
+        <path d="m17 24 5 5 9-10" />
+      </>}
+    </svg>
+  );
+}
+
 export function ScenarioContent({ scenario }: { scenario: ScenarioId }) {
   const { t } = useI18n();
 
@@ -65,9 +79,9 @@ export function ScenarioContent({ scenario }: { scenario: ScenarioId }) {
         <button type="button" className="button button-primary">{t.commandNewTask}</button>
       </div>
       <div className="command-metrics">
-        <article><span>{t.openLoops}</span><strong>04</strong><small>{t.twoNeedAttention}</small></article>
-        <article><span>{t.focusTime}</span><strong>3.8h</strong><small>{t.onTrackToday}</small></article>
-        <article><span>{t.confidence}</span><strong>92%</strong><small>{t.evidenceCurrent}</small></article>
+        <article><span>{t.openLoops}</span><strong>04</strong><small>{t.twoNeedAttention}</small><MetricMark index={0} /></article>
+        <article><span>{t.focusTime}</span><strong>3.8h</strong><small>{t.onTrackToday}</small><MetricMark index={1} /></article>
+        <article><span>{t.confidence}</span><strong>92%</strong><small>{t.evidenceCurrent}</small><MetricMark index={2} /></article>
       </div>
       <div className="command-list">
         <div><span className="priority-mark" /><strong>{t.clarifyStory}</strong><small>{t.today}</small><button type="button">{t.open}</button></div>

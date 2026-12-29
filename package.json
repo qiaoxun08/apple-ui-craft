@@ -22,6 +22,7 @@
     "audit:compare": "node scripts/audit-showcase.mjs",
     "security": "node scripts/security-scan.mjs",
     "test": "vitest run",
+    "test:comparison": "node tests/browser/comparison.mjs",
     "check": "npm run tokens:check && npm test && npm run audit:core && npm run audit:compare && npm run build --workspace showcase && npm run security -- ."
   },
   "devDependencies": {
