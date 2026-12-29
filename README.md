@@ -1,18 +1,18 @@
-[![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en)
+[![Apple UI Craft Skill](assets/cover.png)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en)
 
-[Live demo](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) · [Install](#install-the-skill) · [Sample PR report](docs/sample-audit.md) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
+[Live demo](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en#proof) ([GitHub Pages fallback](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof)) · [More projects](https://xunqiao.xyz/projects) · [Install](#install-the-skill) · [Sample PR report](docs/sample-audit.md) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
 
 Catch disappearing focus rings, hover effects on touchscreens and missing motion fallbacks. Give your coding agent the [Apple-style UI skill](SKILL.md), reuse the [CSS tokens](tokens/generated/ui-craft.css) or run the [checker](scripts/ui-craft-audit.mjs) with Node.js alone.
 
 <p align="center">
-  <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en"><img src="assets/controls-en.gif" width="590" alt="Changing focus, toggling low power and switching to dark mode"></a>
+  <a href="https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en"><img src="assets/controls-en.gif" width="590" alt="Changing focus, toggling low power and switching to dark mode"></a>
 </p>
 
-The [control panel](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en) works with a keyboard. Tab to a slider and use the arrow keys. Home and End move it to either limit.
+The [control panel](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en) works with a keyboard. Tab to a slider and use the arrow keys. Home and End move it to either limit.
 
-- Scroll through the [interactive comparison](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) to reveal the updated design. Tap, drag the divider or use the arrow keys for finer control. Reduced motion keeps the manual controls available.
-- [Dark mode](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&theme=dark#contract) shows focus rings and validation errors.
-- [Motion lab](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title) lets you change the spring’s target mid-flight. Compare it with [reduced motion](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=reduced#motion-title).
+- Scroll through the [interactive comparison](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en#proof) to reveal the updated design. Tap, drag the divider or use the arrow keys for finer control. Reduced motion keeps the manual controls available.
+- [Dark mode](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en&theme=dark#contract) shows focus rings and validation errors.
+- [Motion lab](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en&motion=slow#motion-title) lets you change the spring’s target mid-flight. Compare it with [reduced motion](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en&motion=reduced#motion-title).
 
 ## Install the skill
 
@@ -63,11 +63,11 @@ These counts describe the bundled examples. Check keyboard navigation, zoom, con
 <details>
 <summary>See the split view and the state matrix</summary>
 
-[![Motion Lab showing the spring moving between targets](assets/readme/motion-lab-en.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en&motion=slow#motion-title)
+[![Motion Lab showing the spring moving between targets](assets/readme/motion-lab-en.gif)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en&motion=slow#motion-title)
 
-[![Split comparison of the original and refined workspace](assets/readme/comparison-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof)
+[![Split comparison of the original and refined workspace](assets/readme/comparison-en.png)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en#proof)
 
-[![Button, validation and recovery states](assets/readme/state-matrix-en.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#contract)
+[![Button, validation and recovery states](assets/readme/state-matrix-en.png)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=en#contract)
 
 [Desktop preview](assets/readme/hero-desktop-en.png) · [Mobile preview](assets/readme/mobile-hero-en.png)
 

@@ -8,6 +8,7 @@ export const zh: Messages = {
   navSettings: '设置',
   navMotion: '动效',
   github: 'GitHub',
+  homeLink: '← 寻桥',
   heroEyebrow: 'Apple UI Craft · Agent Skill',
   heroTitleLine1: '把界面问题',
   heroTitleLine2: '写进测试。',

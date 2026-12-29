@@ -38,6 +38,10 @@ function AppShell({
   const [inspect, setInspect] = useState<InspectMode>(() => initialMode('inspect', ['off', 'grid', 'tokens'], 'off'));
   const [controlsOpen, setControlsOpen] = useState(false);
   const captureMode = new URLSearchParams(window.location.search).get('capture') === '1';
+  const isLocalBundle =
+    (location.hostname === '127.0.0.1' && location.port === '4191') ||
+    (location.hostname === 'localhost' && location.port === '4191');
+  const homeHref = isLocalBundle ? 'http://127.0.0.1:3010/' : 'https://xunqiao.xyz/';
 
   // Fragment navigation can happen before React mounts the requested section.
   useEffect(() => {
@@ -74,6 +78,7 @@ function AppShell({
           <a href="#motion-title">{t.navMotion}</a>
         </nav>
         <div className="header-actions">
+          <a className="header-home-link" href={homeHref}>{t.homeLink}</a>
           <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.github}</a>
           <FloatingControls
             theme={theme}
@@ -103,7 +108,10 @@ function AppShell({
       <footer className="site-footer">
         <div><strong>{t.footerBrand}</strong><span>{t.footerNote}</span></div>
         <p>{auditSummary.headline}</p>
-        <a href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.license}</a>
+        <div className="footer-links">
+          <a href={homeHref}>{t.homeLink}</a>
+          <a href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.license}</a>
+        </div>
       </footer>
     </div>
   );

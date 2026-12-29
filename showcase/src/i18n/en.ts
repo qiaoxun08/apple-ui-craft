@@ -6,6 +6,7 @@ export const en = {
   navSettings: 'Settings',
   navMotion: 'Motion',
   github: 'GitHub',
+  homeLink: '← Xunqiao',
   heroEyebrow: 'Apple UI Craft · Agent Skill',
   heroTitleLine1: 'Catch UI bugs.',
   heroTitleLine2: 'Keep the fix.',

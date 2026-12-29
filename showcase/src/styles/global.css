@@ -131,6 +131,8 @@ input:disabled {
   gap: var(--uc-space-3);
   min-height: var(--uc-size-touch-target);
   font-size: var(--uc-typography-label-size);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .site-brand-mark {
@@ -169,6 +171,7 @@ input:disabled {
 }
 
 .site-header nav a,
+.header-home-link,
 .header-link {
   display: inline-flex;
   align-items: center;
@@ -178,6 +181,12 @@ input:disabled {
   border-radius: var(--uc-radius-pill);
   color: var(--uc-color-text-secondary);
   font-size: var(--uc-typography-label-size);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-home-link {
+  padding-inline: var(--uc-space-3);
 }
 
 .header-link {
@@ -932,8 +941,16 @@ input:disabled {
   font-size: var(--uc-typography-caption-size);
 }
 
-.site-footer div {
+.site-footer > div:first-child {
   display: grid;
+}
+
+.site-footer .footer-links {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: var(--uc-space-4);
+  flex-wrap: wrap;
 }
 
 .site-footer strong {
@@ -945,7 +962,10 @@ input:disabled {
 }
 
 .site-footer a {
-  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--uc-size-touch-target);
+  white-space: nowrap;
 }
 
 .inspector-toggle {
@@ -1050,6 +1070,7 @@ input:disabled {
 
 @media (hover: hover) and (pointer: fine) {
   .site-header nav a:hover,
+  .header-home-link:hover,
   .header-link:hover,
   .product-nav:hover,
   .button:hover,
@@ -1165,13 +1186,40 @@ input:disabled {
     text-align: left;
   }
 
-  .site-footer a {
+  .site-footer .footer-links {
     justify-self: start;
   }
 
 }
 
 @media (max-width: 460px) {
+  .site-header {
+    gap: var(--uc-space-2);
+    padding-inline: var(--uc-space-2);
+  }
+
+  .site-brand {
+    font-size: var(--uc-typography-caption-size);
+  }
+
+  .site-brand-mark {
+    display: none;
+  }
+
+  .header-actions {
+    gap: var(--uc-space-1);
+  }
+
+  .header-home-link {
+    padding-inline: var(--uc-space-2);
+    font-size: var(--uc-typography-caption-size);
+  }
+
+  .inspector-toggle {
+    padding-inline: var(--uc-space-3);
+    font-size: var(--uc-typography-caption-size);
+  }
+
   .hero-actions,
   .spring-actions {
     align-items: stretch;

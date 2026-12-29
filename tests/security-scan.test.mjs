@@ -8,7 +8,7 @@ describe('security scan', () => {
     const findings = scanSource([
       'const token = "ghp_abcdefghijklmnopqrstuvwxyz1234567890";',
       'const path = "/Users/someone/private/project";',
-      'const owner = "寻桥";',
+      'const owner = "\u90d1\u660e\u5eb7";',
       'const contact = "user@example.invalid";',
     ].join('\n'), 'fixture.ts');
     const codes = findings.map(finding => finding.code);
@@ -20,5 +20,12 @@ describe('security scan', () => {
 
   it('allows example email domains', () => {
     expect(scanSource('const email = "user@example.invalid";', 'fixture.ts')).toEqual([]);
+  });
+
+  it('allows public brand links and labels', () => {
+    expect(scanSource([
+      'const site = "https://xunqiao.xyz/";',
+      'const label = "← 寻桥";',
+    ].join('\n'), 'fixture.ts')).toEqual([]);
   });
 });

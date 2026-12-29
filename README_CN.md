@@ -1,18 +1,18 @@
-[![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)
+[![Apple UI Craft Skill](assets/cover.png)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh)
 
-[在线演示](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) · [安装技能](#安装技能) · [查看审查报告](docs/sample-audit.md) · [运行检查](#运行检查) · [English](README.md)
+[在线演示](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh#proof)（[海外 / GitHub Pages 备用](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)）· [更多项目](https://xunqiao.xyz/projects) · [安装技能](#安装技能) · [查看审查报告](docs/sample-audit.md) · [运行检查](#运行检查) · [English](README.md)
 
 按 Tab 时焦点消失了，触屏还在触发悬停效果？把 [Apple 风格 UI 规范](SKILL.md)交给编程助手，或单独用 [CSS 变量](tokens/generated/ui-craft.css)和[检查脚本](scripts/ui-craft-audit.mjs)找出问题。只装 Node.js 就能生成一份带行号的 Markdown 报告。
 
 <p align="center">
-  <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh"><img src="assets/controls-zh.gif" width="590" alt="拖动专注滑块，切换低电量开关和深色模式"></a>
+  <a href="https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh"><img src="assets/controls-zh.gif" width="590" alt="拖动专注滑块，切换低电量开关和深色模式"></a>
 </p>
 
-图里的[控制面板](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)可以用键盘操作。按 Tab 选中滑块，方向键微调，Home 和 End 分别移到两端。
+图里的[控制面板](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh)可以用键盘操作。按 Tab 选中滑块，方向键微调，Home 和 End 分别移到两端。
 
-- 在[交互式对比](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)里上下滚动，观察优化版逐步覆盖原版。也可以点按画面、拖动分界线，或用方向键微调。开启“减少动态效果”后保留手动操作。
-- [深色模式](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&theme=dark#contract)里有键盘焦点和表单报错的例子。
-- [动效实验室](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)里点「远」，滑块还没停就点「近」。也可以打开[减少动态效果](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=reduced#motion-title)再试一次。
+- 在[交互式对比](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh#proof)里上下滚动，观察优化版逐步覆盖原版。也可以点按画面、拖动分界线，或用方向键微调。开启“减少动态效果”后保留手动操作。
+- [深色模式](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh&theme=dark#contract)里有键盘焦点和表单报错的例子。
+- [动效实验室](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)里点「远」，滑块还没停就点「近」。也可以打开[减少动态效果](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh&motion=reduced#motion-title)再试一次。
 
 ## 安装技能
 
@@ -63,11 +63,11 @@ node scripts/ui-craft-audit.mjs showcase/src/comparator/before-fixtures/before-c
 <details>
 <summary>展开查看分屏、控件状态与移动端预览</summary>
 
-[![动效实验室展示弹簧在不同目标之间移动](assets/readme/motion-lab-zh.gif)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)
+[![动效实验室展示弹簧在不同目标之间移动](assets/readme/motion-lab-zh.gif)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh&motion=slow#motion-title)
 
-[![同一工作台的分屏对比](assets/readme/comparison-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof)
+[![同一工作台的分屏对比](assets/readme/comparison-zh.png)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh#proof)
 
-[![按钮状态、表单校验与错误恢复](assets/readme/state-matrix-zh.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#contract)
+[![按钮状态、表单校验与错误恢复](assets/readme/state-matrix-zh.png)](https://demo.xunqiao.xyz/apple-ui-craft-skill/?lang=zh#contract)
 
 [桌面首屏](assets/readme/hero-desktop-zh.png) · [查看手机首屏](assets/readme/mobile-hero-zh.png)
 

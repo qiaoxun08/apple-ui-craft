@@ -70,7 +70,7 @@ const rules = [
     code: 'private-identity',
     level: 'error',
     message: 'Private identity or project marker detected.',
-    pattern: /寻桥|郑明康|xunqiao/i,
+    pattern: /郑明康/,
   },
   {
     code: 'private-domain',
