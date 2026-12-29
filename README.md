@@ -1,8 +1,8 @@
 [![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en)
 
-[Live demo](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) · [Install](#install-the-skill) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
+[Live demo](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en#proof) · [Install](#install-the-skill) · [Sample PR report](docs/sample-audit.md) · [Run the audit](#run-the-audit) · [简体中文](README_CN.md)
 
-[SKILL.md](SKILL.md) gives coding agents instructions for building Apple-style interfaces. You can also use the [CSS variables](tokens/generated/ui-craft.css) and [Node.js checker](scripts/ui-craft-audit.mjs) on their own.
+Catch disappearing focus rings, hover effects on touchscreens and missing motion fallbacks. Give your coding agent the [Apple-style UI skill](SKILL.md), reuse the [CSS tokens](tokens/generated/ui-craft.css) or run the [checker](scripts/ui-craft-audit.mjs) with Node.js alone.
 
 <p align="center">
   <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=en"><img src="assets/controls-en.gif" width="590" alt="Changing focus, toggling low power and switching to dark mode"></a>
@@ -45,7 +45,11 @@ The [CLI](reference/audit-cli.md) flags patterns such as removed focus outlines,
 git clone https://github.com/qiaoxun08/apple-ui-craft-skill.git
 cd apple-ui-craft-skill
 npm run audit:compare
+node scripts/ui-craft-audit.mjs showcase/src/comparator/before-fixtures/before-command.css \
+  --format markdown --report reports/review.md --fail-on never
 ```
+
+Open `reports/review.md` and compare it with [the sample](docs/sample-audit.md). Line 15 removes the focus outline. Tab through the control to check the impact. In CI, omit `--fail-on never` to fail on errors or use `--fail-on warn` to include warnings.
 
 | Audited source | Errors | Warnings |
 | --- | ---: | ---: |

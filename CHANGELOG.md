@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Export a Markdown review with relative locations. Correct strict and advisory exit codes.
+- Open comparison links on first render and fit the bilingual showcase to narrow screens.
+
 ## 1.2.0
 
 - Renamed the public project to `apple-ui-craft-skill` and made the Agent Skill identity explicit in the package, README, install paths, and GitHub metadata.

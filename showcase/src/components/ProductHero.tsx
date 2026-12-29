@@ -12,7 +12,10 @@ function ControlGlyph({ kind }: { kind: 'focus' | 'audio' | 'power' }) {
 }
 
 export function ProductHero() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const installUrl = language === 'zh'
+    ? 'https://github.com/qiaoxun08/apple-ui-craft-skill/blob/main/README_CN.md#安装技能'
+    : 'https://github.com/qiaoxun08/apple-ui-craft-skill#install-the-skill';
   const [volume, setVolume] = useState(68);
   const [brightness, setBrightness] = useState(74);
   const [focus, setFocus] = useState(52);
@@ -38,7 +41,7 @@ export function ProductHero() {
         <p className="hero-summary">{t.heroSummary}</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#proof">{t.heroPrimaryAction}</a>
-          <a className="button button-secondary" href="#materials">{t.heroSecondaryAction}</a>
+          <a className="button button-secondary" href={installUrl}>{t.heroSecondaryAction}</a>
         </div>
         <div className="hero-proof">
           <span>{t.heroProofOne}</span>

@@ -39,6 +39,14 @@ function AppShell({
   const [controlsOpen, setControlsOpen] = useState(false);
   const captureMode = new URLSearchParams(window.location.search).get('capture') === '1';
 
+  // Fragment navigation can happen before React mounts the requested section.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = t.documentTitle;

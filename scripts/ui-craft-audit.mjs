@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ui-craft-audit-disable */
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TOOL_VERSION = '2.0.0';
@@ -23,7 +23,7 @@ function usage() {
 Options:
   --config <path>          Token contract path
   --exclude-prefix <path>  Exclude a path prefix; repeatable
-  --format <human|json>    Output format
+  --format <human|json|markdown>  Output format
   --report <path>          Write the selected format to a file
   --fail-on <error|warn|never>
   --quiet                  Suppress human output when writing a report
@@ -42,8 +42,13 @@ function parseArguments(argv) {
     quiet: false,
     help: false,
   };
+  let hasRoot = false;
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
+    if (['--config', '--exclude-prefix', '--format', '--report', '--fail-on'].includes(argument)
+        && (!argv[index + 1] || argv[index + 1].startsWith('--'))) {
+      throw new Error(`Missing value for ${argument}`);
+    }
     if (argument === '--help' || argument === '-h') options.help = true;
     else if (argument === '--quiet') options.quiet = true;
     else if (argument === '--config') options.config = argv[++index];
@@ -51,10 +56,14 @@ function parseArguments(argv) {
     else if (argument === '--format') options.format = argv[++index] ?? 'human';
     else if (argument === '--report') options.report = argv[++index];
     else if (argument === '--fail-on') options.failOn = argv[++index] ?? 'error';
-    else if (argument.startsWith('--')) throw new Error(`Unknown option: ${argument}`);
-    else options.root = argument;
+    else if (argument.startsWith('-')) throw new Error(`Unknown option: ${argument}`);
+    else if (hasRoot) throw new Error('Pass one source path at a time.');
+    else {
+      options.root = argument;
+      hasRoot = true;
+    }
   }
-  if (!['human', 'json'].includes(options.format)) throw new Error(`Unsupported format: ${options.format}`);
+  if (!['human', 'json', 'markdown'].includes(options.format)) throw new Error(`Unsupported format: ${options.format}`);
   if (!['error', 'warn', 'never'].includes(options.failOn)) throw new Error(`Unsupported fail-on value: ${options.failOn}`);
   return options;
 }
@@ -113,7 +122,7 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
   });
   const tokenSource = options.tokenSource === true;
   const styleSource = /\.(css|scss|sass|less|html|vue|svelte)$/i.test(filePath);
-  const hasMotion = /\btransition(?:-property)?\s*:|\banimation\s*:|@keyframes\b|\btransition\s*=[^>]/i.test(source);
+  const motion = firstMatch(source, /\btransition(?:-property)?\s*:|\banimation\s*:|@keyframes\b|\btransition\s*=[^>]/i);
   const hasInteractiveElement = /<button\b|<input\b|<select\b|<textarea\b|role=["'](?:button|dialog|slider|switch)["']|\btabIndex\s*=/i.test(source);
 
   const removedFocus = firstMatch(source, /\boutline\s*:\s*(?:none|0)\s*(?:!important)?\s*;/i);
@@ -125,13 +134,13 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
     add('warn', 'focus-visibility', 'Interactive code has no explicit focus-visible or focus-within treatment.');
   }
 
-  if (hasMotion && styleSource && !/prefers-reduced-motion\s*:/i.test(source)) {
-    add('error', 'reduced-motion', 'Motion is present without a prefers-reduced-motion fallback.');
+  if (motion && styleSource && !/prefers-reduced-motion\s*:/i.test(source)) {
+    add('error', 'reduced-motion', 'Motion is present without a prefers-reduced-motion fallback.', motion.index);
   }
 
   const transitionAll = firstMatch(source, /\btransition\s*:\s*all\b/i);
   if (transitionAll) {
-    add('error', 'transition-all', 'Avoid transition: all; animate intentional properties only.', transitionAll.index);
+    add('error', 'transition-all', 'Replace all with the specific properties that should animate.', transitionAll.index);
   }
 
   const perspectiveTransform = firstMatch(
@@ -153,7 +162,7 @@ export function auditSource(source, filePath = 'memory.tsx', options = {}) {
   const hover = firstMatch(source, /:hover\b|(?:^|[\s"'`{,;])hover\s*:/im);
   const pointerGate = /@media\s*\(\s*hover\s*:\s*hover\s*\)\s*and\s*\(\s*pointer\s*:\s*fine\s*\)/i.test(source);
   if (hover && !pointerGate) {
-    add('error', 'ungated-hover', 'Hover behavior must be gated to hover:hover and pointer:fine devices.', hover.index);
+    add('error', 'ungated-hover', 'Use a media query for devices with hover and a fine pointer.', hover.index);
   }
 
   if (/backdrop-filter\s*:/i.test(source) && !/@supports[^{}]*backdrop-filter/i.test(source)) {
@@ -229,13 +238,38 @@ async function collectFiles(root, excludePrefixes) {
   return files;
 }
 
-function renderHuman(report) {
+function failsThreshold({ errors, warnings }, failOn) {
+  return failOn !== 'never' && (errors > 0 || (failOn === 'warn' && warnings > 0));
+}
+
+// Keep each finding on one row, even for filenames containing Markdown syntax.
+function codeCell(text) {
+  const escaped = text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('|', '&#124;').replaceAll('`', '&#96;').replace(/[\r\n]/g, ' ');
+  return `<code>${escaped}</code>`;
+}
+
+function renderMarkdown({ summary, findings }) {
+  const lines = [
+    '### UI Craft audit', '',
+    `Files **${summary.files}** · Errors **${summary.errors}** · Warnings **${summary.warnings}**`, '',
+  ];
+  if (findings.length) {
+    lines.push('| Level | Source | Rule | Review |', '| --- | --- | --- | --- |');
+    for (const { level, file, line, code, message } of findings) {
+      lines.push(`| ${level} | ${codeCell(file + ':' + line)} | \`${code}\` | ${message} |`);
+    }
+  }
+  return lines.join('\n') + '\n';
+}
+
+function renderHuman(report, failOn) {
   const lines = [];
   for (const finding of report.findings) {
     lines.push(`${finding.level.toUpperCase()} ${finding.code} ${finding.file}:${finding.line}`);
     lines.push(`  ${finding.message}`);
   }
-  const status = report.summary.errors > 0 ? 'FAILED' : 'PASSED';
+  const status = failOn === 'never' ? 'REPORT' : failsThreshold(report.summary, failOn) ? 'FAILED' : 'PASSED';
   lines.push(`UI craft audit ${status}: ${report.summary.files} files checked, ${report.summary.errors} errors, ${report.summary.warnings} warnings.`);
   return `${lines.join('\n')}\n`;
 }
@@ -253,13 +287,14 @@ async function main(argv = process.argv.slice(2)) {
   const rootInfo = await stat(root);
   const excludePrefixes = options.excludePrefixes.map(normalizePath).filter(Boolean);
   const files = rootInfo.isDirectory() ? await collectFiles(root, excludePrefixes) : [root];
+  if (!files.length) throw new Error('No supported files found. Check the source path and exclusions.');
   const findings = [];
 
   for (const file of files) {
     const source = await readFile(file, 'utf8');
     const relativePath = normalizePath(relative(root, file));
     const tokenSource = normalizePath(file).includes('tokens/generated/');
-    findings.push(...auditSource(source, relativePath === '' ? normalizePath(file) : relativePath, { tokenSource }));
+    findings.push(...auditSource(source, relativePath || basename(file), { tokenSource }));
   }
 
   findings.sort((left, right) =>
@@ -280,7 +315,7 @@ async function main(argv = process.argv.slice(2)) {
   };
   const serialized = options.format === 'json'
     ? `${JSON.stringify(report, null, 2)}\n`
-    : renderHuman(report);
+    : options.format === 'markdown' ? renderMarkdown(report) : renderHuman(report, options.failOn);
 
   if (options.report) {
     const reportPath = resolve(options.report);
@@ -289,11 +324,15 @@ async function main(argv = process.argv.slice(2)) {
   }
   if (!options.quiet || !options.report) process.stdout.write(serialized);
 
-  const shouldFail = options.failOn === 'never'
-    || (options.failOn === 'error' && report.summary.errors > 0)
-    || (options.failOn === 'warn' && report.summary.warnings > 0);
-  if (shouldFail) process.exitCode = 1;
+  if (failsThreshold(report.summary, options.failOn)) process.exitCode = 1;
 }
 
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : '';
-if (invokedPath === fileURLToPath(import.meta.url)) await main();
+if (invokedPath === fileURLToPath(import.meta.url)) {
+  try {
+    await main();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 2;
+  }
+}

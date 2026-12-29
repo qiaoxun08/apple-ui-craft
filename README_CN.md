@@ -1,8 +1,8 @@
 [![Apple UI Craft Skill](assets/cover.png)](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh)
 
-[在线演示](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) · [安装技能](#安装技能) · [运行检查](#运行检查) · [English](README.md)
+[在线演示](https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh#proof) · [安装技能](#安装技能) · [查看审查报告](docs/sample-audit.md) · [运行检查](#运行检查) · [English](README.md)
 
-[SKILL.md](SKILL.md) 里是给编程助手用的 Apple 风格界面规范。写前端时也可以单独用这份 [CSS 变量表](tokens/generated/ui-craft.css)和 [Node.js 检查脚本](scripts/ui-craft-audit.mjs)。
+按 Tab 时焦点消失了，触屏还在触发悬停效果？把 [Apple 风格 UI 规范](SKILL.md)交给编程助手，或单独用 [CSS 变量](tokens/generated/ui-craft.css)和[检查脚本](scripts/ui-craft-audit.mjs)找出问题。只装 Node.js 就能生成一份带行号的 Markdown 报告。
 
 <p align="center">
   <a href="https://qiaoxun08.github.io/apple-ui-craft-skill/?lang=zh"><img src="assets/controls-zh.gif" width="590" alt="拖动专注滑块，切换低电量开关和深色模式"></a>
@@ -45,7 +45,11 @@ node "$HOME/.agents/skills/apple-ui-craft-skill/scripts/ui-craft-audit.mjs" ./sr
 git clone https://github.com/qiaoxun08/apple-ui-craft-skill.git
 cd apple-ui-craft-skill
 npm run audit:compare
+node scripts/ui-craft-audit.mjs showcase/src/comparator/before-fixtures/before-command.css \
+  --format markdown --report reports/review.md --fail-on never
 ```
+
+打开 `reports/review.md`，对照[示例报告](docs/sample-audit.md)。第 15 行的 `outline: none` 移除了键盘焦点，先用 Tab 验证，再决定怎么修复。接入 CI 时去掉 `--fail-on never`，或使用 `--fail-on warn` 同时拦截警告和错误。
 
 | 检查对象 | 错误 | 警告 |
 | --- | ---: | ---: |

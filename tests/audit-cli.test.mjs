@@ -29,6 +29,37 @@ afterEach(async () => {
 });
 
 describe('ui-craft-audit CLI', () => {
+  it('distinguishes errors, warnings, advisory reports and invalid options', async () => {
+    const root = await createFixture();
+    const file = join(root, 'rule.css');
+    const run = (...args) => spawnSync(process.execPath, [cliPath, file, ...args], { encoding: 'utf8' });
+    await writeFile(file, '.button { outline: none; }');
+    expect(run('--fail-on', 'warn').status).toBe(1);
+    expect(run('--fail-on', 'never').status).toBe(0);
+    await writeFile(file, 'button { backdrop-filter: blur(1em); }');
+    expect(run().status).toBe(0);
+    expect(run('--fail-on', 'warn').status).toBe(1);
+    expect(run('--fail-on', 'warn').stdout).toContain('FAILED');
+    expect(run('--fail-on', 'never').stdout).toContain('REPORT');
+    expect(run('--report').status).toBe(2);
+    expect(run('--format', '--quiet').status).toBe(2);
+    expect(run('--format', 'missing').status).toBe(2);
+    await writeFile(file, 'button {}');
+    expect(run('--fail-on', 'never').status).toBe(0);
+  });
+
+  it('writes a portable Markdown table without host paths or source excerpts', async () => {
+    const root = await createFixture();
+    const file = join(root, 'review & notes.css');
+    await writeFile(file, '/* private component */\nbutton { outline: none; }');
+    const result = spawnSync(process.execPath, [cliPath, file, '--format', 'markdown'], { encoding: 'utf8' });
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain('review &amp; notes.css:2');
+    expect(result.stdout).toContain('focus-removed');
+    expect(result.stdout).not.toContain(root);
+    expect(result.stdout).not.toContain('private component');
+  });
+
   it('executes and returns structured findings', async () => {
     const root = await createFixture();
     const result = spawnSync(process.execPath, [

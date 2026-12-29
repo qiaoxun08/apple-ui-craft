@@ -22,7 +22,7 @@ html {
 
 body {
   margin: var(--uc-space-0);
-  min-width: var(--uc-layout-breakpoint-sm);
+  min-width: 0;
   background: var(--uc-color-canvas);
   color: var(--uc-color-text-primary);
   font-family: var(--uc-typography-font-family);
@@ -87,6 +87,10 @@ input:disabled {
 
 .skip-link:focus-visible {
   transform: translateY(0);
+}
+
+.section-shell, #motion-title {
+  scroll-margin-top: calc(var(--uc-size-touch-target) + var(--uc-space-8));
 }
 
 .section-shell {
@@ -2277,8 +2281,9 @@ input:disabled {
 }
 
 @media (max-width: 760px) {
-  .hero h1 {
-    font-size: clamp(38px, 11vw, 48px);
+  .hero h1,
+  :lang(zh) .hero h1 {
+    font-size: clamp(34px, 10.8vw, 48px);
   }
 
   .control-grid,
