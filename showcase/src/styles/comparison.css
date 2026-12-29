@@ -690,6 +690,10 @@
   transition: none;
 }
 
+[data-ui-craft-motion='reduced'] .comparator-toolbar button:active {
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .before-motion .motion-orbit {
     animation: none;
@@ -697,5 +701,22 @@
 
   .comparator-toolbar button, .split-knob {
     transition: none;
+  }
+
+  .comparator-toolbar button:active {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .compare-modes,
+  .after-layer .scenario-content,
+  .after-layer .command-metrics article:not(:first-child),
+  .after-layer .command-list,
+  .after-layer .motion-track,
+  .after-layer .motion-dock,
+  .after-layer .trust-scenario fieldset,
+  .after-layer .field input {
+    background: var(--uc-color-surface);
   }
 }

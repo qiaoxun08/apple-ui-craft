@@ -23,6 +23,14 @@ html {
   background: var(--uc-color-canvas);
 }
 
+html[data-ui-craft-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-ui-craft-theme="dark"] {
+  color-scheme: dark;
+}
+
 body {
   margin: var(--uc-space-0);
   min-width: 0;
@@ -1585,11 +1593,12 @@ input:disabled {
 }
 
 .tactile-slider-thumb {
+  --tactile-thumb-width: calc(var(--uc-control-thumb-size) + var(--uc-space-3));
   position: absolute;
   z-index: var(--uc-z-base);
   top: var(--uc-control-thumb-inset);
   left: var(--uc-control-thumb-inset);
-  width: var(--uc-control-thumb-size);
+  width: var(--tactile-thumb-width);
   height: var(--uc-control-thumb-size);
   border-radius: var(--uc-radius-pill);
   background: var(--uc-color-surface);
@@ -1597,7 +1606,7 @@ input:disabled {
     inset 0 1px 0 var(--uc-material-specular),
     0 2px 5px var(--uc-material-shadow-secondary),
     0 7px 18px var(--uc-material-shadow-primary);
-  transform: translateX(calc((100cqi - var(--uc-control-travel)) * var(--tactile-ratio)));
+  transform: translateX(calc((100cqi - var(--tactile-thumb-width) - var(--uc-control-thumb-inset) * 2) * var(--tactile-ratio)));
   transition: transform var(--uc-motion-duration-quick) var(--uc-motion-ease-standard);
   will-change: transform;
 }
@@ -1643,10 +1652,11 @@ input:disabled {
 }
 
 .tactile-toggle-lens {
+  --tactile-thumb-width: calc(var(--uc-control-thumb-size) + var(--uc-space-3));
   position: absolute;
   top: var(--uc-control-thumb-inset);
   left: var(--uc-control-thumb-inset);
-  width: var(--uc-control-thumb-size);
+  width: var(--tactile-thumb-width);
   height: var(--uc-control-thumb-size);
   border-radius: var(--uc-radius-pill);
   background: var(--uc-color-surface);
@@ -1660,7 +1670,7 @@ input:disabled {
 }
 
 .tactile-toggle[data-checked] .tactile-toggle-lens {
-  transform: translateX(var(--uc-control-travel));
+  transform: translateX(calc(var(--uc-control-toggle-width) - var(--tactile-thumb-width) - var(--uc-control-thumb-inset) * 2));
 }
 
 .tactile-toggle[data-pressed] .tactile-toggle-lens {
@@ -1931,10 +1941,100 @@ html[data-ui-craft-motion='reduced'] {
   }
 }
 
+.button,
+.site-header nav a,
+.header-home-link,
+.header-link,
+.inspector-toggle,
+.segmented-control button,
+.preset-list button,
+.spring-actions button {
+  transition: transform var(--uc-motion-duration-micro) var(--uc-motion-ease-standard);
+}
+
+.button:not(:disabled):active,
+.site-header nav a:active,
+.header-home-link:active,
+.header-link:active,
+.inspector-toggle:not(:disabled):active,
+.segmented-control button:not(:disabled):active,
+.preset-list button:not(:disabled):active,
+.spring-actions button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+[data-ui-craft-motion='reduced'] :is(
+  .button,
+  .site-header nav a,
+  .header-home-link,
+  .header-link,
+  .inspector-toggle,
+  .segmented-control button,
+  .preset-list button,
+  .spring-actions button
+) {
+  transition: none;
+}
+
+[data-ui-craft-motion='reduced'] :is(
+  .button,
+  .site-header nav a,
+  .header-home-link,
+  .header-link,
+  .inspector-toggle,
+  .segmented-control button,
+  .preset-list button,
+  .spring-actions button
+):active {
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-orb,
   .material-canvas-light {
     animation: none;
     transform: none;
+  }
+
+  .button:active,
+  .site-header nav a:active,
+  .header-home-link:active,
+  .header-link:active,
+  .inspector-toggle:active,
+  .segmented-control button:active,
+  .preset-list button:active,
+  .spring-actions button:active {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-header,
+  .inspector-pill,
+  .material,
+  [data-ui-craft-theme='dark'] .material,
+  .material-sample,
+  .material-mini-control,
+  .tactile-toggle,
+  .precision-shell .state-card {
+    background: var(--uc-color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .control-tile {
+    background: var(--uc-color-surface-muted);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .material-main {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ambient-noise,
+  .material-noise {
+    opacity: 0;
   }
 }
