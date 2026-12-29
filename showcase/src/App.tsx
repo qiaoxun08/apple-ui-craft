@@ -38,10 +38,26 @@ function AppShell({
   const [inspect, setInspect] = useState<InspectMode>(() => initialMode('inspect', ['off', 'grid', 'tokens'], 'off'));
   const [controlsOpen, setControlsOpen] = useState(false);
   const captureMode = new URLSearchParams(window.location.search).get('capture') === '1';
-  const isLocalBundle =
-    (location.hostname === '127.0.0.1' && location.port === '4191') ||
-    (location.hostname === 'localhost' && location.port === '4191');
-  const homeHref = isLocalBundle ? 'http://127.0.0.1:3010/' : 'https://xunqiao.xyz/';
+  const [homeNav] = useState(() => {
+    const isLocalBundle =
+      (location.hostname === '127.0.0.1' || location.hostname === 'localhost') &&
+      location.port === '4191';
+    const homeBase = isLocalBundle ? 'http://127.0.0.1:3010' : 'https://xunqiao.xyz';
+    const fromParam = new URLSearchParams(location.search).get('from');
+    return {
+      homeHref: `${homeBase}${fromParam === 'projects' ? '/projects' : '/'}`,
+      cameFromXunqiao: fromParam === 'home' || fromParam === 'projects',
+      entryHistoryLength: window.history.length,
+    };
+  });
+
+  function handleHomeClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (homeNav.cameFromXunqiao && window.history.length === homeNav.entryHistoryLength && window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+    }
+  }
 
   // Fragment navigation can happen before React mounts the requested section.
   useEffect(() => {
@@ -78,7 +94,7 @@ function AppShell({
           <a href="#motion-title">{t.navMotion}</a>
         </nav>
         <div className="header-actions">
-          <a className="header-home-link" href={homeHref}>{t.homeLink}</a>
+          <a className="header-home-link" href={homeNav.homeHref} onClick={handleHomeClick}>{t.homeLink}</a>
           <a className="header-link" href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.github}</a>
           <FloatingControls
             theme={theme}
@@ -109,7 +125,7 @@ function AppShell({
         <div><strong>{t.footerBrand}</strong><span>{t.footerNote}</span></div>
         <p>{auditSummary.headline}</p>
         <div className="footer-links">
-          <a href={homeHref}>{t.homeLink}</a>
+          <a href={homeNav.homeHref} onClick={handleHomeClick}>{t.homeLink}</a>
           <a href="https://github.com/qiaoxun08/apple-ui-craft-skill">{t.license}</a>
         </div>
       </footer>
