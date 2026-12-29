@@ -29,6 +29,7 @@ export function Reveal({ children, before, after, motion, capture }: Props) {
   const manualOnly = reduce || motion === 'reduced' || capture;
   const runway = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
+  const control = useRef<HTMLDivElement>(null);
   const grip = useRef<HTMLSpanElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const animation = useRef(0);
@@ -52,22 +53,35 @@ export function Reveal({ children, before, after, motion, capture }: Props) {
     let height = 0;
 
     let resized = true;
+    let initialized = false;
+    let visible = true;
+    const slider = control.current!;
+    function stopGesture() {
+      const current = gesture.current;
+      gesture.current = null;
+      slider.removeAttribute('data-dragging');
+      if (current && slider.hasPointerCapture(current.id)) slider.releasePointerCapture(current.id);
+    }
+
     function readScroll() {
       frame = 0;
       const top = track.getBoundingClientRect().top;
       const progress = scrollFraction(top, start, distance, height);
       if (gesture.current?.dragging) return;
-      if (top > window.innerHeight || top + height + distance < 0) anchor.current = null;
+      const leftViewport = top > window.innerHeight || top + height + distance < 0;
+      const reset = leftViewport && anchor.current !== null;
+      if (reset) anchor.current = null;
       if (resized && anchor.current) anchor.current.scroll = progress;
       resized = false;
-      if (progress === scroll.current && anchor.current) return;
+      if (initialized && !reset && progress === scroll.current) return;
+      initialized = true;
       scroll.current = progress;
       cancelAnimationFrame(animation.current);
       setValue(coverage(progress, anchor.current));
     }
 
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(readScroll);
+      if (visible && !frame) frame = requestAnimationFrame(readScroll);
     }
 
     function measure() {
@@ -82,11 +96,22 @@ export function Reveal({ children, before, after, motion, capture }: Props) {
     }
 
     const observer = new ResizeObserver(measure);
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+      else if (!gesture.current) {
+        anchor.current = null;
+        initialized = false;
+        cancelAnimationFrame(animation.current);
+      }
+    }, { rootMargin: '120px 0px' });
+    window.addEventListener('blur', stopGesture);
     if (manualOnly) {
       track.removeAttribute('data-pinned');
       panel.style.top = 'auto';
       setValue(anchor.current?.value ?? 0.5);
     } else {
+      visibility.observe(track);
       observer.observe(panel);
       window.addEventListener('resize', measure);
       window.addEventListener('scroll', schedule, { passive: true });
@@ -96,9 +121,11 @@ export function Reveal({ children, before, after, motion, capture }: Props) {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(animation.current);
       observer.disconnect();
+      visibility.disconnect();
+      window.removeEventListener('blur', stopGesture);
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', schedule);
-      gesture.current = null;
+      stopGesture();
     };
   }, [manualOnly]);
 
@@ -180,7 +207,7 @@ export function Reveal({ children, before, after, motion, capture }: Props) {
           {/* The sample screens illustrate the same content. Only the divider is interactive. */}
           <div className="original-layer" inert>{before}</div>
           <div className="after-layer" inert style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}>{after}</div>
-          <div className="split-control" role="slider" tabIndex={0}
+          <div ref={control} className="split-control" role="slider" tabIndex={0}
             aria-label={t.compareSplit} aria-describedby="compare-hint"
             aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)}
             aria-valuetext={`${t.after} ${Math.round(percent)}%`}

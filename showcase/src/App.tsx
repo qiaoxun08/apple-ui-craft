@@ -43,13 +43,22 @@ function AppShell({
       (location.hostname === '127.0.0.1' || location.hostname === 'localhost') &&
       location.port === '4191';
     const homeBase = isLocalBundle ? 'http://127.0.0.1:3010' : 'https://xunqiao.xyz';
-    const fromParam = new URLSearchParams(location.search).get('from');
+    const params = new URLSearchParams(location.search);
+    const fromParam = params.get('from');
     return {
       homeHref: `${homeBase}${fromParam === 'projects' ? '/projects' : '/'}`,
-      cameFromXunqiao: fromParam === 'home' || fromParam === 'projects',
+      cameFromXunqiao: params.get('back') === '1' && (fromParam === 'home' || fromParam === 'projects'),
       entryHistoryLength: window.history.length,
     };
   });
+
+  // A shared URL should return to the directory, even in an existing tab.
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (!url.searchParams.has('back')) return;
+    url.searchParams.delete('back');
+    window.history.replaceState(window.history.state, '', url);
+  }, []);
 
   function handleHomeClick(event: React.MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;

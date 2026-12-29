@@ -1580,7 +1580,17 @@ input:disabled {
   background: color-mix(in srgb, var(--uc-color-text-primary) 12%, transparent);
   box-shadow: inset 0 1px 2px var(--uc-material-shadow-secondary);
   cursor: pointer;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.tactile-slider::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: max(100%, var(--uc-size-touch-target));
+  transform: translateY(-50%);
 }
 
 .tactile-slider-fill {
@@ -1590,6 +1600,7 @@ input:disabled {
   background: linear-gradient(90deg, var(--uc-color-accent), color-mix(in srgb, var(--uc-color-accent) 58%, var(--uc-color-surface)));
   transform: scaleX(var(--tactile-ratio));
   transform-origin: left;
+  transition: transform var(--uc-motion-duration-quick) var(--uc-motion-ease-standard);
 }
 
 .tactile-slider-thumb {
@@ -1606,13 +1617,17 @@ input:disabled {
     inset 0 1px 0 var(--uc-material-specular),
     0 2px 5px var(--uc-material-shadow-secondary),
     0 7px 18px var(--uc-material-shadow-primary);
-  transform: translateX(calc((100cqi - var(--tactile-thumb-width) - var(--uc-control-thumb-inset) * 2) * var(--tactile-ratio)));
-  transition: transform var(--uc-motion-duration-quick) var(--uc-motion-ease-standard);
-  will-change: transform;
+  translate: calc((100cqi - var(--tactile-thumb-width) - var(--uc-control-thumb-inset) * 2) * var(--tactile-ratio));
+  transition: translate var(--uc-motion-duration-quick) var(--uc-motion-ease-standard);
+}
+
+.tactile-slider[data-pressed] .tactile-slider-thumb,
+.tactile-slider[data-pressed] .tactile-slider-fill {
+  transition: none;
 }
 
 .tactile-slider[data-pressed] .tactile-slider-thumb {
-  scale: 1.12 1.06;
+  scale: 1.04 1.06;
   box-shadow:
     inset 0 1px 0 var(--uc-material-specular),
     0 4px 8px var(--uc-material-shadow-secondary),
@@ -1663,18 +1678,18 @@ input:disabled {
   box-shadow:
     inset 0 1px 0 var(--uc-material-specular),
     0 2px 6px var(--uc-material-shadow-secondary);
-  transform: translateX(0);
+  translate: 0;
   transition:
-    transform var(--uc-motion-duration-quick) var(--uc-motion-ease-enter),
+    translate var(--uc-motion-duration-quick) var(--uc-motion-ease-enter),
     scale var(--uc-motion-duration-micro) var(--uc-motion-ease-standard);
 }
 
 .tactile-toggle[data-checked] .tactile-toggle-lens {
-  transform: translateX(calc(var(--uc-control-toggle-width) - var(--tactile-thumb-width) - var(--uc-control-thumb-inset) * 2));
+  translate: calc(var(--uc-control-toggle-width) - var(--tactile-thumb-width) - var(--uc-control-thumb-inset) * 2);
 }
 
 .tactile-toggle[data-pressed] .tactile-toggle-lens {
-  scale: 1.12 1.06;
+  scale: 1.04 1.06;
 }
 
 .focus-meter {

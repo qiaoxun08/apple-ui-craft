@@ -1,5 +1,15 @@
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 
+type Slide = {
+  id: number;
+  x: number;
+  y: number;
+  origin: number;
+  travel: number;
+  onThumb: boolean;
+  dragging: boolean;
+};
+
 export function TactileSlider({
   label,
   value,
@@ -9,16 +19,54 @@ export function TactileSlider({
   value: number;
   onChange: (value: number) => void;
 }) {
-  const railRef = useRef<HTMLDivElement>(null);
+  const thumb = useRef<HTMLSpanElement>(null);
+  const gesture = useRef<Slide | null>(null);
   const [pressed, setPressed] = useState(false);
 
-  const updateFromPointer = (event: PointerEvent<HTMLDivElement>) => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const bounds = rail.getBoundingClientRect();
-    const next = Math.round(Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)) * 100);
-    onChange(next);
-  };
+  function begin(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0 || gesture.current || !thumb.current) return;
+    const rail = event.currentTarget.getBoundingClientRect();
+    const knob = thumb.current.getBoundingClientRect();
+    // The thumb travels between the two insets, not across the full rail.
+    const inset = parseFloat(getComputedStyle(thumb.current).left);
+    const travel = rail.width - knob.width - 2 * inset;
+    if (travel <= 0) return;
+    const onThumb = event.clientX >= knob.left && event.clientX <= knob.right;
+    gesture.current = {
+      id: event.pointerId, x: event.clientX, y: event.clientY, travel, onThumb,
+      origin: onThumb ? event.clientX - travel * value / 100 : rail.left + inset + knob.width / 2,
+      dragging: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setPressed(true);
+  }
+
+  function finish(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerId !== gesture.current?.id) return;
+    gesture.current = null;
+    setPressed(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  function update(event: PointerEvent<HTMLDivElement>) {
+    const slide = gesture.current;
+    if (!slide || event.pointerId !== slide.id) return;
+    if (!slide.dragging) {
+      const dx = Math.abs(event.clientX - slide.x);
+      const dy = Math.abs(event.clientY - slide.y);
+      if (Math.max(dx, dy) < (event.pointerType === 'mouse' ? 2 : 6)) {
+        if (event.type !== 'pointerup' || slide.onThumb) return;
+      } else if (dy > dx) {
+        finish(event);
+        return;
+      }
+      slide.dragging = true;
+    }
+    const percent = (event.clientX - slide.origin) * 100 / slide.travel;
+    onChange(Math.round(Math.max(0, Math.min(100, percent))));
+  }
 
   return (
     <div className="tactile-control">
@@ -27,7 +75,6 @@ export function TactileSlider({
         <strong>{value}</strong>
       </div>
       <div
-        ref={railRef}
         className="tactile-slider"
         role="slider"
         aria-label={label}
@@ -37,20 +84,14 @@ export function TactileSlider({
         tabIndex={0}
         data-pressed={pressed || undefined}
         style={{ '--tactile-progress': `${value}%`, '--tactile-ratio': value / 100 } as CSSProperties}
-        onPointerDown={event => {
-          if (event.button !== 0 || !event.isPrimary) return;
-          event.currentTarget.setPointerCapture(event.pointerId);
-          setPressed(true);
-          updateFromPointer(event);
-        }}
-        onPointerMove={event => {
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) updateFromPointer(event);
-        }}
+        onPointerDown={begin}
+        onPointerMove={update}
         onPointerUp={event => {
-          event.currentTarget.releasePointerCapture(event.pointerId);
-          setPressed(false);
+          update(event);
+          finish(event);
         }}
-        onPointerCancel={() => setPressed(false)}
+        onPointerCancel={finish}
+        onLostPointerCapture={finish}
         onKeyDown={event => {
           const nextByKey: Record<string, number> = {
             ArrowLeft: value - 5,
@@ -69,7 +110,7 @@ export function TactileSlider({
         }}
       >
         <span className="tactile-slider-fill" aria-hidden="true" />
-        <span className="tactile-slider-thumb" aria-hidden="true" />
+        <span ref={thumb} className="tactile-slider-thumb" aria-hidden="true" />
       </div>
     </div>
   );
@@ -94,7 +135,11 @@ export function TactileToggle({
       aria-label={label}
       data-checked={checked || undefined}
       data-pressed={pressed || undefined}
-      onPointerDown={() => setPressed(true)}
+      onPointerDown={event => {
+        if (event.button === 0 && event.isPrimary) setPressed(true);
+      }}
+      onPointerLeave={() => setPressed(false)}
+      onLostPointerCapture={() => setPressed(false)}
       onPointerUp={() => setPressed(false)}
       onPointerCancel={() => setPressed(false)}
       onClick={() => onChange(!checked)}
