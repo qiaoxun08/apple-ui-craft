@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-import { readFile, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { readFile, realpath, writeFile } from 'node:fs/promises';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveConfinedPath } from './confined-path.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const generatedRoot = join(projectRoot, 'tokens', 'generated');
 const contractPath = join(projectRoot, 'tokens', 'ui-craft.tokens.json');
 
 function toKebab(value) {
@@ -13,14 +15,39 @@ function toKebab(value) {
     .toLowerCase();
 }
 
-function flatten(value, prefix = []) {
-  return Object.entries(value).flatMap(([key, entry]) => {
-    const nextPrefix = [...prefix, toKebab(key)];
-    if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
-      return flatten(entry, nextPrefix);
+function assertSafeTokenPath(path) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)) {
+    throw new Error(`Unsafe generated token name: ${path}`);
+  }
+}
+
+function assertSafeCssValue(path, value) {
+  const text = String(value);
+  if (/[\u0000-\u001f\u007f;{}]|\/\*|\*\//.test(text)) {
+    throw new Error(`Unsafe CSS token value for ${path}.`);
+  }
+}
+
+export function flatten(value, prefix = []) {
+  const entries = [];
+  const seen = new Set();
+  const visit = (node, currentPrefix) => {
+    for (const [key, entry] of Object.entries(node)) {
+      const nextPrefix = [...currentPrefix, toKebab(key)];
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+        visit(entry, nextPrefix);
+        continue;
+      }
+      const path = nextPrefix.join('-');
+      if (seen.has(path)) throw new Error(`Duplicate generated token path: ${path}`);
+      seen.add(path);
+      assertSafeTokenPath(path);
+      assertSafeCssValue(path, entry);
+      entries.push([path, String(entry)]);
     }
-    return [[nextPrefix.join('-'), String(entry)]];
-  });
+  };
+  visit(value, prefix);
+  return entries;
 }
 
 function cssVariables(entries, indent = '  ') {
@@ -41,7 +68,13 @@ function pixels(value) {
   return Number.parseFloat(value);
 }
 
-function validateContract(contract) {
+export function resolveOutputPath(rawPath) {
+  if (typeof rawPath !== 'string' || !rawPath.trim()) throw new Error('Token output path must be a non-empty string.');
+  const projectRelative = relative(generatedRoot, resolve(projectRoot, rawPath));
+  return resolveConfinedPath(generatedRoot, projectRelative).fullPath;
+}
+
+export function validateContract(contract) {
   const radius = contract.shared.radius;
   const outer = pixels(radius['concentric-outer']);
   const mid = pixels(radius['concentric-mid']);
@@ -61,9 +94,14 @@ function validateContract(contract) {
       }
     }
   }
+  flatten(contract.shared);
+  flatten(contract.themes.light);
+  flatten(contract.themes.dark);
+  resolveOutputPath(contract.meta.cssOutput);
+  resolveOutputPath(contract.meta.typesOutput);
 }
 
-function buildCss(contract) {
+export function buildCss(contract) {
   const shared = flatten(contract.shared);
   const light = flatten(contract.themes.light);
   const dark = flatten(contract.themes.dark);
@@ -83,10 +121,12 @@ ${cssVariables(dark)}
 `;
 }
 
-function buildTypes(contract) {
-  const sharedPaths = tokenPaths(contract.shared);
-  const themePaths = tokenPaths(contract.themes.light);
-  const tokenUnion = [...new Set([...sharedPaths, ...themePaths])]
+export function buildTypes(contract) {
+  const tokenUnion = [...new Set([
+    ...tokenPaths(contract.shared),
+    ...tokenPaths(contract.themes.light),
+    ...tokenPaths(contract.themes.dark),
+  ])]
     .sort()
     .map(path => `  | '${path}'`)
     .join('\n');
@@ -110,15 +150,16 @@ async function readGenerated(path) {
   }
 }
 
-async function main() {
+export async function main() {
   const check = process.argv.includes('--check');
   const contract = JSON.parse(await readFile(contractPath, 'utf8'));
   validateContract(contract);
   const outputs = [
-    [join(projectRoot, contract.meta.cssOutput), buildCss(contract)],
-    [join(projectRoot, contract.meta.typesOutput), buildTypes(contract)],
+    [resolveOutputPath(contract.meta.cssOutput), buildCss(contract)],
+    [resolveOutputPath(contract.meta.typesOutput), buildTypes(contract)],
   ];
 
+  await realpath(generatedRoot);
   const stale = [];
   for (const [path, expected] of outputs) {
     const current = await readGenerated(path);
@@ -135,4 +176,5 @@ async function main() {
   console.log(check ? 'Token outputs match the contract.' : 'Token outputs generated.');
 }
 
-await main();
+const invokedPath = process.argv[1] ? resolve(process.argv[1]) : '';
+if (invokedPath === fileURLToPath(import.meta.url)) await main();

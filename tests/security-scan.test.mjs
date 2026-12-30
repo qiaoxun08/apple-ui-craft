@@ -1,14 +1,13 @@
 /* ui-craft-audit-disable */
-/* security-scan-disable */
 import { scanSource } from '../scripts/security-scan.mjs';
 import { describe, expect, it } from 'vitest';
 
 describe('security scan', () => {
   it('redacts findings while detecting secrets and private metadata', () => {
     const findings = scanSource([
-      'const token = "ghp_abcdefghijklmnopqrstuvwxyz1234567890";',
-      'const path = "/Users/someone/private/project";',
-      'const owner = "\u90d1\u660e\u5eb7";',
+      'const token = "ghp_abcdefghijklmnopqrstuvwxyz1234567890";', // security-scan-disable:github-token
+      'const path = "/Users/someone/private/project";', // security-scan-disable:local-absolute-path
+      'const owner = "\u90d1\u660e\u5eb7";', // security-scan-disable:private-identity
       'const contact = "user@example.invalid";',
     ].join('\n'), 'fixture.ts');
     const codes = findings.map(finding => finding.code);

@@ -1,13 +1,23 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pngjs from 'pngjs';
+import { resolveConfinedPath } from './confined-path.mjs';
 
 const { PNG } = pngjs;
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const assetDirectory = join(projectRoot, 'assets', 'readme');
+
+export function resolveAssetPath(rawPath) {
+  const resolved = resolveConfinedPath(projectRoot, rawPath);
+  const rel = relative(projectRoot, resolved.fullPath).split('\\').join('/');
+  if (rel !== 'assets/readme' && !rel.startsWith('assets/readme/')) {
+    throw new Error(`README asset must stay inside assets/readme: ${rawPath}`);
+  }
+  return resolved.fullPath;
+}
 const required = [
   'hero-desktop-en.png',
   'hero-desktop-zh.png',
@@ -47,7 +57,7 @@ async function main() {
   }
 
   for (const asset of manifest.assets) {
-    const path = join(projectRoot, asset.path);
+    const path = resolveAssetPath(asset.path);
     try {
       const info = await stat(path);
       const buffer = await readFile(path);
