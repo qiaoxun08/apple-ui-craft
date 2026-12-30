@@ -38,6 +38,7 @@ describe('UI Craft token contract', () => {
     expect(() => flatten({ safe: 'red; } body { display:none' })).toThrow(/Unsafe CSS token value/);
     expect(() => resolveOutputPath('../escape.css')).toThrow(/Parent traversal/);
     expect(resolveOutputPath('tokens/generated/ui-craft.css')).toMatch(/tokens[\\/]generated[\\/]ui-craft\.css$/);
+    expect(resolveOutputPath('tokens/generated/uncreated-preview.css')).toMatch(/tokens[\\/]generated[\\/]uncreated-preview\.css$/);
     expect(() => resolveAssetPath('../outside.png')).toThrow(/Parent traversal/);
     expect(resolveAssetPath('assets/readme/hero-desktop-en.png')).toMatch(/assets[\\/]readme[\\/]hero-desktop-en\.png$/);
   });

@@ -22,7 +22,17 @@ export function resolveConfinedPath(root, rawPath) {
   if (!existsSync(rootResolved)) return { fullPath: candidate, normalized: rel.split(sep).join('/') };
 
   const rootReal = realpathSync(rootResolved);
-  let existing = existsSync(candidate) ? candidate : dirname(candidate);
+  const candidateExists = existsSync(candidate);
+  if (!candidateExists) {
+    try {
+      if (lstatSync(candidate).isSymbolicLink()) {
+        throw new Error(`Dangling symlink in path: ${rawPath}`);
+      }
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith('Dangling symlink in path:')) throw error;
+    }
+  }
+  let existing = candidate;
   const missing = [];
   while (!existsSync(existing)) {
     missing.unshift(basename(existing));
@@ -37,7 +47,7 @@ export function resolveConfinedPath(root, rawPath) {
     throw new Error(`Dangling symlink in path: ${rawPath}`);
   }
   const existingRel = relative(rootReal, existingReal);
-  if (!existingRel || existingRel === '..' || existingRel.startsWith(`..${sep}`) || isAbsolute(existingRel)) {
+  if (existingRel === '..' || existingRel.startsWith(`..${sep}`) || isAbsolute(existingRel)) {
     throw new Error(`Symlink escapes its root: ${rawPath}`);
   }
   const fullPath = resolve(existingReal, ...missing);
